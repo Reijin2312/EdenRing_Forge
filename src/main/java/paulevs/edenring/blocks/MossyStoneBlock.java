@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -38,7 +38,7 @@ public class MossyStoneBlock extends BaseBlock implements BonemealableBlock, Run
 	}
 	
 	@Override
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%top%", modId + ":block/mossy_stone_top");
@@ -50,8 +50,8 @@ public class MossyStoneBlock extends BaseBlock implements BonemealableBlock, Run
 	
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool == null || EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().noneMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
+		var tool = builder.getParameter(LootContextParams.TOOL);
+		if (tool == null || tool.getTagEnchantments().keySet().stream().noneMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
 			return Collections.singletonList(new ItemStack(Blocks.STONE));
 		}
 		return Collections.singletonList(new ItemStack(this));

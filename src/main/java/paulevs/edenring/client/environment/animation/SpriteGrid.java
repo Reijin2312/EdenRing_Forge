@@ -82,20 +82,20 @@ public class SpriteGrid {
 				List<ChunkPos> missingNew = missingChunks.get(missingIndex);
 				
 				missing.forEach(p -> {
-					if (MHelper.max(Mth.abs(pos.x - p.x), Mth.abs(pos.z - p.z)) >= half) return;
+					if (MHelper.max(Mth.abs(pos.x() - p.x()), Mth.abs(pos.z() - p.z())) >= half) return;
 					
-					LevelChunk levelChunk = level.getChunk(p.x, p.z);
-					if (levelChunk.isEmpty() && levelChunk.getPos().x == 0 && levelChunk.getPos().z == 0) {
+					LevelChunk levelChunk = level.getChunk(p.x(), p.z());
+					if (levelChunk.isEmpty() && levelChunk.getPos().x() == 0 && levelChunk.getPos().z() == 0) {
 						missingNew.add(p);
 						return;
 					}
 					
-					int dx = p.x & 127;
-					int dz = p.z & 127;
+					int dx = p.x() & 127;
+					int dz = p.z() & 127;
 					SpriteChunk chunk = chunks[dx][dz];
 					
-					if (chunk == null || !chunk.isCorrectPos(p.x, p.z)) {
-						chunk = initChunk(level, p.x, p.z);
+					if (chunk == null || !chunk.isCorrectPos(p.x(), p.z())) {
+						chunk = initChunk(level, p.x(), p.z());
 						chunks[dx][dz] = chunk;
 					}
 					animations.addAll(chunk.getPoints());
@@ -106,10 +106,10 @@ public class SpriteGrid {
 			}
 		}
 		
-		if (lastLevel != level || lastX != pos.x || lastZ != pos.z || lastDistance != distance) {
+		if (lastLevel != level || lastX != pos.x() || lastZ != pos.z() || lastDistance != distance) {
 			animations.clear();
-			lastX = pos.x;
-			lastZ = pos.z;
+			lastX = pos.x();
+			lastZ = pos.z();
 			lastDistance = distance;
 			
 			if (lastLevel != level) {
@@ -122,10 +122,10 @@ public class SpriteGrid {
 			}
 			
 			for (int i = 0; i < distance; i++) {
-				int px = pos.x - half + i;
+				int px = pos.x() - half + i;
 				int dx = px & 127;
 				for (int j = 0; j < distance; j++) {
-					int pz = pos.z - half + j;
+					int pz = pos.z() - half + j;
 					int dz = pz & 127;
 					SpriteChunk chunk = chunks[dx][dz];
 					if (chunk == null || !chunk.isCorrectPos(px, pz)) {

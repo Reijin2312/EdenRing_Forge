@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,7 +42,7 @@ public class GraviliteShardsBlock extends BaseAttachedBlock implements RenderLay
 
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		return ModelsHelper.createBlockItem(itemID);
 	}
 	

@@ -7,7 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -149,7 +149,7 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	@Override
-	public void render(GuiGraphics guiGraphics, int i, int j, float f) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
 
 
 
@@ -176,7 +176,7 @@ public class GuideBookScreen extends Screen {
 			
 			posY = posY + 180 - 18;
 			String number = book.numberPrefix + pageIndex;
-			guiGraphics.drawString(this.font, number, posX + 24, posY, 0xFF000000, false);
+			guiGraphics.text(this.font, number, posX + 24, posY, 0xFF000000, false);
 		}
 		else {
 			int posX1 = (this.width - 146 * 2 - 8) / 2;
@@ -201,12 +201,12 @@ public class GuideBookScreen extends Screen {
 			posY = posY + 180 - 18;
 			String number1 = book.numberPrefix + pageIndex;
 			String number2 = book.numberPrefix + (pageIndex + 1);
-			guiGraphics.drawString(this.font, number1, posX1 + 24, posY, 0xFF000000, false);
-			guiGraphics.drawString(this.font, number2, posX2 + 146 - 24 - this.font.width(number2), posY, 0xFF000000, false);
+			guiGraphics.text(this.font, number1, posX1 + 24, posY, 0xFF000000, false);
+			guiGraphics.text(this.font, number2, posX2 + 146 - 24 - this.font.width(number2), posY, 0xFF000000, false);
 		}
 	}
 	
-	private void renderImage(GuiGraphics guiGraphics, int x, int y, int u, int v, int width, int height, int atlasWidth, int atlasHeight) {
+	private void renderImage(GuiGraphicsExtractor guiGraphics, int x, int y, int u, int v, int width, int height, int atlasWidth, int atlasHeight) {
 		guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, x, y, u, v, width, height, atlasWidth, atlasHeight);
 	}
 	
@@ -240,7 +240,7 @@ public class GuideBookScreen extends Screen {
 			}
 		}
 		
-		void render(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		void render(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			for (PageEntry entry: entries) {
 				posY = entry.renderAndOffset(guiGraphics, posX + 2, posY, pageWidth, pageHeight) + 4;
 			}
@@ -250,7 +250,7 @@ public class GuideBookScreen extends Screen {
 	abstract class PageEntry {
 		PageEntry(JsonObject obj) {}
 		
-		abstract int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight);
+		abstract int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight);
 	}
 	
 	class TitlePageEntry extends PageEntry {
@@ -262,10 +262,10 @@ public class GuideBookScreen extends Screen {
 		}
 		
 		@Override
-		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			int width = GuideBookScreen.this.font.width(title);
 			int posSide = posX + (pageWidth - width) / 2;
-			guiGraphics.drawString(GuideBookScreen.this.font, title, posSide, posY, 0xFF000000, false);
+			guiGraphics.text(GuideBookScreen.this.font, title, posSide, posY, 0xFF000000, false);
 			return posY + GuideBookScreen.this.font.lineHeight;
 		}
 	}
@@ -292,7 +292,7 @@ public class GuideBookScreen extends Screen {
 		}
 		
 		@Override
-		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			posX += 16;
 			if (requireRecombination) {
 				String modifier = null;
@@ -346,7 +346,7 @@ public class GuideBookScreen extends Screen {
 				lines = newLines.toArray(new String[newLines.size()]);
 			}
 			for (String line: lines) {
-				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
+				guiGraphics.text(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
 				posY += GuideBookScreen.this.font.lineHeight;
 			}
 			return posY;
@@ -376,7 +376,7 @@ public class GuideBookScreen extends Screen {
 		}
 		
 		@Override
-		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			posX += 16;
 			for (int i = 0; i < lines.length; i++) {
 				String line = lines[i];
@@ -397,7 +397,7 @@ public class GuideBookScreen extends Screen {
 					}
 				}
 				start[i].setLocation(posX, posY);
-				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
+				guiGraphics.text(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
 				posY += GuideBookScreen.this.font.lineHeight;
 			}
 			return posY;
@@ -420,7 +420,7 @@ public class GuideBookScreen extends Screen {
 		}
 		
 		@Override
-		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			int posSide = posX + (pageWidth - width) / 2;
 			int posHeight = centered ? posY - 16 + (pageHeight - height) / 2 : posY;
 
@@ -446,11 +446,11 @@ public class GuideBookScreen extends Screen {
 		}
 		
 		@Override
-		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
+		int renderAndOffset(GuiGraphicsExtractor guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			int posSide = posX + (pageWidth - 16) / 2;
 			int posHeight = centered ? posY + (pageHeight) / 2 + 16 : posY + 16;
 			if (height != 16) ItemScaler.setScale(height);
-			guiGraphics.renderItem(item, posSide, posHeight);
+			guiGraphics.item(item, posSide, posHeight);
 			return posY + height;
 		}
 	}

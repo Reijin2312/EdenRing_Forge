@@ -67,18 +67,18 @@ public class EdenTests {
 
     private static void register(
             RegisterGameTestsEvent event,
-            Holder<TestEnvironmentDefinition> environment,
+            Holder<TestEnvironmentDefinition<?>> environment,
             String name,
             Consumer<GameTestHelper> test
     ) {
-        TestData<Holder<TestEnvironmentDefinition>> data = new TestData<>(environment, id(TEMPLATE), 200, 0, true);
+        TestData<Holder<TestEnvironmentDefinition<?>>> data = new TestData<>(environment, id(TEMPLATE), 200, 0, true);
         event.registerTest(id(name), new DirectTestInstance(data, test));
     }
 
     private static final class DirectTestInstance extends GameTestInstance {
         private final Consumer<GameTestHelper> test;
 
-        private DirectTestInstance(TestData<Holder<TestEnvironmentDefinition>> data, Consumer<GameTestHelper> test) {
+        private DirectTestInstance(TestData<Holder<TestEnvironmentDefinition<?>>> data, Consumer<GameTestHelper> test) {
             super(data);
             this.test = test;
         }
@@ -147,7 +147,7 @@ public class EdenTests {
             var recipe = (ShapedRecipe) h.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,key)).orElseThrow().value();
             var grid = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), recipe.getIngredients().stream()
                     .map(i -> i.map(EdenTests::example).orElse(ItemStack.EMPTY)).toList());
-            h.assertTrue(recipe.matches(grid,h.getLevel()) && recipe.assemble(grid,h.getLevel().registryAccess()).is(item), "Crafting " + key);
+            h.assertTrue(recipe.matches(grid,h.getLevel()) && recipe.assemble(grid).is(item), "Crafting " + key);
         }
         h.succeed();
     }
@@ -161,7 +161,7 @@ public class EdenTests {
         h.assertTrue(drops.size() == 1 && drops.getFirst().is(EdenItems.ASTRALLIUM), "Ore loot");
         var input = new SingleRecipeInput(drops.getFirst());
         var recipe = h.getLevel().getServer().getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, h.getLevel()).orElseThrow();
-        h.assertTrue(recipe.value().assemble(input,h.getLevel().registryAccess()).is(EdenItems.ASTRALLIUM_INGOT), "Smelting");
+        h.assertTrue(recipe.value().assemble(input).is(EdenItems.ASTRALLIUM_INGOT), "Smelting");
         h.succeed();
     }
 
@@ -169,14 +169,14 @@ public class EdenTests {
         boolean enabled = !Boolean.getBoolean("edenring.noDiskwing");
         h.assertTrue(paulevs.edenring.config.Configs.ENTITY_CONFIG.getBooleanRoot("diskwing",true) == enabled, "Wrong Diskwing config");
         boolean allowed = net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(EdenEntities.DISKWING, h.getLevel(),
-                net.minecraft.world.entity.EntitySpawnReason.NATURAL, h.absolutePos(new BlockPos(320,3,320)),h.getLevel().random);
+                net.minecraft.world.entity.EntitySpawnReason.NATURAL, h.absolutePos(new BlockPos(320,3,320)),h.getLevel().getRandom());
         h.assertTrue(allowed == enabled, "Natural Diskwing spawning " + allowed);
         var worm = h.spawn(EdenEntities.LIL_WORM, new BlockPos(2,2,2));
         var diskwing = h.spawn(EdenEntities.DISKWING, new BlockPos(3,3,3));
         h.runAfterDelay(12, () -> {
             for (var mob : List.of(worm, diskwing)) {
                 h.assertTrue(mob.isAlive() && mob.tickCount >= 10, "Mob not ticking " + mob);
-                h.assertTrue((SpawnEggItem.byId(mob.getType()) != null) == (mob == worm || enabled), "Spawn egg " + mob);
+                h.assertTrue((SpawnEggItem.byId(mob.getType()).isPresent()) == (mob == worm || enabled), "Spawn egg " + mob);
             }
             h.succeed();
         });
@@ -209,7 +209,7 @@ public class EdenTests {
                 var grid = new ArrayList<>(in);
                 while (grid.size() % width != 0) grid.add(ItemStack.EMPTY);
                 var input = CraftingInput.of(width, grid.size()/width, grid);
-                h.assertTrue(crafting.matches(input,h.getLevel()) && !crafting.assemble(input,access).isEmpty(), "Crafting failed " + key);
+                h.assertTrue(crafting.matches(input,h.getLevel()) && !crafting.assemble(input).isEmpty(), "Crafting failed " + key);
             }
             for (var ingredient : ingredients)
                 h.assertTrue(ingredient.items().findAny().isPresent(), "Missing ingredient " + key);
@@ -259,10 +259,10 @@ public class EdenTests {
         h.setBlock(pos, EdenBlocks.LIMPHIUM_SAPLING);
         var sapling = (paulevs.edenring.blocks.LimphiumSapling) EdenBlocks.LIMPHIUM_SAPLING;
         h.setBlock(pos.above(), Blocks.STONE);
-        sapling.performBonemeal(h.getLevel(),h.getLevel().random,h.absolutePos(pos),h.getBlockState(pos));
+        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos));
         h.assertBlockPresent(sapling, pos);
         h.setBlock(pos.above(), Blocks.AIR);
-        sapling.performBonemeal(h.getLevel(),h.getLevel().random,h.absolutePos(pos),h.getBlockState(pos));
+        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos));
         h.assertBlockPresent(EdenBlocks.LIMPHIUM,pos);
         h.assertBlockPresent(EdenBlocks.LIMPHIUM,pos.above());
         h.succeed();
@@ -286,11 +286,11 @@ public class EdenTests {
         var input = CraftingInput.of(2, 2, Collections.nCopies(4, shard));
         var recipes = world.getServer().getRecipeManager().getRecipes().stream().filter(r -> r.value() instanceof CraftingRecipe c && c.matches(input,world)).toList();
         h.assertTrue(recipes.size() == 1, "Conflicting gravilite recipes " + recipes);
-        var block = ((CraftingRecipe) recipes.getFirst().value()).assemble(input, world.registryAccess());
+        var block = ((CraftingRecipe) recipes.getFirst().value()).assemble(input);
         h.assertTrue(block.is(EdenBlocks.GRAVILITE_BLOCK.asItem()) && block.getCount() == 1, "Gravilite duplication");
         var unpack = CraftingInput.of(1,1,List.of(block));
         var recipe = world.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, unpack, world).orElseThrow();
-        var result = recipe.value().assemble(unpack, world.registryAccess());
+        var result = recipe.value().assemble(unpack);
         h.assertTrue(result.is(shard.getItem()) && result.getCount() == 4, "Unpacking gravilite");
         h.succeed();
     }

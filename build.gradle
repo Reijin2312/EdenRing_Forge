@@ -4,14 +4,14 @@ plugins {
     id 'net.neoforged.moddev' version "${moddev_version}"
 }
 
-archivesBaseName = project.archives_base_name
+base { archivesName = project.archives_base_name }
 version = project.mod_version
 group = project.maven_group
 
 def modId = project.findProperty('mod_id') ?: project.archives_base_name
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
     withSourcesJar()
 }
@@ -76,11 +76,11 @@ repositories {
 }
 
 dependencies {
-    implementation files("../BCLib-1.21.11/build/libs/bclib-${bclib_version}.jar",
-        "../WunderLib-1.21.11/build/libs/wunderlib-${wunderlib_version}.jar",
-        "../WorldWeaver-1.21.11/build/libs/worldweaver-${wover_version}.jar")
+    implementation files("../BCLib-26.1/build/libs/bclib-${bclib_version}.jar",
+        "../WunderLib-26.1/build/libs/wunderlib-${wunderlib_version}.jar",
+        "../WorldWeaver-26.1/build/libs/worldweaver-${wover_version}.jar")
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"
-    compileOnly "mezz.jei:jei-1.21.11-neoforge-api:${project.jei_version}"
+    compileOnly "mezz.jei:jei-26.1-neoforge-api:${project.jei_version}"
     compileOnly "maven.modrinth:jade:${project.jade_version}"
 
  }
@@ -125,7 +125,7 @@ jar { from("LICENSE") }
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += ['-Xmaxerrs', '2000']
     options.encoding = "UTF-8"
-    options.release = 21
+    options.release = 25
     options.compilerArgs += ['-Xmaxerrs', '1000']
 }
 

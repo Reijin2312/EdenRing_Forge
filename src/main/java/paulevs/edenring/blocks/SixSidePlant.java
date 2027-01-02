@@ -100,7 +100,7 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 	
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
+		var tool = builder.getParameter(LootContextParams.TOOL);
 		if (tool != null && (isShears(tool) || hasSilkTouch(tool))) {
 			int count = getCount(state);
 			return count > 0 ? Lists.newArrayList(new ItemStack(this, count)) : Lists.newArrayList();
@@ -170,12 +170,12 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 		return result;
 	}
 	
-	private boolean isShears(ItemStack tool) {
-		return BaseShearsItem.isShear(tool);
+	private boolean isShears(net.minecraft.world.item.ItemInstance tool) {
+		return (tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_DIG) || tool.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR));
 	}
 	
-	private boolean hasSilkTouch(ItemStack tool) {
-		return EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH));
+	private boolean hasSilkTouch(net.minecraft.world.item.ItemInstance tool) {
+		return tool.getTagEnchantments().keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH));
 	}
 	
 	@Override

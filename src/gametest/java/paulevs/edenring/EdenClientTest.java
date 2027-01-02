@@ -23,6 +23,7 @@ public class EdenClientTest {
     private static volatile BlockPos surface;
     private static String id;
     private static int stage;
+    private static net.minecraft.client.gui.screens.Screen confirmed;
     private static int ticks;
 
     private static boolean pagingBack;
@@ -130,7 +131,8 @@ public class EdenClientTest {
             return;
         }
         if (stage == 0 && game.screen instanceof org.betterx.wover.ui.impl.client.WelcomeScreen) game.screen.onClose();
-        if (stage == 13 && game.screen instanceof org.betterx.bclib.client.gui.screens.ConfirmFixScreen screen) {
+        if (stage == 13 && game.screen instanceof org.betterx.bclib.client.gui.screens.ConfirmFixScreen screen && confirmed != screen) {
+            confirmed = screen;
             // Accept both default options on BCLib's migration prompt for the test save.
             try {
                 var confirm = screen.getClass().getDeclaredMethod("resolve", boolean.class, boolean.class);
@@ -141,7 +143,8 @@ public class EdenClientTest {
             }
             return;
         }
-        if (stage == 13 && game.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen screen) {
+        if (stage == 13 && game.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen screen && confirmed != screen) {
+            confirmed = screen;
             var skip = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString();
             screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
                     .map(net.minecraft.client.gui.components.Button.class::cast)
@@ -187,6 +190,15 @@ public class EdenClientTest {
             }
             for (var painting : paulevs.edenring.paintings.EdenPaintings.getPaintings())
                 check(game.getResourceManager().getResource(painting.getTexture()).isPresent(), "Missing painting " + painting.getTexture());
+            game.options.pauseOnLostFocus = false;
+            game.options.renderDistance().set(5);
+            game.options.simulationDistance().set(5);
+            id = "eden-test-" + System.currentTimeMillis();
+            var settings = new LevelSettings(id, GameType.CREATIVE, LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
+            game.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(1, false, false),
+                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
+                new TitleScreen());
+        } else if (stage == 1 && game.player != null && game.screen == null) {
             var models = game.getModelManager();
             for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
                 var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
@@ -194,33 +206,26 @@ public class EdenClientTest {
                 var state = new net.minecraft.client.renderer.item.ItemStackRenderState();
                 game.getItemModelResolver().updateForTopItem(state, item.getDefaultInstance(),
                         net.minecraft.world.item.ItemDisplayContext.GUI, null, null, 0);
-                var sprite = state.pickParticleIcon(net.minecraft.util.RandomSource.create(1));
-                check(!state.isEmpty() && sprite != null && !sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken item " + key);
+                var sprite = state.pickParticleMaterial(net.minecraft.util.RandomSource.create(1));
+                check(!state.isEmpty() && sprite != null && !sprite.sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken item " + key);
             }
             for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
                 if (!net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("edenring")) continue;
                 for (var state : block.getStateDefinition().getPossibleStates()) {
                     if (state.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL) continue;
-                    var model = game.getBlockRenderer().getBlockModel(state);
+                    var model = models.getBlockStateModelSet().get(state);
                     for (int i = -1; i < 6; i++) {
                         var side = i < 0 ? null : net.minecraft.core.Direction.from3DDataValue(i);
-                        check(model != models.getMissingBlockStateModel(), "Missing " + state);
-                        for (var part : model.collectParts(net.minecraft.util.RandomSource.create(1)))
+                        check(model != models.getBlockStateModelSet().missingModel(), "Missing " + state);
+                        var parts = new java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+                        model.collectParts(net.minecraft.util.RandomSource.create(1), parts);
+                        for (var part : parts)
                         for (var quad : part.getQuads(side)) {
-                            check(!quad.sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken block " + state);
+                            check(!quad.materialInfo().sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken block " + state);
                         }
                     }
                 }
             }
-            game.options.pauseOnLostFocus = false;
-            game.options.renderDistance().set(5);
-            game.options.simulationDistance().set(5);
-            id = "eden-test-" + System.currentTimeMillis();
-            var settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.NORMAL, true, new net.minecraft.world.level.gamerules.GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures()), WorldDataConfiguration.DEFAULT);
-            game.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(1, false, false),
-                registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
-                new TitleScreen());
-        } else if (stage == 1 && game.player != null && game.screen == null) {
             stage++;
             var server = game.getSingleplayerServer();
             server.execute(() -> {

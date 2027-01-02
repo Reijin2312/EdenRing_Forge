@@ -6,7 +6,7 @@ import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -55,20 +55,20 @@ public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvi
 	
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool == null || EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().noneMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
+		var tool = builder.getParameter(LootContextParams.TOOL);
+		if (tool == null || tool.getTagEnchantments().keySet().stream().noneMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
 			return Collections.singletonList(new ItemStack(Blocks.DIRT));
 		}
 		return Collections.singletonList(new ItemStack(this));
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier blockId) {
+	public UnbakedModel getItemModel(Identifier blockId) {
 		return this.getBlockModel(blockId, this.defaultBlockState());
 	}
 	
 	@Override
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%top%", "minecraft:block/grass_block_top");

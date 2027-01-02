@@ -63,8 +63,8 @@ public class DiskwingEntity extends DespawnableAnimal {
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData entityData) {
 		SpawnGroupData data = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
 
-		this.entityData.set(VARIANT, world.getLevel().random.nextInt(DiskwingType.VALUES.length));
-		this.entityData.set(SIZE, world.getLevel().random.nextInt(255));
+		this.entityData.set(VARIANT, world.getLevel().getRandom().nextInt(DiskwingType.VALUES.length));
+		this.entityData.set(SIZE, world.getLevel().getRandom().nextInt(255));
 
 		anchorPoint = this.blockPosition().above(5);
 

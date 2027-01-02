@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -46,7 +46,7 @@ public class MycoticLanternBlock extends BaseBlockNotFull implements RuntimeBloc
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		String texture = itemID.getNamespace() + ":block/" + itemID.getPath();
 		textures.put("%side%", texture + "_side");

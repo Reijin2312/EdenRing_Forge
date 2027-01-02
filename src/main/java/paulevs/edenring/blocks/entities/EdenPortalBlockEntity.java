@@ -98,7 +98,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 			preExit = blockPos.mutable();
 			getLand(destination, preExit);
 			if (preExit.getY() == 130 && destination.getBlockState(preExit.below(2)).isAir()) {
-				EdenFeatures.placeInWorld(EdenFeatures.SMALL_ISLAND, destination, preExit.below(2), destination.random);
+				EdenFeatures.placeInWorld(EdenFeatures.SMALL_ISLAND, destination, preExit.below(2), destination.getRandom());
 			}
 			EdenPortal.buildPortal(destination, preExit);
 		}
@@ -153,7 +153,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		if (size == 0) {
 			return null;
 		}
-		BlockEntity target = size == 1 ? entityList.get(0) : entityList.get(level.random.nextInt(size));
+		BlockEntity target = size == 1 ? entityList.get(0) : entityList.get(level.getRandom().nextInt(size));
 		return target.getBlockPos().mutable();
 	}
 	

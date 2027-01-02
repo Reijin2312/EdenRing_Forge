@@ -3,7 +3,9 @@ package paulevs.edenring.client.environment.renderers;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.DepthTestFunction;
+import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
@@ -25,8 +27,8 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     private static final RenderPipeline SOLID = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
             .withLocation(EdenRing.makeID("pipeline/background"))
             .withVertexShader("core/stars").withFragmentShader("core/stars")
-            .withBlend(BlendFunction.TRANSLUCENT).withDepthWrite(false).withCull(false)
-            .withDepthTestFunction(DepthTestFunction.NO_DEPTH_TEST)
+            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withCull(false)
+            .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
             .withVertexFormat(DefaultVertexFormat.POSITION, VertexFormat.Mode.QUADS).build();
 
     private static RenderPipeline pipeline(String name, boolean colored, BlendFunction blend) {
@@ -34,8 +36,8 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
         return RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                 .withLocation(EdenRing.makeID("pipeline/" + name))
                 .withVertexShader(shader).withFragmentShader(shader).withSampler("Sampler0")
-                .withBlend(blend).withCull(false).withDepthWrite(colored)
-                .withDepthTestFunction(colored ? DepthTestFunction.LEQUAL_DEPTH_TEST : DepthTestFunction.NO_DEPTH_TEST)
+                .withColorTargetState(new ColorTargetState(blend)).withCull(false)
+                .withDepthStencilState(new DepthStencilState(colored ? CompareOp.LESS_THAN_OR_EQUAL : CompareOp.ALWAYS_PASS, colored))
                 .withVertexFormat(colored ? DefaultVertexFormat.POSITION_TEX_COLOR : DefaultVertexFormat.POSITION_TEX,
                         VertexFormat.Mode.QUADS).build();
     }

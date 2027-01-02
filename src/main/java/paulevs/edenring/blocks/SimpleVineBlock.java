@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,7 +41,7 @@ public class SimpleVineBlock extends BaseVineBlock {
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures);
 		return ModelsHelper.fromPattern(pattern);
 	}
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();

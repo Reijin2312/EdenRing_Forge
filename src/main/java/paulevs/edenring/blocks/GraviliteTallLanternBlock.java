@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -39,7 +39,7 @@ public class GraviliteTallLanternBlock extends BaseRotatedPillarBlock implements
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier resourceLocation) {
+	public UnbakedModel getItemModel(Identifier resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/gravilite_lantern_tall.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);
 	}

@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -18,7 +18,7 @@ public class AlaespesSmallBlock extends OverlayPlantBlock {
 	}
 
 	@Override
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%texture%", modId + ":block/alaespes_color");
@@ -28,7 +28,7 @@ public class AlaespesSmallBlock extends OverlayPlantBlock {
 	}
 
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%texture%", modId + ":block/alaespes_color");

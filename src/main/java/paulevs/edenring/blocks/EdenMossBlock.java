@@ -6,7 +6,7 @@ import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -51,7 +51,7 @@ public class EdenMossBlock extends BonemealableFeaturePlacerBlock implements Run
 	}
 	
 	@Override
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -62,7 +62,7 @@ public class EdenMossBlock extends BonemealableFeaturePlacerBlock implements Run
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();

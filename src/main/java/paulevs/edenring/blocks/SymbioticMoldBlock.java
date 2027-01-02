@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -24,7 +24,7 @@ public class SymbioticMoldBlock extends CeilPlantBlock implements RuntimeBlockMo
 	
 	@Override
 	@Nullable
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();

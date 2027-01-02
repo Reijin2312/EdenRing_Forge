@@ -5,6 +5,11 @@
         "texture": "edenring:astrallium"
       }
     ],
+    "humanoid_baby": [
+      {
+        "texture": "edenring:astrallium"
+      }
+    ],
     "humanoid_leggings": [
       {
         "texture": "edenring:astrallium"

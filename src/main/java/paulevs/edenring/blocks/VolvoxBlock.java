@@ -4,7 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
@@ -51,7 +51,7 @@ public class VolvoxBlock extends SlimeBlock implements RenderLayerProvider, Runt
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		Optional<String> pattern = PatternsHelper.createBlockColored(itemID);
 		return ModelsHelper.fromPattern(pattern);
 	}

@@ -2,7 +2,7 @@ package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
 
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -75,10 +75,10 @@ public class AquatusRootsBlock extends BaseBlockNotFull implements RenderLayerPr
 		}
 		return state;
 	}
-	public BlockModel getItemModel(Identifier resourceLocation) {
+	public UnbakedModel getItemModel(Identifier resourceLocation) {
 		return ModelsHelper.createBlockItem(resourceLocation);
 	}
-	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public @Nullable UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		Identifier texture = blockState.getValue(UP) ? EdenRing.makeID("aquatus_outer_leaves") : blockId;
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, texture);
 		return ModelsHelper.fromPattern(pattern);

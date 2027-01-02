@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -79,7 +79,7 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 
 	
 	@Override
-	public BlockModel getItemModel(Identifier resourceLocation) {
+	public UnbakedModel getItemModel(Identifier resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/pulse_tree_up.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);
 	}

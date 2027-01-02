@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -40,20 +40,20 @@ public class TexturedTerrainBlock extends GrassBlock implements RuntimeBlockMode
 	
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool == null || !EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
+		var tool = builder.getParameter(LootContextParams.TOOL);
+		if (tool == null || !tool.getTagEnchantments().keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH))) {
 			return Collections.singletonList(new ItemStack(Blocks.DIRT));
 		}
 		return Collections.singletonList(new ItemStack(this));
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier blockId) {
+	public UnbakedModel getItemModel(Identifier blockId) {
 		return this.getBlockModel(blockId, this.defaultBlockState());
 	}
 	
 	@Override
-	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();

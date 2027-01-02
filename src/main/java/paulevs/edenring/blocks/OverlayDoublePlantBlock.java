@@ -7,7 +7,7 @@ import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
@@ -55,7 +55,7 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -86,8 +86,8 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	@Override
 	@SuppressWarnings("unchecked")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool != null && (BaseShearsItem.isShear(tool) || EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH)))) {
+		var tool = builder.getParameter(LootContextParams.TOOL);
+		if (tool != null && ((tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_DIG) || tool.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR)) || tool.getTagEnchantments().keySet().stream().anyMatch(enchantment -> enchantment.is(Enchantments.SILK_TOUCH)))) {
 			return Lists.newArrayList(new ItemStack(this));
 		}
 		else {

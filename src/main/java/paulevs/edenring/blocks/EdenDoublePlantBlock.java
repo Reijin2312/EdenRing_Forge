@@ -4,7 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Holder;
@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements RuntimeBlockModelProvider {
-	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public @Nullable UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath() + (blockState.getValue(TOP) ? "_top" : "_bottom");
 		Map<String, String> textures = Maps.newHashMap();
@@ -61,7 +61,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 		}
 		return model.build();
 	}
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		return  ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_top"));
 	}
 	
@@ -74,8 +74,8 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 	@Override
 	@SuppressWarnings("unchecked")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool != null && (BaseShearsItem.isShear(tool) || EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().anyMatch(key -> key.is(Enchantments.SILK_TOUCH)))) {
+		var tool = builder.getParameter(LootContextParams.TOOL);
+		if (tool != null && ((tool.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.SHEARS_DIG) || tool.is(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR)) || tool.getTagEnchantments().keySet().stream().anyMatch(key -> key.is(Enchantments.SILK_TOUCH)))) {
 			return Lists.newArrayList(new ItemStack(this));
 		}
 		else {

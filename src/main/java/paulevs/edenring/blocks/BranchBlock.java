@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -111,7 +111,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%texture%", itemID.getNamespace() + ":block/" + itemID.getPath());
 		Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.BLOCK_BRANCH_CENTER, textures);

@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
@@ -54,7 +54,7 @@ public class GravityCompressorBlock extends BaseBlock implements RuntimeBlockMod
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier blockId) {
+	public UnbakedModel getItemModel(Identifier blockId) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();

@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
@@ -41,7 +41,7 @@ public class GraviliteBlock extends BaseRotatedPillarBlock implements RuntimeBlo
 	}
 	
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();

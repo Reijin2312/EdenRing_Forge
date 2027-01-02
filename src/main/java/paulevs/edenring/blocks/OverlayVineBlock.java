@@ -6,7 +6,7 @@ import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.block.model.BlockModel;
+
 
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.Identifier;
@@ -32,7 +32,7 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 	public OverlayVineBlock() {
 		super();
 	}
-	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+	public @Nullable UnbakedModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		if (blockState.getValue(BaseVineBlock.SHAPE) == TripleShape.BOTTOM) {
@@ -61,7 +61,7 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 		}
 		return model.build();
 	}
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();

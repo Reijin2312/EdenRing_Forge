@@ -3,7 +3,7 @@ package paulevs.edenring.blocks;
 import net.neoforged.api.distmarker.Dist;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.resources.model.UnbakedModel;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
@@ -22,7 +22,7 @@ public class Parignum extends SixSidePlant {
 
 
 	@Override
-	public BlockModel getItemModel(Identifier itemID) {
+	public UnbakedModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -31,7 +31,7 @@ public class Parignum extends SixSidePlant {
 		Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.ITEM_TINTED_OVERLAY, textures);
 		return ModelsHelper.fromPattern(pattern);
 	}
-	private BlockModel makeModel(Identifier stateId, String overlay) {
+	private UnbakedModel makeModel(Identifier stateId, String overlay) {
 		String path = stateId.getPath();
 		if (path.startsWith("block/")) {
 			path = path.substring("block/".length());

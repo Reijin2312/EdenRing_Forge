@@ -17,7 +17,7 @@ import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -49,7 +49,7 @@ public class EdenPaintingRenderer extends EntityRenderer<EdenPainting, EdenPaint
         var cross = painting.getDirection().getCounterClockWise();
         for (int x = 0; x < state.info.getWidth() / 16; x++)
             for (int y = 0; y < state.info.getHeight() / 16; y++)
-                state.lightCoords = Math.max(state.lightCoords, LevelRenderer.getLightColor(painting.level(), painting.blockPosition().relative(cross, x).above(y)));
+                state.lightCoords = Math.max(state.lightCoords, LevelRenderer.getLightCoords(painting.level(), painting.blockPosition().relative(cross, x).above(y)));
     }
 
     @Override public void submit(State state, PoseStack stack, SubmitNodeCollector nodes, CameraRenderState camera) {

@@ -24,5 +24,6 @@
     "minecraft:visual/cloud_height": 128.0,
     "minecraft:visual/cloud_color": "#ffffffff"
   },
-  "timelines": "#minecraft:in_overworld"
+  "timelines": "#minecraft:in_overworld",
+  "has_ender_dragon_fight": false
 }
