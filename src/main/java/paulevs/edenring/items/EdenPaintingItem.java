@@ -35,20 +35,20 @@ public class EdenPaintingItem extends HangingEntityItem implements ItemModelProv
 		
 		Level level = useOnContext.getLevel();
 		HangingEntity hangingEntity = new EdenPainting(level, relativePos, direction);
-		CustomData customData = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+		var customData = itemStack.get(DataComponents.ENTITY_DATA);
 
-		if (!customData.isEmpty()) {
+		if (customData != null) {
 			EntityType.updateCustomEntityTag(level, player, hangingEntity, customData);
 		}
 		
 		if (hangingEntity.survives()) {
-			if (!level.isClientSide) {
+			if (!level.isClientSide()) {
 				hangingEntity.playPlacementSound();
 				level.gameEvent(player, GameEvent.ENTITY_PLACE, clickedPos);
 				level.addFreshEntity(hangingEntity);
 			}
 			itemStack.shrink(1);
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.SUCCESS;
 		}
 		
 		return InteractionResult.CONSUME;

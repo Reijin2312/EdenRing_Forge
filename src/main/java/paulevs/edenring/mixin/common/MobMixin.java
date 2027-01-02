@@ -8,7 +8,8 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(Mob.class)
 public abstract class MobMixin extends EntityMixin{
 
-    @Shadow
-    public abstract <T extends Mob> T convertTo(EntityType entityType, boolean keepInventory);
-
+    protected <T extends Mob> void edenConvert(EntityType<T> type) {
+        var mob = (Mob) (Object) this;
+        mob.convertTo(type, net.minecraft.world.entity.ConversionParams.single(mob, true, true), converted -> {});
+    }
 }

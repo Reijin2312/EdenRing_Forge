@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.0,
-  "ingredient": {
-    "item": "edenring:volvox_block_dense"
-  },
+  "ingredient": "edenring:volvox_block_dense",
   "result": {
     "id": "minecraft:slime_ball"
   }

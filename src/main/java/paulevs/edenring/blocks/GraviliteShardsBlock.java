@@ -1,15 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.UnbakedModel;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -17,22 +15,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.betterx.bclib.blocks.BaseAttachedBlock;
-import org.betterx.bclib.client.models.BasePatterns;
 import org.betterx.bclib.client.models.ModelsHelper;
-import org.betterx.bclib.client.models.PatternsHelper;
 import org.betterx.bclib.client.render.BCLRenderLayer;
 import org.betterx.bclib.interfaces.RenderLayerProvider;
 import org.betterx.bclib.interfaces.RuntimeBlockModelProvider;
 
 import java.util.EnumMap;
-import java.util.Map;
-import java.util.Optional;
 
 public class GraviliteShardsBlock extends BaseAttachedBlock implements RenderLayerProvider, RuntimeBlockModelProvider {
 	private static final EnumMap<Direction, VoxelShape> BOUNDING_SHAPES = Maps.newEnumMap(Direction.class);
 	
 	public GraviliteShardsBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).lightLevel(state -> 15).noCollission().noOcclusion());
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER).lightLevel(state -> 15).noCollision().noOcclusion());
 	}
 	
 	@Override
@@ -45,32 +39,10 @@ public class GraviliteShardsBlock extends BaseAttachedBlock implements RenderLay
 		return BCLRenderLayer.CUTOUT;
 	}
 	
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		ResourceLocation shardsUp = ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath());
 
-		if (!modelCache.containsKey(shardsUp)) {
-			Map<String, String> textures = Maps.newHashMap();
-			textures.put("%modid%", stateId.id().getNamespace());
-			textures.put("%texture%", stateId.id().getPath());
-			Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures);
-			BlockModel model = ModelsHelper.fromPattern(pattern);
-			modelCache.put(shardsUp, model);
-		}
-		
-		Direction facing = blockState.getValue(FACING);
-		if (facing == Direction.UP) {
-			return modelCache.get(shardsUp);
-		}
-		
-		Transformation transformation = new Transformation(null, facing.getRotation(), null, null);
-		return ModelsHelper.createMultiVariant(shardsUp, transformation, false);
-	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		return ModelsHelper.createBlockItem(itemID);
 	}
 	

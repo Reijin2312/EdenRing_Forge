@@ -1,7 +1,7 @@
 package paulevs.edenring.registries;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -11,16 +11,9 @@ import paulevs.edenring.EdenRing;
 import paulevs.edenring.blocks.entities.EdenPortalBlockEntity;
 
 public class EdenBlockEntities {
-	private static final ResourceLocation EDEN_PORTAL_ID = EdenRing.makeID("eden_portal");
+	private static final Identifier EDEN_PORTAL_ID = EdenRing.makeID("eden_portal");
 
-	public static final BlockEntityType<EdenPortalBlockEntity> EDEN_PORTAL = build(BlockEntityType.Builder.of(
-			EdenPortalBlockEntity::new,
-			EdenBlocks.PORTAL_CENTER
-	));
-
-	private static <T extends BlockEntity> BlockEntityType<T> build(BlockEntityType.Builder<T> builder) {
-		return builder.build(null);
-	}
+	public static final BlockEntityType<EdenPortalBlockEntity> EDEN_PORTAL = new BlockEntityType<>(EdenPortalBlockEntity::new, EdenBlocks.PORTAL_CENTER);
 
 	public static void onRegister(RegisterEvent event) {
 		if (!event.getRegistryKey().equals(Registries.BLOCK_ENTITY_TYPE)) {

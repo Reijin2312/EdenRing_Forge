@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "sign",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_planks"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:balloon_mushroom_planks",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "###",

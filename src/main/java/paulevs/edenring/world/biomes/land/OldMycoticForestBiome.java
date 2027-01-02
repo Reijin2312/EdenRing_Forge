@@ -14,7 +14,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class OldMycoticForestBiome extends EdenRingBiome.Config {
     public OldMycoticForestBiome() {
-        super(EdenBiomes.OLD_MYCOTIC_FOREST.location());
+        super(EdenBiomes.OLD_MYCOTIC_FOREST.identifier());
     }
 
     @Override

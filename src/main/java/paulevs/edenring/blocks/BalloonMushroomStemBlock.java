@@ -1,14 +1,14 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -35,7 +35,7 @@ import java.util.Map;
 
 public class BalloonMushroomStemBlock extends BaseBlockNotFull implements RenderLayerProvider, RuntimeBlockModelProvider {
 	public static final EnumProperty<BalloonMushroomStemState> BALLOON_MUSHROOM_STEM = EdenBlockProperties.BALLOON_MUSHROOM_STEM;
-	private static final Map<BalloonMushroomStemState, ResourceLocation> MODELS = Maps.newEnumMap(BalloonMushroomStemState.class);
+	private static final Map<BalloonMushroomStemState, Identifier> MODELS = Maps.newEnumMap(BalloonMushroomStemState.class);
 	private static final Map<BalloonMushroomStemState, VoxelShape> SHAPES = Maps.newEnumMap(BalloonMushroomStemState.class);
 	
 	public BalloonMushroomStemBlock() {
@@ -78,10 +78,9 @@ public class BalloonMushroomStemBlock extends BaseBlockNotFull implements Render
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		BalloonMushroomStemState state = blockState.getValue(BALLOON_MUSHROOM_STEM);
-		ResourceLocation modelId = MODELS.get(state);
+		Identifier modelId = MODELS.get(state);
 		if (modelId != null) {
 			if (state == BalloonMushroomStemState.NORTH_SOUTH) {
 				return ModelsHelper.createRotatedModel(modelId, Axis.Z);
@@ -117,10 +116,10 @@ public class BalloonMushroomStemBlock extends BaseBlockNotFull implements Render
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		if (!canSurvive(state, world, pos)) {
 			if (world.getBlockState(pos.above()).is(EdenBlocks.BALLOON_MUSHROOM_BLOCK) && !world.getBlockState(pos.above(2)).is(EdenBlocks.BALLOON_MUSHROOM_BLOCK)) {
-				world.removeBlock(pos.above(), true);
+				if (world instanceof LevelAccessor accessor) accessor.removeBlock(pos.above(), true);
 			}
 			return Blocks.AIR.defaultBlockState();
 		}
@@ -128,7 +127,7 @@ public class BalloonMushroomStemBlock extends BaseBlockNotFull implements Render
 	}
 	
 	@Override
-	public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+	public boolean propagatesSkylightDown(BlockState blockState) {
 		return blockState.getFluidState().isEmpty();
 	}
 	

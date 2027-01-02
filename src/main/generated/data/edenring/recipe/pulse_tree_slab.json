@@ -3,9 +3,7 @@
   "category": "building",
   "group": "slab",
   "key": {
-    "#": {
-      "item": "edenring:pulse_tree_planks"
-    }
+    "#": "edenring:pulse_tree_planks"
   },
   "pattern": [
     "###"

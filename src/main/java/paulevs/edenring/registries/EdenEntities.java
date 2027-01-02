@@ -1,6 +1,6 @@
 package paulevs.edenring.registries;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -22,11 +22,11 @@ import paulevs.edenring.entities.EdenPainting;
 import paulevs.edenring.entities.LightningRayEntity;
 
 public class EdenEntities {
-	private static final ResourceLocation LIL_WORM_ID = EdenRing.makeID("lil_worm");
-    public static final EntityType<LilWormEntity> LIL_WORM = EntityType.Builder.<LilWormEntity>of(LilWormEntity::new, MobCategory.CREATURE).sized(0.5F, 0.2F).build(LIL_WORM_ID.toString());
-    private static final ResourceLocation DISKWING_ID = EdenRing.makeID("diskwing");
-	private static final ResourceLocation LIGHTNING_RAY_ID = EdenRing.makeID("lightning_ray");
-	private static final ResourceLocation LIMPHIUM_PAINTING_ID = EdenRing.makeID("limphium_painting");
+	private static final Identifier LIL_WORM_ID = EdenRing.makeID("lil_worm");
+    public static final EntityType<LilWormEntity> LIL_WORM = EntityType.Builder.<LilWormEntity>of(LilWormEntity::new, MobCategory.CREATURE).sized(0.5F, 0.2F).build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, LIL_WORM_ID));
+    private static final Identifier DISKWING_ID = EdenRing.makeID("diskwing");
+	private static final Identifier LIGHTNING_RAY_ID = EdenRing.makeID("lightning_ray");
+	private static final Identifier LIMPHIUM_PAINTING_ID = EdenRing.makeID("limphium_painting");
 
 	// Living //
 	public static final EntityType<DiskwingEntity> DISKWING = build("diskwing", MobCategory.AMBIENT, 0.9F, 0.25F, DiskwingEntity::new);
@@ -39,7 +39,7 @@ public class EdenEntities {
 			.sized(0.5F, 0.5F)
 			.clientTrackingRange(10)
 			.updateInterval(Integer.MAX_VALUE)
-			.build(LIMPHIUM_PAINTING_ID.toString());
+			.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, LIMPHIUM_PAINTING_ID));
 
 	private static boolean spawnEggsRegistered;
 	private static boolean spawnRulesRegistered;
@@ -71,9 +71,9 @@ public class EdenEntities {
 			return;
 		}
 		spawnEggsRegistered = true;
-        EdenItems.REGISTRY.registerEgg("spawn_egg_lil_worm", new net.neoforged.neoforge.common.DeferredSpawnEggItem(() -> LIL_WORM, 0xE2C98D, 0x78674F, new net.minecraft.world.item.Item.Properties()));
+        EdenItems.REGISTRY.registerEgg("spawn_egg_lil_worm", new org.betterx.bclib.items.BaseSpawnEggItem(LIL_WORM, 0xE2C98D, 0x78674F, new net.minecraft.world.item.Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, EdenRing.makeID("spawn_egg_" + LIL_WORM_ID.getPath())))));
 		if (isDiskwingEnabled()) {
-			EdenItems.REGISTRY.registerEgg("spawn_egg_diskwing", new net.neoforged.neoforge.common.DeferredSpawnEggItem(() -> DISKWING, 0x5b3e52, 0x978090, new net.minecraft.world.item.Item.Properties()));
+			EdenItems.REGISTRY.registerEgg("spawn_egg_diskwing", new org.betterx.bclib.items.BaseSpawnEggItem(DISKWING, 0x5b3e52, 0x978090, new net.minecraft.world.item.Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, EdenRing.makeID("spawn_egg_" + "diskwing")))));
 		}
 	}
 
@@ -86,7 +86,7 @@ public class EdenEntities {
 	) {
 		var builder = EntityType.Builder.of(entity, group).sized(width, height);
         if (group == MobCategory.MISC) builder.noSummon();
-        return builder.build(EdenRing.makeID(name).toString());
+        return builder.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, EdenRing.makeID(name)));
 	}
 
 	private static void setupSpawnRules() {

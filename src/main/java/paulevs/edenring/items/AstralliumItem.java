@@ -11,11 +11,7 @@ import java.util.List;
 
 public class AstralliumItem extends Item {
     public AstralliumItem(Properties properties) {
-        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
+        super(properties.stacksTo(64).rarity(Rarity.COMMON));
     }
 
-    @Override
-    public void appendHoverText(ItemStack itemstack, TooltipContext context, List<Component> list, TooltipFlag flag) {
-        super.appendHoverText(itemstack, context, list, flag);
-    }
 }

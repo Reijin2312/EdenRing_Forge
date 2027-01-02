@@ -1,84 +1,37 @@
 package paulevs.edenring.client.environment.renderers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Camera;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.DimensionSpecialEffects;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.CloudStatus;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.state.*;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.*;
 import org.joml.Matrix4f;
 
-public class EdenDimensionEffects extends DimensionSpecialEffects {
-	private final EdenSkyRenderer skyRenderer;
-	private final EdenCloudRenderer cloudRenderer;
-	private final EdenWeatherRenderer weatherRenderer;
+public record EdenDimensionEffects(EdenSkyRenderer sky, EdenCloudRenderer clouds, EdenWeatherRenderer weather)
+        implements CustomSkyboxRenderer, CustomCloudsRenderer, CustomWeatherEffectRenderer {
+    @Override public boolean renderSky(LevelRenderState state, SkyRenderState skyState, Matrix4f view, Runnable setupFog) {
+        var client = Minecraft.getInstance();
+        setupFog.run();
+        sky.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), view);
+        return true;
+    }
 
-	public EdenDimensionEffects(EdenSkyRenderer skyRenderer, EdenCloudRenderer cloudRenderer, EdenWeatherRenderer weatherRenderer) {
-		super(Float.NaN, false, SkyType.END, true, false);
-		this.skyRenderer = skyRenderer;
-		this.cloudRenderer = cloudRenderer;
-		this.weatherRenderer = weatherRenderer;
-	}
+    @Override public boolean renderClouds(LevelRenderState state, Vec3 pos, CloudStatus status, int color, float height, Matrix4f view) {
+        var client = Minecraft.getInstance();
+        var stack = new PoseStack();
+        stack.mulPose(view);
+        clouds.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack,
+                client.gameRenderer.getMainCamera(), client.gameRenderer.getProjectionMatrix(client.options.fov().get()));
+        return true;
+    }
 
-	@Override
-	public Vec3 getBrightnessDependentFogColor(Vec3 color, float sunHeight) {
-		return color.scale(0.15F);
-	}
-
-	@Override
-	public float[] getSunriseColor(float timeOfDay, float partialTicks) {
-		return null;
-	}
-
-	@Override
-	public boolean isFoggyAt(int x, int z) {
-		return false;
-	}
-
-	@Override
-	public boolean renderSky(
-			ClientLevel level,
-			int ticks,
-			float partialTick,
-			Matrix4f positionMatrix,
-			Camera camera,
-			Matrix4f projectionMatrix,
-			boolean isFoggy,
-			Runnable setupFog
-	) {
-		setupFog.run();
-		skyRenderer.render(level, partialTick, positionMatrix, projectionMatrix);
-		return true;
-	}
-
-	@Override
-	public boolean renderClouds(
-			ClientLevel level,
-			int ticks,
-			float partialTick,
-			PoseStack stack,
-			double camX,
-			double camY,
-			double camZ,
-			Matrix4f positionMatrix,
-			Matrix4f projectionMatrix
-	) {
-		
-		cloudRenderer.render(level, partialTick, stack, net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera(), projectionMatrix);
-		return true;
-	}
-
-	@Override
-	public boolean renderSnowAndRain(
-			ClientLevel level,
-			int ticks,
-			float partialTick,
-			LightTexture lightTexture,
-			double camX,
-			double camY,
-			double camZ
-	) {
-		weatherRenderer.render(level, partialTick, new PoseStack(), net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera(), lightTexture);
-		return true;
-	}
+    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, MultiBufferSource buffers, Vec3 pos) {
+        var client = Minecraft.getInstance();
+        var stack = new PoseStack();
+        stack.mulPose(new org.joml.Quaternionf(client.gameRenderer.getMainCamera().rotation()).conjugate());
+        weather.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack, client.gameRenderer.getMainCamera());
+        return true;
+    }
 }

@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "barrel",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_planks"
-    },
-    "S": {
-      "item": "edenring:balloon_mushroom_slab"
-    }
+    "#": "edenring:balloon_mushroom_planks",
+    "S": "edenring:balloon_mushroom_slab"
   },
   "pattern": [
     "#S#",

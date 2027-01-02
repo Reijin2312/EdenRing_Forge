@@ -1,15 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.UnbakedModel;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -23,7 +21,6 @@ import org.betterx.bclib.interfaces.RuntimeBlockModelProvider;
 import paulevs.edenring.EdenRing;
 
 import java.util.EnumMap;
-import java.util.Map;
 import java.util.Optional;
 
 public class GraviliteLanternBlock extends BaseAttachedBlock implements RuntimeBlockModelProvider {
@@ -34,17 +31,10 @@ public class GraviliteLanternBlock extends BaseAttachedBlock implements RuntimeB
 		registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.UP));
 	}
 	
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		Direction facing = blockState.getValue(FACING);
-		Transformation transformation = new Transformation(null, facing.getRotation(), null, null);
-		return ModelsHelper.createMultiVariant(EdenRing.makeID("block/gravilite_lantern"), transformation, false);
-	}
+
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/gravilite_lantern.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);
 	}

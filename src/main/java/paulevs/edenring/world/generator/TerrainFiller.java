@@ -14,10 +14,10 @@ public class TerrainFiller {
 	private static final BlockState STONE = Blocks.STONE.defaultBlockState();
 	
 	public static InterpolationCell fill(ChunkAccess chunkAccess) {
-		short minY = (short) chunkAccess.getMinBuildHeight();
-		short maxY = (short) chunkAccess.getMaxBuildHeight();
+		short minY = (short) chunkAccess.getMinY();
+		short maxY = (short) chunkAccess.getMaxY();
 		ChunkPos chunkPos = chunkAccess.getPos();
-		final BlockPos origin = new BlockPos(chunkPos.getMinBlockX(), chunkAccess.getMinBuildHeight(), chunkPos.getMinBlockZ());
+		final BlockPos origin = new BlockPos(chunkPos.getMinBlockX(), chunkAccess.getMinY(), chunkPos.getMinBlockZ());
 		final short maxCell = (short) ((maxY - minY) / 8 + 1);
 		
 		TerrainGenerator generator = MultiThreadGenerator.getTerrainGenerator();
@@ -36,7 +36,7 @@ public class TerrainFiller {
 			pos.setY(y);
 			wpos.setY(y);
 			short sectionY = (short) chunkAccess.getSectionIndexFromSectionY(y >> 4);
-			if (sectionY < 0 || sectionY >= chunkAccess.getMaxSection()) continue;
+			if (sectionY < 0 || sectionY >= chunkAccess.getSectionsCount()) continue;
 			LevelChunkSection section = chunkAccess.getSection(sectionY);
 			for (int x = 0; x < 16; x++) {
 				pos.setX(x);

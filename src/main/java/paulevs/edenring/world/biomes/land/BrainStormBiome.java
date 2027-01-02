@@ -11,7 +11,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class BrainStormBiome extends EdenRingBiome.Config {
     public BrainStormBiome() {
-        super(EdenBiomes.BRAINSTORM.location());
+        super(EdenBiomes.BRAINSTORM.identifier());
     }
 
     @Override

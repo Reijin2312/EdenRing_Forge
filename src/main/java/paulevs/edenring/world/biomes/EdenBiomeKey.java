@@ -3,7 +3,7 @@ package paulevs.edenring.world.biomes;
 import org.betterx.wover.biome.api.BiomeKey;
 import org.betterx.wover.biome.api.builder.BiomeBootstrapContext;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 
@@ -17,7 +17,7 @@ public class EdenBiomeKey<C extends EdenRingBiome.Config, PC extends EdenRingBio
 
     private final @Nullable EdenBiomeKey<PC, ?> parentOrNull;
 
-    protected EdenBiomeKey(@NotNull ResourceLocation location, @Nullable EdenBiomeKey<PC, ?> parentOrNull) {
+    protected EdenBiomeKey(@NotNull Identifier location, @Nullable EdenBiomeKey<PC, ?> parentOrNull) {
         super(location);
         this.parentOrNull = parentOrNull;
     }

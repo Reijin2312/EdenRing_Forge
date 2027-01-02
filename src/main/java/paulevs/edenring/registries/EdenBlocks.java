@@ -2,7 +2,7 @@ package paulevs.edenring.registries;
 
 import com.google.common.collect.Maps;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -37,117 +37,117 @@ public class EdenBlocks {
 	private static final BlockRegistry BLOCKS_REGISTRY = BlockRegistry.forMod(EdenRing.C);
 	
 	public static final Block EDEN_GRASS_BLOCK = register(
-			"eden_grass",
+			BLOCKS_REGISTRY.prepareConstructionPath("eden_grass"),
 			new EdenGrassBlock(),
 			BlockTags.NYLIUM
 	);
-	public static final Block EDEN_MYCELIUM = register("eden_mycelium",
+	public static final Block EDEN_MYCELIUM = register(BLOCKS_REGISTRY.prepareConstructionPath("eden_mycelium"),
 			new TexturedTerrainBlock(),
 			BlockTags.NYLIUM
 	);
-	public static final Block MOSSY_STONE = register("mossy_stone", new MossyStoneBlock());
+	public static final Block MOSSY_STONE = register(BLOCKS_REGISTRY.prepareConstructionPath("mossy_stone"), new MossyStoneBlock());
 
 	public static final Block AURITIS_SAPLING = registerBlock(
-			"auritis_sapling",
+			BLOCKS_REGISTRY.prepareConstructionPath("auritis_sapling"),
 			new AuritisSaplingBlock()
 	);
 
 	public static final Block AURITIS_LEAVES = register(
-			"auritis_leaves",
+			BLOCKS_REGISTRY.prepareConstructionPath("auritis_leaves"),
 			new AuritisLeavesBlock()
 	);
 
 	public static final ComplexMaterial AURITIS_MATERIAL = new EdenWoodenComplexMaterial(EdenRing.C,"auritis", "eden", MapColor.COLOR_BROWN, MapColor.GOLD).init(BLOCKS_REGISTRY, EdenItems.REGISTRY);
 	
-	public static final Block BALLOON_MUSHROOM_SMALL = register("balloon_mushroom_small", new BalloonMushroomSmallBlock());
-	public static final Block BALLOON_MUSHROOM_BLOCK = register("balloon_mushroom_block", new BalloonMushroomBlock());
-	public static final Block BALLOON_MUSHROOM_STEM = register("balloon_mushroom_stem", new BalloonMushroomStemBlock());
-	public static final Block BALLOON_MUSHROOM_BRANCH = register("balloon_mushroom_branch", new BranchBlock(BALLOON_MUSHROOM_STEM));
+	public static final Block BALLOON_MUSHROOM_SMALL = register(BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_small"), new BalloonMushroomSmallBlock());
+	public static final Block BALLOON_MUSHROOM_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_block"), new BalloonMushroomBlock());
+	public static final Block BALLOON_MUSHROOM_STEM = register(BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_stem"), new BalloonMushroomStemBlock());
+	public static final Block BALLOON_MUSHROOM_BRANCH = register(BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_branch"), new BranchBlock(BALLOON_MUSHROOM_STEM));
 	public static final ComplexMaterial BALLOON_MUSHROOM_MATERIAL = new EdenWoodenComplexMaterial(EdenRing.C,"balloon_mushroom", "eden", MapColor.COLOR_PURPLE, MapColor.COLOR_PURPLE).init(BLOCKS_REGISTRY, EdenItems.REGISTRY);
-	public static final Block BALLOON_MUSHROOM_HYMENOPHORE = register("balloon_mushroom_hymenophore", new ShadedVineBlock());
+	public static final Block BALLOON_MUSHROOM_HYMENOPHORE = register(BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_hymenophore"), new ShadedVineBlock());
 	public static final Map<DyeColor, Block> MYCOTIC_LANTERN_COLORED = Maps.newEnumMap(DyeColor.class);
 	public static final Map<DyeColor, Block> BALLOON_MUSHROOM_SPOROCARP_COLORED = Maps.newEnumMap(DyeColor.class);
 	
 	static {
 		for (int i = 0; i < 16; i++) {
 			DyeColor color = DyeColor.byId(i);
-			Block lantern = register("mycotic_lantern_" + color.getName(), new MycoticLanternBlock());
+			Block lantern = register(BLOCKS_REGISTRY.prepareConstructionPath("mycotic_lantern_" + color.getName()), new MycoticLanternBlock());
 			MYCOTIC_LANTERN_COLORED.put(color, lantern);
 		}
 		
 		for (int i = 0; i < 16; i++) {
 			DyeColor color = DyeColor.byId(i);
 			Block lantern = register(
-				"balloon_mushroom_sporocarp_" + color.getName(),
+				BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_sporocarp_" + color.getName()),
 				new BaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).sound(SoundType.WOOL))
 			);
 			BALLOON_MUSHROOM_SPOROCARP_COLORED.put(color, lantern);
 		}
 	}
 	// Pulse Tree //
-	public static final Block PULSE_TREE_SAPLING = register("pulse_tree_sapling", new FeatureSaplingBlock<>((level, pos, state, rnd) -> EdenFeatures.placeInWorld(EdenFeatures.PULSE_TREE, level, pos, rnd)));
-	public static final Block PULSE_TREE = register("pulse_tree", new PulseTreeBlock());
+	public static final Block PULSE_TREE_SAPLING = register(BLOCKS_REGISTRY.prepareConstructionPath("pulse_tree_sapling"), new FeatureSaplingBlock<>((level, pos, state, rnd) -> EdenFeatures.placeInWorld(EdenFeatures.PULSE_TREE, level, pos, rnd)));
+	public static final Block PULSE_TREE = register(BLOCKS_REGISTRY.prepareConstructionPath("pulse_tree"), new PulseTreeBlock());
 	public static final ComplexMaterial PULSE_TREE_MATERIAL = new EdenWoodenComplexMaterial(EdenRing.C,"pulse_tree", "eden", MapColor.COLOR_CYAN, MapColor.COLOR_CYAN).init(BLOCKS_REGISTRY, EdenItems.REGISTRY);
 	// Brain Tree //
-	public static final Block BRAIN_TREE_BLOCK_IRON = register("brain_tree_block_iron", new BrainTreeBlock(MapColor.COLOR_LIGHT_GRAY));
-	public static final Block BRAIN_TREE_BLOCK_COPPER = register("brain_tree_block_copper", new BrainTreeBlock(MapColor.COLOR_ORANGE));
-	public static final Block BRAIN_TREE_BLOCK_GOLD = register("brain_tree_block_gold", new BrainTreeBlock(MapColor.GOLD));
+	public static final Block BRAIN_TREE_BLOCK_IRON = register(BLOCKS_REGISTRY.prepareConstructionPath("brain_tree_block_iron"), new BrainTreeBlock(MapColor.COLOR_LIGHT_GRAY));
+	public static final Block BRAIN_TREE_BLOCK_COPPER = register(BLOCKS_REGISTRY.prepareConstructionPath("brain_tree_block_copper"), new BrainTreeBlock(MapColor.COLOR_ORANGE));
+	public static final Block BRAIN_TREE_BLOCK_GOLD = register(BLOCKS_REGISTRY.prepareConstructionPath("brain_tree_block_gold"), new BrainTreeBlock(MapColor.GOLD));
 	public static final ComplexMaterial BRAIN_TREE_MATERIAL = new BrainTreeComplexMaterial("brain_tree").init(BLOCKS_REGISTRY, EdenItems.REGISTRY);
-	public static final Block COPPER_FRAMED_BRAIN_TREE_LOG = register("copper_framed_brain_tree_log", new BrainTreeLogBlock());
-	public static final Block IRON_FRAMED_BRAIN_TREE_LOG = register("iron_framed_brain_tree_log", new BrainTreeLogBlock());
-	public static final Block GOLD_FRAMED_BRAIN_TREE_LOG = register("gold_framed_brain_tree_log", new BrainTreeLogBlock());
+	public static final Block COPPER_FRAMED_BRAIN_TREE_LOG = register(BLOCKS_REGISTRY.prepareConstructionPath("copper_framed_brain_tree_log"), new BrainTreeLogBlock());
+	public static final Block IRON_FRAMED_BRAIN_TREE_LOG = register(BLOCKS_REGISTRY.prepareConstructionPath("iron_framed_brain_tree_log"), new BrainTreeLogBlock());
+	public static final Block GOLD_FRAMED_BRAIN_TREE_LOG = register(BLOCKS_REGISTRY.prepareConstructionPath("gold_framed_brain_tree_log"), new BrainTreeLogBlock());
 	// Volvox //
-	public static final Block VOLVOX_BLOCK = register("volvox_block", new VolvoxBlock());
-	public static final Block VOLVOX_BLOCK_DENSE = register("volvox_block_dense", new VolvoxBlockDense());
+	public static final Block VOLVOX_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("volvox_block"), new VolvoxBlock());
+	public static final Block VOLVOX_BLOCK_DENSE = register(BLOCKS_REGISTRY.prepareConstructionPath("volvox_block_dense"), new VolvoxBlockDense());
 	// Aquatus //
-	public static final Block AQUATUS_SAPLING = register("aquatus_sapling", new AquatusSapling());
-	public static final Block AQUATUS_BLOCK = register("aquatus_block", new AquatusBlock());
-	public static final Block AQUATUS_ROOTS = registerBlockOnly("aquatus_roots", new AquatusRootsBlock());
+	public static final Block AQUATUS_SAPLING = register(BLOCKS_REGISTRY.prepareConstructionPath("aquatus_sapling"), new AquatusSapling());
+	public static final Block AQUATUS_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("aquatus_block"), new AquatusBlock());
+	public static final Block AQUATUS_ROOTS = registerBlockOnly(BLOCKS_REGISTRY.prepareConstructionPath("aquatus_roots"), new AquatusRootsBlock());
 	// Mosses //
-	public static final Block EDEN_MOSS = register("eden_moss", new EdenMossBlock());
-	public static final Block PARIGNUM = register("parignum", new Parignum());
+	public static final Block EDEN_MOSS = register(BLOCKS_REGISTRY.prepareConstructionPath("eden_moss"), new EdenMossBlock());
+	public static final Block PARIGNUM = register(BLOCKS_REGISTRY.prepareConstructionPath("parignum"), new Parignum());
 	// Grasses //
-	public static final Block MYCOTIC_GRASS = register("mycotic_grass", new MycoticGrass());
-	public static final Block GOLDEN_GRASS = register("golden_grass", new OverlayPlantBlock(true));
-	public static final Block COPPER_GRASS = register("copper_grass", new OverlayPlantBlock(true));
-	public static final Block IRON_GRASS = register("iron_grass", new OverlayPlantBlock(true));
-	public static final Block GOLD_GRASS = register("gold_grass", new OverlayPlantBlock(true));
-	public static final Block TALL_COPPER_GRASS = register("tall_copper_grass", new OverlayDoublePlantBlock());
-	public static final Block TALL_IRON_GRASS = register("tall_iron_grass", new OverlayDoublePlantBlock());
-	public static final Block TALL_GOLD_GRASS = register("tall_gold_grass", new OverlayDoublePlantBlock());
+	public static final Block MYCOTIC_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("mycotic_grass"), new MycoticGrass());
+	public static final Block GOLDEN_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("golden_grass"), new OverlayPlantBlock(true));
+	public static final Block COPPER_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("copper_grass"), new OverlayPlantBlock(true));
+	public static final Block IRON_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("iron_grass"), new OverlayPlantBlock(true));
+	public static final Block GOLD_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("gold_grass"), new OverlayPlantBlock(true));
+	public static final Block TALL_COPPER_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("tall_copper_grass"), new OverlayDoublePlantBlock());
+	public static final Block TALL_IRON_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("tall_iron_grass"), new OverlayDoublePlantBlock());
+	public static final Block TALL_GOLD_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("tall_gold_grass"), new OverlayDoublePlantBlock());
 	// Plants //
-	public static final Block LONLIX = register("lonlix", new OverlayPlantBlock(true));
+	public static final Block LONLIX = register(BLOCKS_REGISTRY.prepareConstructionPath("lonlix"), new OverlayPlantBlock(true));
 	
-	public static final Block VIOLUM = register("violum", new OverlayDoublePlantBlock());
-	public static final Block TALL_BALLOON_MUSHROOM = register("tall_balloon_mushroom", new TallBalloonMushroom());
-	public static final Block TALL_MYCOTIC_GRASS = register("tall_mycotic_grass", new EdenDoublePlantBlock());
-	public static final Block LIMPHIUM_SAPLING = register("limphium_sapling", new LimphiumSapling());
-	public static final Block LIMPHIUM = registerBlockOnly("limphium", new LimphiumBlock());
-	public static final Block ALAESPES_SMALL = registerBlockOnly("alaespes_small", new AlaespesSmallBlock());
-	public static final Block ALAESPES = register("alaespes", new AlaespesBlock());
+	public static final Block VIOLUM = register(BLOCKS_REGISTRY.prepareConstructionPath("violum"), new OverlayDoublePlantBlock());
+	public static final Block TALL_BALLOON_MUSHROOM = register(BLOCKS_REGISTRY.prepareConstructionPath("tall_balloon_mushroom"), new TallBalloonMushroom());
+	public static final Block TALL_MYCOTIC_GRASS = register(BLOCKS_REGISTRY.prepareConstructionPath("tall_mycotic_grass"), new EdenDoublePlantBlock());
+	public static final Block LIMPHIUM_SAPLING = register(BLOCKS_REGISTRY.prepareConstructionPath("limphium_sapling"), new LimphiumSapling());
+	public static final Block LIMPHIUM = registerBlockOnly(BLOCKS_REGISTRY.prepareConstructionPath("limphium"), new LimphiumBlock());
+	public static final Block ALAESPES_SMALL = registerBlockOnly(BLOCKS_REGISTRY.prepareConstructionPath("alaespes_small"), new AlaespesSmallBlock());
+	public static final Block ALAESPES = register(BLOCKS_REGISTRY.prepareConstructionPath("alaespes"), new AlaespesBlock());
 	
-	public static final Block EDEN_VINE = register("eden_vine", new OverlayVineBlock());
+	public static final Block EDEN_VINE = register(BLOCKS_REGISTRY.prepareConstructionPath("eden_vine"), new OverlayVineBlock());
 	
-	public static final Block SYMBIOTIC_MOLD = register("symbiotic_mold", new SymbioticMoldBlock(0));
-	public static final Block SYMBIOTIC_MOLD_EMISSIVE = register("symbiotic_mold_emissive", new SymbioticMoldBlock(13));
+	public static final Block SYMBIOTIC_MOLD = register(BLOCKS_REGISTRY.prepareConstructionPath("symbiotic_mold"), new SymbioticMoldBlock(0));
+	public static final Block SYMBIOTIC_MOLD_EMISSIVE = register(BLOCKS_REGISTRY.prepareConstructionPath("symbiotic_mold_emissive"), new SymbioticMoldBlock(13));
 	
-	public static final Block GRAVILITE_BLOCK = register("gravilite_block", new GraviliteBlock());
-	public static final Block GRAVILITE_SHARDS = register("gravilite_shards", new GraviliteShardsBlock());
-	public static final Block GRAVILITE_LAMP = register("gravilite_lamp", new GraviliteLampBlock());
-	public static final Block GRAVILITE_LANTERN = register("gravilite_lantern", new GraviliteLanternBlock());
-	public static final Block GRAVILITE_LANTERN_TALL = register("gravilite_lantern_tall", new GraviliteTallLanternBlock());
+	public static final Block GRAVILITE_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("gravilite_block"), new GraviliteBlock());
+	public static final Block GRAVILITE_SHARDS = register(BLOCKS_REGISTRY.prepareConstructionPath("gravilite_shards"), new GraviliteShardsBlock());
+	public static final Block GRAVILITE_LAMP = register(BLOCKS_REGISTRY.prepareConstructionPath("gravilite_lamp"), new GraviliteLampBlock());
+	public static final Block GRAVILITE_LANTERN = register(BLOCKS_REGISTRY.prepareConstructionPath("gravilite_lantern"), new GraviliteLanternBlock());
+	public static final Block GRAVILITE_LANTERN_TALL = register(BLOCKS_REGISTRY.prepareConstructionPath("gravilite_lantern_tall"), new GraviliteTallLanternBlock());
 	
-	public static final Block GRAVITY_COMPRESSOR = register("gravity_compressor", new GravityCompressorBlock());
+	public static final Block GRAVITY_COMPRESSOR = register(BLOCKS_REGISTRY.prepareConstructionPath("gravity_compressor"), new GravityCompressorBlock());
 	
-	public static final Block PORTAL_BLOCK = registerBlockOnly("portal_block", new EdenPortalBlock());
-	public static final Block PORTAL_CENTER = registerBlockOnly("portal_center", new EdenPortalCenterBlock());
-	public static final Block ASTRALLIUM_ORE = register("astrallium_ore", new AstralliumOreBlock());
-	//public static final Block INSULECTRICA_STEM = register("insulectrica_stem", new BaseBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
-	//public static final Block INSULECTRICA_ROD = register("insulectrica_rod", new BaseBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
-	//public static final block CLOUD_ANEMONE_BLOCK = register("cloud_anemone_block", new CloudAnemoneBlock());
+	public static final Block PORTAL_BLOCK = registerBlockOnly(BLOCKS_REGISTRY.prepareConstructionPath("portal_block"), new EdenPortalBlock());
+	public static final Block PORTAL_CENTER = registerBlockOnly(BLOCKS_REGISTRY.prepareConstructionPath("portal_center"), new EdenPortalCenterBlock());
+	public static final Block ASTRALLIUM_ORE = register(BLOCKS_REGISTRY.prepareConstructionPath("astrallium_ore"), new AstralliumOreBlock());
+	//public static final Block INSULECTRICA_STEM = register(BLOCKS_REGISTRY.prepareConstructionPath("insulectrica_stem"), new BaseBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
+	//public static final Block INSULECTRICA_ROD = register(BLOCKS_REGISTRY.prepareConstructionPath("insulectrica_rod"), new BaseBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
+	//public static final block CLOUD_ANEMONE_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("cloud_anemone_block"), new CloudAnemoneBlock());
 
-	//public static final Block METAL_SPONGE = register("metal_sponge", new MetalSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.COPPER_GRATE)));
-	//public static final Block SOAKED_METAL_SPONGE = register("metal_sponge_soaked", new SoakedMetalSpongeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6F).sound(SoundType.WET_SPONGE)));
+	//public static final Block METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge"), new MetalSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.COPPER_GRATE)));
+	//public static final Block SOAKED_METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge_soaked"), new SoakedMetalSpongeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6F).sound(SoundType.WET_SPONGE)));
 
 
 
@@ -190,12 +190,20 @@ public class EdenBlocks {
 	}
 	
 	private static Block register(String name, Block block) {
-		return BLOCKS_REGISTRY.register(name, block);
+		try {
+			return BLOCKS_REGISTRY.register(name, block);
+		} finally {
+			BLOCKS_REGISTRY.finishConstructionPath();
+		}
 	}
 
 	@SafeVarargs
 	public static <T extends Block> T registerBlock(String name, T block, TagKey<Block>... tags) {
-		return getBlockRegistry().register(name, block, tags);
+		try {
+			return getBlockRegistry().register(name, block, tags);
+		} finally {
+			BLOCKS_REGISTRY.finishConstructionPath();
+		}
 	}
 
 	private static Block register(String name, Block block,  TagKey<Block>... tags) {
@@ -203,7 +211,11 @@ public class EdenBlocks {
 	}
 
 	private static Block registerBlockOnly(String name, Block block) {
-		return BLOCKS_REGISTRY.registerBlockOnly(name, block);
+		try {
+			return BLOCKS_REGISTRY.registerBlockOnly(name, block);
+		} finally {
+			BLOCKS_REGISTRY.finishConstructionPath();
+		}
 	}
 	
 	public static boolean never(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {

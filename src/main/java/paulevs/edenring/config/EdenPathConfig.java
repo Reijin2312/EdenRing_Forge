@@ -7,7 +7,7 @@ import org.betterx.bclib.config.ConfigKey;
  * Replacement for the removed BCLib {@code PathConfig} (path/section-style config).
  * <p>
  * BCLib 21.x kept only {@link org.betterx.bclib.config.IdConfig} and
- * {@link org.betterx.bclib.config.EntryConfig} (both {@code ResourceLocation}-keyed). This
+ * {@link org.betterx.bclib.config.EntryConfig} (both {@code Identifier}-keyed). This
  * class re-exposes the old {@code getFloat(path, entry, default)}-style API on top of the
  * {@link Config} base class, splitting dotted section paths like {@code terrain.layers.bigIslands}.
  */

@@ -10,7 +10,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class EmptyCaveBiome extends EdenRingBiome.Config {
     public EmptyCaveBiome() {
-        super(EdenBiomes.EMPTY_CAVE.location());
+        super(EdenBiomes.EMPTY_CAVE.identifier());
     }
 
     @Override

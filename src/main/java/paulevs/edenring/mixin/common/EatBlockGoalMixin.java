@@ -3,7 +3,7 @@ package paulevs.edenring.mixin.common;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.EatBlockGoal;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -47,7 +47,7 @@ public class EatBlockGoalMixin {
 	private void eden_tick(CallbackInfo info) {
 		BlockPos pos = mob.blockPosition().below();
 		if (level.getBlockState(pos).is(EdenBlocks.EDEN_GRASS_BLOCK)) {
-			if (this.level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+			if (this.level instanceof net.minecraft.server.level.ServerLevel server && server.getGameRules().get(GameRules.MOB_GRIEFING)) {
 				this.level.levelEvent(2001, pos, Block.getId(EdenBlocks.EDEN_GRASS_BLOCK.defaultBlockState()));
 				this.level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2);
 			}

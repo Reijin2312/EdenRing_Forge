@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "balloon_mushroom",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_stem"
-    }
+    "#": "edenring:balloon_mushroom_stem"
   },
   "pattern": [
     "##",

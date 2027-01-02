@@ -1,11 +1,11 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import org.betterx.bclib.client.models.BasePatterns;
 import org.betterx.bclib.client.models.ModelsHelper;
@@ -17,8 +17,7 @@ import java.util.Optional;
 
 public class AlaespesBlock extends OverlayDoublePlantBlock {
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		Optional<String> pattern;
 		if (blockState.getValue(TOP)) {
 			pattern = PatternsHelper.createJson(BasePatterns.BLOCK_EMPTY, EdenRing.makeID("alaespes_color"));

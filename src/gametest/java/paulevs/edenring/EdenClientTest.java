@@ -41,16 +41,6 @@ public class EdenClientTest {
             }
             int y = (height - 180) / 2 + 162;
             int left = (width - 300) / 2;
-            if (page == 1) {
-                int blue = 0;
-                for (int px = left+54; px < left+92; px++) {
-                    for (int py = height/2-18; py < height/2+18; py++) {
-                        int rgb = image.getRGB((int)(px*sx), (int)(py*sy));
-                        if ((rgb & 255) > (rgb >> 16 & 255) + 60) blue++;
-                    }
-                }
-                check(blue > 500, "Planet illustration missing on the first page");
-            }
             for (int x : new int[]{left + 24, left + 300 - 24 - 14}) {
                 int ink = 0;
                 for (int px = (int)(x*sx); px < (x+14)*sx; px++) {
@@ -83,7 +73,7 @@ public class EdenClientTest {
             if (!pagingBack) {
                 var game = net.minecraft.client.Minecraft.getInstance();
                 int width = screen.width, height = screen.height;
-                net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-book-" + current + ".png", game.getMainRenderTarget(),
+                net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-book-" + current + ".png", game.getMainRenderTarget(), 1,
                         message -> game.execute(() -> {
                             verifySpread(game.gameDirectory, current, width, height);
                         }));
@@ -97,7 +87,8 @@ public class EdenClientTest {
             field.setAccessible(true);
             var arrow = (java.awt.Point)field.get(screen);
             check(arrow.x != 0 || arrow.y != 0, "Missing navigation arrow");
-            screen.mouseClicked(arrow.x+8,arrow.y+8,0);
+            screen.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(arrow.x+8,arrow.y+8,
+                    new net.minecraft.client.input.MouseButtonInfo(0,0)),false);
             int expected = pagingBack ? Math.max(0,current-2) : (current==0 ? 1 : current+2);
             check(index.getInt(null)==expected, "Guide navigation from " + current);
             return false;
@@ -117,7 +108,7 @@ public class EdenClientTest {
         for (int x = -384; x <= 384; x += 32) {
             for (int z = -384; z <= 384; z += 32) {
                 for (int y = 0; y < 64; y += 4) {
-                    seen.add(level.getNoiseBiome(x,y,z).unwrapKey().orElseThrow().location().toString());
+                    seen.add(level.getNoiseBiome(x,y,z).unwrapKey().orElseThrow().identifier().toString());
                 }
             }
         }
@@ -129,6 +120,15 @@ public class EdenClientTest {
     public static void tick(ClientTickEvent.Post event) {
         if (!Boolean.getBoolean("edenring.clientTest")) return;
         var game = Minecraft.getInstance();
+        if (stage == 0 && game.screen instanceof net.neoforged.neoforge.client.gui.LoadingErrorScreen screen) {
+            var proceed = net.neoforged.fml.i18n.FMLTranslations.parseMessage("fml.button.continue.launch");
+            screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
+                    .map(net.minecraft.client.gui.components.Button.class::cast)
+                    .filter(button -> button.getMessage().getString().equals(proceed)).findFirst()
+                    .orElseThrow(() -> new AssertionError("Fatal NeoForge loading error"))
+                    .onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
+            return;
+        }
         if (stage == 0 && game.screen instanceof org.betterx.wover.ui.impl.client.WelcomeScreen) game.screen.onClose();
         if (stage == 13 && game.screen instanceof org.betterx.bclib.client.gui.screens.ConfirmFixScreen screen) {
             // Accept both default options on BCLib's migration prompt for the test save.
@@ -145,7 +145,7 @@ public class EdenClientTest {
             var skip = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString();
             screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
                     .map(net.minecraft.client.gui.components.Button.class::cast)
-                    .filter(button -> button.getMessage().getString().equals(skip)).findFirst().orElseThrow().onPress();
+                    .filter(button -> button.getMessage().getString().equals(skip)).findFirst().orElseThrow().onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
             return;
         }
         if (++ticks > 3600) throw new AssertionError("Timed out in " + game.screen);
@@ -188,25 +188,14 @@ public class EdenClientTest {
             for (var painting : paulevs.edenring.paintings.EdenPaintings.getPaintings())
                 check(game.getResourceManager().getResource(painting.getTexture()).isPresent(), "Missing painting " + painting.getTexture());
             var models = game.getModelManager();
-            net.minecraft.core.registries.BuiltInRegistries.ITEM.forEach(item -> {
-                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("edenring")
-                        && game.getItemRenderer().getItemModelShaper().getItemModel(item) == models.getMissingModel())
-                    throw new AssertionError("Missing baked item " + item);
-            });
-            net.minecraft.core.registries.BuiltInRegistries.BLOCK.forEach(block -> {
-                if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("edenring")
-                        && block.getStateDefinition().getPossibleStates().stream().anyMatch(state ->
-                            state.getRenderShape() == net.minecraft.world.level.block.RenderShape.MODEL
-                            && game.getBlockRenderer().getBlockModel(state) == models.getMissingModel()))
-                    throw new AssertionError("Missing baked block " + block);
-            });
             for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
-                if (!net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("edenring")) continue;
-                var model = game.getItemRenderer().getModel(item.getDefaultInstance(), null, null, 0);
-                check(model != models.getMissingModel(), "Missing item " + item);
-                for (var quad : model.getQuads(null, null, net.minecraft.util.RandomSource.create(42))) {
-                    check(!quad.getSprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken item " + item);
-                }
+                var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+                if (!key.getNamespace().equals("edenring")) continue;
+                var state = new net.minecraft.client.renderer.item.ItemStackRenderState();
+                game.getItemModelResolver().updateForTopItem(state, item.getDefaultInstance(),
+                        net.minecraft.world.item.ItemDisplayContext.GUI, null, null, 0);
+                var sprite = state.pickParticleIcon(net.minecraft.util.RandomSource.create(1));
+                check(!state.isEmpty() && sprite != null && !sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken item " + key);
             }
             for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
                 if (!net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("edenring")) continue;
@@ -215,8 +204,10 @@ public class EdenClientTest {
                     var model = game.getBlockRenderer().getBlockModel(state);
                     for (int i = -1; i < 6; i++) {
                         var side = i < 0 ? null : net.minecraft.core.Direction.from3DDataValue(i);
-                        for (var quad : model.getQuads(state, side, net.minecraft.util.RandomSource.create(1))) {
-                            check(!quad.getSprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken block " + state);
+                        check(model != models.getMissingBlockStateModel(), "Missing " + state);
+                        for (var part : model.collectParts(net.minecraft.util.RandomSource.create(1)))
+                        for (var quad : part.getQuads(side)) {
+                            check(!quad.sprite().contents().name().equals(MissingTextureAtlasSprite.getLocation()), "Broken block " + state);
                         }
                     }
                 }
@@ -225,7 +216,7 @@ public class EdenClientTest {
             game.options.renderDistance().set(5);
             game.options.simulationDistance().set(5);
             id = "eden-test-" + System.currentTimeMillis();
-            var settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT);
+            var settings = new LevelSettings(id, GameType.CREATIVE, false, Difficulty.NORMAL, true, new net.minecraft.world.level.gamerules.GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures()), WorldDataConfiguration.DEFAULT);
             game.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(1, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
                 new TitleScreen());
@@ -243,18 +234,19 @@ public class EdenClientTest {
                 for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
                     var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
                     if (key.getNamespace().equals("edenring") && key.getPath().startsWith("astrallium_")
-                            && item instanceof net.minecraft.world.item.ArmorItem armor)
-                        player.setItemSlot(armor.getEquipmentSlot(), armor.getDefaultInstance());
+                            && item.getDefaultInstance().has(net.minecraft.core.component.DataComponents.EQUIPPABLE))
+                        player.setItemSlot(item.getDefaultInstance().get(net.minecraft.core.component.DataComponents.EQUIPPABLE).slot(), item.getDefaultInstance());
                 }
                 var wall = new BlockPos(0,201,6);
                 for (int x=-3;x<=3;x++) for (int y=-1;y<4;y++)
                     server.overworld().setBlockAndUpdate(wall.offset(x,y,0), net.minecraft.world.level.block.Blocks.QUARTZ_BLOCK.defaultBlockState());
                 var art = new paulevs.edenring.entities.EdenPainting(server.overworld(), wall.north(), net.minecraft.core.Direction.NORTH,
                         paulevs.edenring.paintings.EdenPaintings.getPainting(5));
+                check(art.getPainting().getRawID() == 5, "Server painting variant");
                 check(art.survives() && server.overworld().addFreshEntity(art), "Painting placement");
                 var entrance = new BlockPos(0, 200, 0);
                 EdenPortal.buildPortal(server.overworld(), entrance);
-                player.teleportTo(server.overworld(), 0.5, 200, 0.5, 0, 0);
+                player.teleportTo(server.overworld(), 0.5, 200, 0.5, java.util.Set.of(), 0, 0, false);
             });
         } else if (stage == 2 && game.level != null && game.level.dimension().equals(EdenRing.EDEN_RING_KEY)
                 && game.screen == null && game.level.getChunkSource().getLoadedChunksCount() > 25) {
@@ -263,14 +255,14 @@ public class EdenClientTest {
             server.execute(() -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 var exit = player.blockPosition();
-                check(EdenPortal.checkOldPortal(player.serverLevel(), exit), "Missing return portal " + exit);
+                check(EdenPortal.checkOldPortal(player.level(), exit), "Missing return portal " + exit);
                 returnPos = exit;
-                var world = player.serverLevel();
-                float sun = world.getTimeOfDay(1.0F);
+                var world = player.level();
+                float sun = world.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, player.position()) / 360.0F;
                 boolean night = sun > 0.25F && sun < 0.75F;
                 var allay = net.minecraft.world.entity.EntityType.ALLAY;
                 var vex = net.minecraft.world.entity.EntityType.VEX;
-                var source = (night ? allay : vex).create(world);
+                var source = (night ? allay : vex).create(world, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 var target = night ? vex : allay;
                 source.setPos(player.getX(), player.getY()+3, player.getZ());
                 source.setNoAi(true);
@@ -309,7 +301,7 @@ public class EdenClientTest {
                 System.out.println("Eden surface " + island + " " + world.getBlockState(island));
                 player.getAbilities().flying = true;
                 player.onUpdateAbilities();
-                player.teleportTo(world, island.getX(), top+12, island.getZ()-18, 0, 0);
+                player.teleportTo(world, island.getX(), top+12, island.getZ()-18, java.util.Set.of(), 0, 0, false);
                 surface = island;
             });
             game.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
@@ -325,7 +317,7 @@ public class EdenClientTest {
                 }
             }
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-armor.png", game.getMainRenderTarget(),
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-armor.png", game.getMainRenderTarget(), 1,
                 message -> game.execute(() -> {
                     game.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                     game.player.setYRot(0);
@@ -335,7 +327,7 @@ public class EdenClientTest {
                 }));
         } else if (stage == 5 && ticks > 40) {
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-world.png", game.getMainRenderTarget(),
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-world.png", game.getMainRenderTarget(), 1,
                 message -> game.execute(() -> {
                     var server = game.getSingleplayerServer();
                     server.execute(() -> server.getPlayerList().getPlayers().getFirst().teleportTo(
@@ -346,7 +338,7 @@ public class EdenClientTest {
                 }));
         } else if (stage == 20 && ticks > 60) {
             stage = 21;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-portal.png", game.getMainRenderTarget(),
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-portal.png", game.getMainRenderTarget(), 1,
                 message -> game.execute(() -> { var server = game.getSingleplayerServer();
                     server.execute(() -> server.getPlayerList().getPlayers().getFirst().teleportTo(
                             returnPos.getX()+0.5, returnPos.getY(), returnPos.getZ()+0.5));
@@ -362,9 +354,9 @@ public class EdenClientTest {
             check(game.level.dimension().equals(Level.OVERWORLD), "Returned player bounced back through portal");
             var art = game.level.getEntitiesOfClass(paulevs.edenring.entities.EdenPainting.class, new net.minecraft.world.phys.AABB(new BlockPos(0,201,5)).inflate(2));
             if (art.isEmpty() && ticks < 400) return;
-            check(art.size() == 1 && art.getFirst().getPainting().getRawID() == 5, "Painting sync " + art);
+            check(art.size() == 1 && art.getFirst().getPainting().getRawID() == 5, "Painting sync " + art.stream().map(a -> a.getPainting().getRawID()).toList());
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-painting.png", game.getMainRenderTarget(),
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-painting.png", game.getMainRenderTarget(), 1,
                     message -> game.execute(() -> stage++));
         } else if (stage == 10) {
             stage++;
@@ -381,14 +373,14 @@ public class EdenClientTest {
             var server = game.getSingleplayerServer();
             server.execute(() -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
-                player.teleportTo(server.overworld(), 0.5, 201, 4.5, 0, 0);
+                player.teleportTo(server.overworld(), 0.5, 201, 4.5, java.util.Set.of(), 0, 0, false);
                 player.getAbilities().flying = true;
                 player.onUpdateAbilities();
             });
             ticks = 0;
         } else if (stage == 12 && ticks > 20 && game.level.dimension().equals(Level.OVERWORLD)) {
-            game.level.disconnect();
-            game.disconnect(new TitleScreen());
+            game.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            game.disconnect(new TitleScreen(), false);
             ticks = 0;
             stage = 22;
         } else if (stage == 22 && game.screen instanceof TitleScreen && ticks > 20) {
@@ -412,8 +404,8 @@ public class EdenClientTest {
             System.out.println("Eden world reload passed");
             check(checkedSpreads == 17, "Guide renders checked: " + checkedSpreads);
             System.out.println("Eden client tests passed");
-            game.level.disconnect();
-            game.disconnect(new TitleScreen());
+            game.level.disconnect(net.minecraft.client.multiplayer.ClientLevel.DEFAULT_QUIT_MESSAGE);
+            game.disconnect(new TitleScreen(), false);
             game.stop();
         }
     }

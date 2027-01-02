@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "taburet",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_slab"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:balloon_mushroom_slab",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "##",

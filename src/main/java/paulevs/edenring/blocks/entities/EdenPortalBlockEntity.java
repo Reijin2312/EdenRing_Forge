@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks.entities;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import paulevs.edenring.EdenRing;
@@ -44,14 +44,12 @@ public class EdenPortalBlockEntity extends BlockEntity {
 	public EdenPortalBlockEntity(BlockPos blockPos, BlockState blockState) {
 		super(EdenBlockEntities.EDEN_PORTAL, blockPos, blockState);
 	}
-	@OnlyIn(Dist.CLIENT)
 	public static <T extends BlockEntity> void clientTick(Level level, BlockPos blockPos, BlockState state, T entity) {
 		if (entity == null || !(entity instanceof EdenPortalBlockEntity)) {
 			return;
 		}
 		((EdenPortalBlockEntity) entity).ticks++;
 	}
-	@OnlyIn(Dist.CLIENT)
 	public long getTicks() {
 		return ticks;
 	}
@@ -115,19 +113,19 @@ public class EdenPortalBlockEntity extends BlockEntity {
 				else {
 					if (e instanceof ServerPlayer) {
 						ServerPlayer player = (ServerPlayer) e;
-						player.changeDimension(new DimensionTransition(
+						player.teleport(new TeleportTransition(
 								destination,
 								new Vec3(exit.getX() + 0.5, exit.getY(), exit.getZ() + 0.5),
 								Vec3.ZERO,
 								player.getYRot(),
 								player.getXRot(),
-								DimensionTransition.DO_NOTHING
+								TeleportTransition.DO_NOTHING
 						));
 						((EdenPortable) player).edenArrive(triggerBox(exit), 20);
 					}
 					else {
 						e.ejectPassengers();
-						Entity newEntity = e.getType().create(destination);
+						Entity newEntity = e.getType().create(destination, net.minecraft.world.entity.EntitySpawnReason.DIMENSION_TRAVEL);
 						newEntity.restoreFrom(e);
 						e.remove(RemovalReason.CHANGED_DIMENSION);
 						destination.addDuringTeleport(newEntity);

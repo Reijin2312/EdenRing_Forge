@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "barrel",
   "key": {
-    "#": {
-      "item": "edenring:brain_tree_planks"
-    },
-    "S": {
-      "item": "edenring:brain_tree_slab"
-    }
+    "#": "edenring:brain_tree_planks",
+    "S": "edenring:brain_tree_slab"
   },
   "pattern": [
     "#S#",

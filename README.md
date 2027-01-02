@@ -1,4 +1,4 @@
-# Eden Ring for NeoForge 1.21.1
+# Eden Ring for NeoForge 1.21.11
 
 [All versions](https://github.com/Reijin2312/EdenRing_Forge#versions) | [Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/edenring-forge)
 
@@ -8,9 +8,9 @@ This port combines [Eden Ring Reforked](https://github.com/ErzeKawek/EdenRing-Re
 
 Use JDK 21. The development build expects the following NeoForge libraries in sibling directories. Versions are configured in [gradle.properties](gradle.properties).
 
-- `../BCLib-1.21.1-Neoforge/build/libs/bclib-21.0.35.jar`
-- `../WorldWeaver-1.21.1-Neoforge/build/libs/worldweaver-21.0.38.jar`
-- `../WunderLib-1.21.1-Neoforge/build/libs/wunderlib-21.0.12.jar`
+- `../BCLib-1.21.11/build/libs/bclib-21.11.14.jar`
+- `../WunderLib-1.21.11/build/libs/wunderlib-21.11.5.jar`
+- `../WorldWeaver-1.21.11/build/libs/worldweaver-21.11.18.jar`
 
 Run `gradlew.bat jar` to build the mod in `build/libs`. Install the three libraries alongside the mod.
 
@@ -24,16 +24,16 @@ The server tests exercise 52 world features, plant growth, composting, mob behav
 
 ### Dedicated server
 
-Run `python verify-network.py` on Windows after building the JAR. Use NeoForge 21.1.176 with the corresponding Minecraft artifacts cached locally. Review the Minecraft EULA before creating `build/network/server/eula.txt` with `eula=true`. Put the following client dependencies in `build/eden-compat/`:
+Run `python verify-network.py` on Windows after building the JAR. Use NeoForge 21.11.38-beta with the corresponding Minecraft artifacts cached locally. Review the Minecraft EULA before creating `build/network/server/eula.txt` with `eula=true`. Put the following client dependencies in `build/eden-compat/`:
 
-- `Jade-1.21.1-NeoForge-15.10.6.jar`
-- `jei-1.21.1-neoforge-19.19.6.236.jar`
+- `Jade-1.21.11-NeoForge-21.1.7.jar`
+- `jei-1.21.11-neoforge-27.5.0.25.jar`
 
 The test uses a fresh local world and a loopback-only server. It verifies client login and portal travel in both directions. Check `build/network/runClient.log` and `runServer.log` for diagnostics. JEI and Jade startup checks do not exercise every recipe or tooltip.
 
 ## Save compatibility
 
-Use a fresh world for testing. The 1.21.1 registry follows Reforked. The ore drops `edenring:astrallium` and smelting produces `edenring:astrallium_ingot`. The Forge 1.20.1 port used different IDs for these items. No save conversion is included.
+Use a fresh world for testing. The item registry follows Reforked. The ore drops `edenring:astrallium` and smelting produces `edenring:astrallium_ingot`. The Forge 1.20.1 port used different IDs for these items. No save conversion is included.
 
 ## Credits
 

@@ -12,7 +12,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class WindValleyBiome extends EdenRingBiome.Config {
     public WindValleyBiome() {
-        super(EdenBiomes.WIND_VALLEY.location());
+        super(EdenBiomes.WIND_VALLEY.identifier());
     }
 
     @Override

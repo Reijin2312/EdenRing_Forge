@@ -1,15 +1,15 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,8 +32,7 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 	public OverlayVineBlock() {
 		super();
 	}
-	@OnlyIn(Dist.CLIENT)
-	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		if (blockState.getValue(BaseVineBlock.SHAPE) == TripleShape.BOTTOM) {
@@ -47,24 +46,22 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modId = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		String modId = stateId.getNamespace();
+		String name = stateId.getPath();
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (boolean bottom : new boolean[]{true, false}) {
-			ModelResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(stateId, blockState, bottom ? "_bottom" : "_mid");
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(stateId, blockState, bottom ? "_bottom" : "_mid");
 			String textureName = name + (bottom ? "_bottom" : "");
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%texture%", modId + ":block/" + textureName + "_color");
 			textures.put("%overlay%", modId + ":block/" + textureName + "_overlay");
-			modelCache.put(modelId.id(), ModelsHelper.fromPattern(PatternsHelper.createJson(EdenPatterns.BLOCK_TINTED_CROSS_OVERLAY, textures)));
-			model.part(modelId.id()).setCondition(state -> (state.getValue(BaseVineBlock.SHAPE) == TripleShape.BOTTOM) == bottom).add();
+			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(EdenPatterns.BLOCK_TINTED_CROSS_OVERLAY, textures)));
+			model.part(modelId).setCondition(state -> (state.getValue(BaseVineBlock.SHAPE) == TripleShape.BOTTOM) == bottom).add();
 		}
 		return model.build();
 	}
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -75,7 +72,6 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			return blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
@@ -83,7 +79,6 @@ public class OverlayVineBlock extends BaseVineBlock implements CustomColorProvid
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> i == 1 ? GrassColor.get(0.5D, 1.0D) : ColorUtil.color(255, 255, 255);
 	}

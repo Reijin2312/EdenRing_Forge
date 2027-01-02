@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "edenring:entity/chest/auritis_chest",
+      "sprite": "edenring:item/auritis_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "edenring:entity/chest/brain_tree_chest",
+      "sprite": "edenring:item/brain_tree_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "edenring:entity/chest/balloon_mushroom_chest",
+      "sprite": "edenring:item/balloon_mushroom_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "edenring:entity/chest/pulse_tree_chest",
+      "sprite": "edenring:item/pulse_tree_chest"
+    }
+  ]
+}

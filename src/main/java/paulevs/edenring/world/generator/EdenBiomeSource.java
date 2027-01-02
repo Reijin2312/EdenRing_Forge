@@ -51,7 +51,7 @@ public class EdenBiomeSource extends BiomeSource {
 		super();
 
 		biomes = ((HolderLookup<Biome>) biomeRegistry).listElementIds()
-			.filter(key -> key.location().getNamespace().equals(EdenRing.MOD_ID))
+			.filter(key -> key.identifier().getNamespace().equals(EdenRing.MOD_ID))
 			.map(biomeRegistry::getOrThrow)
 			.collect(Collectors.toList());
 	}

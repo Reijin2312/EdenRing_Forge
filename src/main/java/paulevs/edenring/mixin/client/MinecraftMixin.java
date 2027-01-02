@@ -27,8 +27,8 @@ public class MinecraftMixin {
 	@Inject(method = "getSituationalMusic", at = @At("HEAD"), cancellable = true)
 	private void eden_getSituationalMusic(CallbackInfoReturnable<Music> info) {
 		if (player != null && level != null && level.dimension().equals(EdenRing.EDEN_RING_KEY)) {
-			Biome biome = level.getBiomeManager().getNoiseBiomeAtPosition(player.blockPosition()).value();
-			info.setReturnValue(biome.getBackgroundMusic().orElse(Musics.GAME));
+			var music = level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.BACKGROUND_MUSIC, player.position());
+			info.setReturnValue(music.select(false, false).orElse(Musics.GAME));
 		}
 	}
 	

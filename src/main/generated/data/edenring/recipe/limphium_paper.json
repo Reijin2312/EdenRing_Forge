@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "edenring:limphium_leaf_dryed"
-    }
+    "#": "edenring:limphium_leaf_dryed"
   },
   "pattern": [
     "###"

@@ -35,7 +35,7 @@ public class EdenParticles {
 			ResourceKey<ParticleType<?>> key
 	) {
 		SimpleParticleType type = new SimpleParticleType(false);
-		helper.register(key.location(), type);
+		helper.register(key.identifier(), type);
 		return type;
 	}
 

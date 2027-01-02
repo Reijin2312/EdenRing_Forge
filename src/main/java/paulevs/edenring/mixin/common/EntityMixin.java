@@ -30,7 +30,7 @@ public abstract class EntityMixin implements EdenPortable {
 	@Inject(method = "checkBelowWorld", at = @At("HEAD"), cancellable = true)
 	public void eden_checkOutOfWorld(CallbackInfo info) {
 		Entity entity = Entity.class.cast(this);
-		if (entity.level().dimension() == EdenRing.EDEN_RING_KEY && entity.getY() > entity.level().getMaxBuildHeight() + 64) {
+		if (entity.level().dimension() == EdenRing.EDEN_RING_KEY && entity.getY() > entity.level().getMaxY() + 64) {
 			onBelowWorld();
 			info.cancel();
 		}
@@ -63,16 +63,14 @@ public abstract class EntityMixin implements EdenPortable {
 	}
 
 	@Inject(method = "save", at = @At("HEAD"))
-	private void eden_saveEntity(CompoundTag compoundTag, CallbackInfoReturnable<Boolean> info) {
+	private void eden_saveEntity(net.minecraft.world.level.storage.ValueOutput compoundTag, CallbackInfoReturnable<Boolean> info) {
 		if (getPortalTimeout() > 0) {
 			compoundTag.putInt("edenPortalTimeout", getPortalTimeout());
 		}
 	}
 
 	@Inject(method = "load", at = @At("HEAD"))
-	private void eden_loadEntity(CompoundTag compoundTag, CallbackInfo info) {
-		if (compoundTag != null && compoundTag.contains("edenPortalTimeout")) {
-			setPortalTimeout(compoundTag.getInt("edenPortalTimeout"));
-		}
+	private void eden_loadEntity(net.minecraft.world.level.storage.ValueInput compoundTag, CallbackInfo info) {
+		setPortalTimeout(compoundTag.getIntOr("edenPortalTimeout", 0));
 	}
 }

@@ -1,13 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +61,7 @@ public class AquatusRootsBlock extends BaseBlockNotFull implements RenderLayerPr
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		BlockPos above = pos.above();
 		if (state.getValue(UP)) {
 			if (!world.getBlockState(above).isFaceSturdy(world, above, Direction.DOWN)) {
@@ -75,24 +75,21 @@ public class AquatusRootsBlock extends BaseBlockNotFull implements RenderLayerPr
 		}
 		return state;
 	}
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation resourceLocation) {
+	public BlockModel getItemModel(Identifier resourceLocation) {
 		return ModelsHelper.createBlockItem(resourceLocation);
 	}
-	@OnlyIn(Dist.CLIENT)
-	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
-		ResourceLocation texture = blockState.getValue(UP) ? EdenRing.makeID("aquatus_outer_leaves") : blockId;
+	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+		Identifier texture = blockState.getValue(UP) ? EdenRing.makeID("aquatus_outer_leaves") : blockId;
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, texture);
 		return ModelsHelper.fromPattern(pattern);
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (boolean up : new boolean[]{false, true}) {
-			ResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(stateId, blockState, up ? "_up" : "_down").id();
-			ResourceLocation texture = up ? EdenRing.makeID("aquatus_outer_leaves") : stateId.id();
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(stateId, blockState, up ? "_up" : "_down");
+			Identifier texture = up ? EdenRing.makeID("aquatus_outer_leaves") : stateId;
 			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, texture)));
 			model.part(modelId).setCondition(state -> state.getValue(UP) == up).add();
 		}

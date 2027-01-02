@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "fence",
   "key": {
-    "#": {
-      "item": "edenring:auritis_planks"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:auritis_planks",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "#I#",

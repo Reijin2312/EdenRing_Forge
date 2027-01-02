@@ -1,22 +1,22 @@
 package paulevs.edenring.client.environment.renderers;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
+
+
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.math.Axis;
-import com.mojang.blaze3d.vertex.BufferUploader;
+
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexBuffer;
+
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.FogRenderer;
+
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.CubicSampler;
+import net.minecraft.resources.Identifier;
+
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.BiomeManager;
@@ -26,28 +26,28 @@ import org.betterx.bclib.util.BackgroundInfo;
 import org.betterx.bclib.util.MHelper;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.lwjgl.opengl.GL11;
+
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.client.EdenRingClient;
 import paulevs.edenring.world.MoonInfo;
 public class EdenSkyRenderer {
-	private static final ResourceLocation PLANET_TEXTURE = EdenRing.makeID("textures/environment/planet.png");
-	private static final ResourceLocation MOON_TEXTURE = EdenRing.makeID("textures/environment/moon.png");
-	private static final ResourceLocation RINGS_SOFT_TEXTURE = EdenRing.makeID("textures/environment/rings_soft.png");
-	private static final ResourceLocation RINGS_TEXTURE = EdenRing.makeID("textures/environment/rings.png");
-	private static final ResourceLocation HORIZON_BW = EdenRing.makeID("textures/environment/horizon_bw.png");
-	private static final ResourceLocation HORIZON = EdenRing.makeID("textures/environment/horizon.png");
-	private static final ResourceLocation NEBULA1 = EdenRing.makeID("textures/environment/nebula_1.png");
-	private static final ResourceLocation NEBULA2 = EdenRing.makeID("textures/environment/nebula_2.png");
-	private static final ResourceLocation STARS = EdenRing.makeID("textures/environment/stars.png");
-	private static final ResourceLocation SUN_FADE = EdenRing.makeID("textures/environment/sun_fade.png");
-	private static final ResourceLocation SUN = EdenRing.makeID("textures/environment/sun.png");
+	private static final Identifier PLANET_TEXTURE = EdenRing.makeID("textures/environment/planet.png");
+	private static final Identifier MOON_TEXTURE = EdenRing.makeID("textures/environment/moon.png");
+	private static final Identifier RINGS_SOFT_TEXTURE = EdenRing.makeID("textures/environment/rings_soft.png");
+	private static final Identifier RINGS_TEXTURE = EdenRing.makeID("textures/environment/rings.png");
+	private static final Identifier HORIZON_BW = EdenRing.makeID("textures/environment/horizon_bw.png");
+	private static final Identifier HORIZON = EdenRing.makeID("textures/environment/horizon.png");
+	private static final Identifier NEBULA1 = EdenRing.makeID("textures/environment/nebula_1.png");
+	private static final Identifier NEBULA2 = EdenRing.makeID("textures/environment/nebula_2.png");
+	private static final Identifier STARS = EdenRing.makeID("textures/environment/stars.png");
+	private static final Identifier SUN_FADE = EdenRing.makeID("textures/environment/sun_fade.png");
+	private static final Identifier SUN = EdenRing.makeID("textures/environment/sun.png");
 	private static final MoonInfo[] MOONS = new MoonInfo[8];
 	
 	private static BufferBuilder bufferBuilder;
-	private static VertexBuffer[] horizon;
-	private static VertexBuffer[] nebula;
-	private static VertexBuffer stars;
+	private static EdenMesh[] horizon;
+	private static EdenMesh[] nebula;
+	private static EdenMesh stars;
 
 	private boolean shouldInit = true;
 
@@ -55,11 +55,11 @@ public class EdenSkyRenderer {
 		shouldInit = false;
 
 		if (horizon == null) {
-			horizon = new VertexBuffer[3];
+			horizon = new EdenMesh[3];
 		}
 
 		if (nebula == null) {
-			nebula = new VertexBuffer[3];
+			nebula = new EdenMesh[3];
 		}
 
 		horizon[0] = buildBufferCylinder(horizon[0], 20);
@@ -77,13 +77,13 @@ public class EdenSkyRenderer {
 			MOONS[i] = new MoonInfo(random);
 		}
 	}
-	public void render(ClientLevel level, float partialTick, Matrix4f positionMatrix, Matrix4f projectionMatrix) {
+	public void render(ClientLevel level, float partialTick, Matrix4f positionMatrix) {
 		if (!EdenRingClient.CLIENT_CONFIG.renderSky()) {
 			return;
 		}
 		
 		
-		if (level == null || projectionMatrix == null) {
+		if (level == null) {
 			return;
 		}
 		
@@ -114,58 +114,30 @@ public class EdenSkyRenderer {
 		
 		// Get Sky Color //
 		
-		Vec3 skyColor = getSkyColor(minecraft.gameRenderer.getMainCamera().getPosition(), tickDelta, level);
+		Vec3 skyColor = getSkyColor(minecraft.gameRenderer.getMainCamera().position(), tickDelta, level);
 		float skyR = Mth.lerp(skyBlend, (float) skyColor.x * 0.5F, 0);
 		float skyG = Mth.lerp(skyBlend, (float) skyColor.y * 0.5F, 0);
 		float skyB = Mth.lerp(skyBlend, (float) skyColor.z * 0.5F, 0);
 		
 		// Init Setup //
 		
-		RenderSystem.clear(GL11.GL_COLOR_BUFFER_BIT, Minecraft.ON_OSX);
-		FogRenderer.setupNoFog();
-		RenderSystem.depthMask(false);
-		RenderSystem.disableBlend();
-		RenderSystem.disableCull();
-		//RenderSystem.disableTexture();
-		RenderSystem.disableDepthTest();
+		EdenMesh.background(skyR, skyG, skyB, 1.0F);
+        float dayTime = (level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, minecraft.gameRenderer.getMainCamera().position()) / 360.0F);
 		
-		// Render Background //
-		
-		RenderSystem.clearColor(skyR, skyG, skyB, 1.0F);
-		RenderSystem.setShaderColor(skyR, skyG, skyB, 1.0F);
-		RenderSystem.setShader(GameRenderer::getPositionShader);
-		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-		bufferBuilder.addVertex(projectionMatrix, -10.0F, -10.0F, 0.0F);
-		bufferBuilder.addVertex(projectionMatrix,  10.0F, -10.0F, 0.0F);
-		bufferBuilder.addVertex(projectionMatrix,  10.0F,  10.0F, 0.0F);
-		bufferBuilder.addVertex(projectionMatrix, -10.0F,  10.0F, 0.0F);
-		BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
-		
-		// Render Nebula And Stars //
-		
-		float dayTime = level.getTimeOfDay(tickDelta);
-		
-		//RenderSystem.enableTexture();
-		RenderSystem.setShader(GameRenderer::getPositionTexShader);
-		RenderSystem.enableBlend();
 		
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.XP.rotation(-0.4F));
 		poseStack.mulPose(Axis.YP.rotation((float) Math.PI * 0.5F - dayTime * (float) Math.PI * 2.0F));
 		
-		RenderSystem.setShaderTexture(0, STARS);
-		renderBuffer(poseStack, projectionMatrix, stars, DefaultVertexFormat.POSITION_TEX, 1.0F, 1.0F, 1.0F, skyBlend * 0.25F + 0.75F);
+		stars.sky(poseStack.last().pose(), STARS, 1.0F, 1.0F, 1.0F, skyBlend * 0.25F + 0.75F);
 		
 		float nebulaBlend = skyBlend * 0.75F + 0.25F;
 		float nebulaBlend2 = nebulaBlend * 0.15F;
-		RenderSystem.setShaderTexture(0, NEBULA1);
-		renderBuffer(poseStack, projectionMatrix, nebula[1], DefaultVertexFormat.POSITION_TEX, 1.0F, 1.0F, 1.0F, nebulaBlend2);
+		nebula[1].sky(poseStack.last().pose(), NEBULA1, 1.0F, 1.0F, 1.0F, nebulaBlend2);
 		
-		RenderSystem.setShaderTexture(0, NEBULA2);
-		renderBuffer(poseStack, projectionMatrix, nebula[2], DefaultVertexFormat.POSITION_TEX, 1.0F, 1.0F, 1.0F, nebulaBlend2);
+		nebula[2].sky(poseStack.last().pose(), NEBULA2, 1.0F, 1.0F, 1.0F, nebulaBlend2);
 		
-		RenderSystem.setShaderTexture(0, HORIZON);
-		renderBuffer(poseStack, projectionMatrix, nebula[0], DefaultVertexFormat.POSITION_TEX, 1.0F, 1.0F, 1.0F, nebulaBlend);
+		nebula[0].sky(poseStack.last().pose(), HORIZON, 1.0F, 1.0F, 1.0F, nebulaBlend);
 		
 		// Render Sun //
 		
@@ -173,27 +145,21 @@ public class EdenSkyRenderer {
 		poseStack.mulPose(Axis.ZP.rotation((float) Math.PI * 0.5F));
 		Matrix4f matrix = poseStack.last().pose();
 		
-		RenderSystem.setShaderColor(skyR, skyG, skyB, 1.0F);
-		RenderSystem.setShaderTexture(0, SUN_FADE);
 		BufferBuilder sunFadeBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		sunFadeBuilder.addVertex(matrix, -80.0F, 100.0F, -80.0F).setUv(0.0F, 0.0F);
 		sunFadeBuilder.addVertex(matrix,  80.0F, 100.0F, -80.0F).setUv(1.0F, 0.0F);
 		sunFadeBuilder.addVertex(matrix,  80.0F, 100.0F,  80.0F).setUv(1.0F, 1.0F);
 		sunFadeBuilder.addVertex(matrix, -80.0F, 100.0F,  80.0F).setUv(0.0F, 1.0F);
-		BufferUploader.drawWithShader(sunFadeBuilder.buildOrThrow());
+        EdenMesh.layer(sunFadeBuilder, SUN_FADE, new org.joml.Vector4f(skyR, skyG, skyB, 1.0F), false);
 		
 		float color = (float) Math.cos(dayTime * Math.PI * 2) * 1.1F;
 		color = Mth.clamp(color, 0.3F, 1.0F);
-		RenderSystem.setShaderColor(1.0F, color, color, 1.0F);
-		RenderSystem.setShaderTexture(0, SUN);
-		RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
 		BufferBuilder sunBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		sunBuilder.addVertex(matrix, -30.0F, 100.0F, -30.0F).setUv(0.0F, 0.0F);
 		sunBuilder.addVertex(matrix,  30.0F, 100.0F, -30.0F).setUv(1.0F, 0.0F);
 		sunBuilder.addVertex(matrix,  30.0F, 100.0F,  30.0F).setUv(1.0F, 1.0F);
 		sunBuilder.addVertex(matrix, -30.0F, 100.0F,  30.0F).setUv(0.0F, 1.0F);
-		BufferUploader.drawWithShader(sunBuilder.buildOrThrow());
-		RenderSystem.defaultBlendFunc();
+        EdenMesh.layer(sunBuilder, SUN, new org.joml.Vector4f(1.0F, color, color, 1.0F), true);
 		
 		poseStack.popPose();
 		
@@ -201,7 +167,6 @@ public class EdenSkyRenderer {
 		
 		// Setup Perspective //
 		
-		RenderSystem.defaultBlendFunc();
 		
 		// Render Rings Back //
 		
@@ -209,8 +174,6 @@ public class EdenSkyRenderer {
 		poseStack.translate(0, 0, -100);
 		poseStack.mulPose(Axis.XP.rotation(angle));
 		
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		RenderSystem.setShaderTexture(0, RINGS_SOFT_TEXTURE);
 		
 		matrix = poseStack.last().pose();
 		BufferBuilder ringsBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
@@ -218,7 +181,7 @@ public class EdenSkyRenderer {
 		ringsBuilder.addVertex(matrix,  130.0F, 0.0F, -130.0F).setUv(1.0F, 0.0F);
 		ringsBuilder.addVertex(matrix,  130.0F, 0.0F,  130.0F).setUv(1.0F, 1.0F);
 		ringsBuilder.addVertex(matrix, -130.0F, 0.0F,  130.0F).setUv(0.0F, 1.0F);
-		BufferUploader.drawWithShader(ringsBuilder.buildOrThrow());
+        EdenMesh.layer(ringsBuilder, RINGS_SOFT_TEXTURE, new org.joml.Vector4f(1.0F, 1.0F, 1.0F, 1.0F), false);
 		
 		poseStack.popPose();
 		
@@ -240,14 +203,12 @@ public class EdenSkyRenderer {
 		poseStack.translate(0, 0, -100);
 		
 		matrix = poseStack.last().pose();
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		RenderSystem.setShaderTexture(0, PLANET_TEXTURE);
 		BufferBuilder planetBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		planetBuilder.addVertex(matrix, -140,  140, 0.0F).setUv(0.0F, 0.0F);
 		planetBuilder.addVertex(matrix,  140,  140, 0.0F).setUv(1.0F, 0.0F);
 		planetBuilder.addVertex(matrix,  140, -140, 0.0F).setUv(1.0F, 1.0F);
 		planetBuilder.addVertex(matrix, -140, -140, 0.0F).setUv(0.0F, 1.0F);
-		BufferUploader.drawWithShader(planetBuilder.buildOrThrow());
+        EdenMesh.layer(planetBuilder, PLANET_TEXTURE, new org.joml.Vector4f(1.0F, 1.0F, 1.0F, 1.0F), false);
 		
 		poseStack.popPose();
 		
@@ -265,33 +226,25 @@ public class EdenSkyRenderer {
 			poseStack.pushPose();
 			poseStack.translate(0, 0, -100);
 			poseStack.mulPose(Axis.XP.rotation(angle));
-			RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-			RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, py > 0.5F ? 0.5F : (float) py);
-			RenderSystem.setShaderTexture(0, RINGS_TEXTURE);
 			matrix = poseStack.last().pose();
 			BufferBuilder ringsFrontBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 			ringsFrontBuilder.addVertex(matrix, -130.0F, 0.001F,   0.0F).setUv(0.0F, 0.5F);
 			ringsFrontBuilder.addVertex(matrix,  130.0F, 0.001F,   0.0F).setUv(1.0F, 0.5F);
 			ringsFrontBuilder.addVertex(matrix,  130.0F, 0.001F, 130.0F).setUv(1.0F, 1.0F);
 			ringsFrontBuilder.addVertex(matrix, -130.0F, 0.001F, 130.0F).setUv(0.0F, 1.0F);
-			BufferUploader.drawWithShader(ringsFrontBuilder.buildOrThrow());
+        EdenMesh.layer(ringsFrontBuilder, RINGS_TEXTURE, new org.joml.Vector4f(1.0F, 1.0F, 1.0F, py > 0.5F ? 0.5F : (float) py), false);
 			poseStack.popPose();
 		}
 		
 		// Render Fog //
 		
 		if (py < 1) {
-			RenderSystem.setShaderTexture(0, HORIZON_BW);
 			
 			if (BackgroundInfo.fogDensity > 1.5F) {
 				float density = Mth.clamp(BackgroundInfo.fogDensity - 1.5F, 0, 1);
 				poseStack.pushPose();
 				poseStack.mulPose(Axis.YP.rotation((float) (-time * 0.00003)));
-				renderBuffer(
-					poseStack,
-					projectionMatrix,
-					horizon[1],
-					DefaultVertexFormat.POSITION_TEX,
+				horizon[1].sky(poseStack.last().pose(), HORIZON_BW,
 					BackgroundInfo.fogColorRed * 0.7F,
 					BackgroundInfo.fogColorGreen * 0.7F,
 					BackgroundInfo.fogColorBlue * 0.7F,
@@ -303,89 +256,19 @@ public class EdenSkyRenderer {
 			poseStack.pushPose();
 			poseStack.mulPose(Axis.YP.rotation((float) (time * 0.0002)));
 			float density = Mth.clamp(BackgroundInfo.fogDensity, 1, 2);
-			/*renderBuffer(
-				poseStack,
-				projectionMatrix,
-				horizon[0],
-				DefaultVertexFormat.POSITION_TEX,
-				BackgroundInfo.fogColorRed,
-				BackgroundInfo.fogColorGreen,
-				BackgroundInfo.fogColorBlue,
-				(1.0F - skyBlend) * 0.5F * density
-			);*/
-			poseStack.popPose();
-			
-			poseStack.pushPose();
-			poseStack.mulPose(Axis.YP.rotation((float) (-time * 0.0001)));
-			/*renderBuffer(
-				poseStack,
-				projectionMatrix,
-				horizon[1],
-				DefaultVertexFormat.POSITION_TEX,
-				BackgroundInfo.fogColorRed,
-				BackgroundInfo.fogColorGreen,
-				BackgroundInfo.fogColorBlue,
-				(1.0F - skyBlend) * 0.5F
-			);*/
-
-			// This isn't a very pretty solution. But as it stands now, by excluding them from the
-			// rendering stack, we lose only (AFAIK) biome fog, which had been broken anyway by the
-			// update to the new lighting engine.
 			poseStack.popPose();
 		}
-		
-		// Render Blindness //
-		
-		if (BackgroundInfo.blindness > 0) {
-			RenderSystem.defaultBlendFunc();
-			//RenderSystem.disableTexture();
-			
-			RenderSystem.setShaderColor(0, 0, 0, BackgroundInfo.blindness);
-			RenderSystem.setShader(GameRenderer::getPositionShader);
-			BufferBuilder blindnessBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-			blindnessBuilder.addVertex(projectionMatrix, -10.0F, -10.0F, 0.0F);
-			blindnessBuilder.addVertex(projectionMatrix, 10.0F, -10.0F, 0.0F);
-			blindnessBuilder.addVertex(projectionMatrix, 10.0F, 10.0F, 0.0F);
-			blindnessBuilder.addVertex(projectionMatrix, -10.0F, 10.0F, 0.0F);
-			BufferUploader.drawWithShader(blindnessBuilder.buildOrThrow());
-		}
-		
-		// Finalize //
+        if (BackgroundInfo.blindness > 0) EdenMesh.background(0, 0, 0, BackgroundInfo.blindness);
+    }
 
-		//RenderSystem.enableTexture();
-		RenderSystem.depthMask(true);
-		RenderSystem.defaultBlendFunc();
-		RenderSystem.disableBlend();
-		RenderSystem.enableDepthTest();
-		RenderSystem.enableCull();
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-	}
-	
-	private VertexBuffer buildBufferCylinder(VertexBuffer buffer, double height) {
+    private EdenMesh buildBufferCylinder(EdenMesh buffer, double height) {
 		if (buffer != null) {
 			buffer.close();
 		}
 
 		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		makeCylinder(bufferBuilder, 16, height, 100);
-		MeshData renderBuffer = bufferBuilder.buildOrThrow();
-		buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
-		buffer.bind();
-		buffer.upload(renderBuffer);
-
-		return buffer;
-	}
-	
-	private void renderBuffer(PoseStack matrices, Matrix4f matrix4f, VertexBuffer buffer, VertexFormat format, float r, float g, float b, float a) {
-		RenderSystem.setShaderColor(r, g, b, a);
-		buffer.bind();
-		if (format == DefaultVertexFormat.POSITION) {
-			buffer.drawWithShader(matrices.last().pose(), matrix4f, GameRenderer.getPositionShader());
-		}
-		else {
-			buffer.drawWithShader(matrices.last().pose(), matrix4f, GameRenderer.getPositionTexShader());
-		}
-		VertexBuffer.unbind();
+		return EdenMesh.upload(bufferBuilder.buildOrThrow());
 	}
 	
 	private void makeCylinder(BufferBuilder buffer, int segments, double height, double radius) {
@@ -407,19 +290,14 @@ public class EdenSkyRenderer {
 		}
 	}
 	
-	private VertexBuffer buildBufferSquares(VertexBuffer buffer, double minSize, double maxSize, int count, int verticalCount, long seed) {
+	private EdenMesh buildBufferSquares(EdenMesh buffer, double minSize, double maxSize, int count, int verticalCount, long seed) {
 		if (buffer != null) {
 			buffer.close();
 		}
 
 		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		makeStars(bufferBuilder, minSize, maxSize, count, verticalCount, seed);
-		MeshData renderBuffer = bufferBuilder.buildOrThrow();
-		buffer = new VertexBuffer(VertexBuffer.Usage.STATIC);
-		buffer.bind();
-		buffer.upload(renderBuffer);
-
-		return buffer;
+		return EdenMesh.upload(bufferBuilder.buildOrThrow());
 	}
 	
 	private void makeStars(BufferBuilder buffer, double minSize, double maxSize, int count, int verticalCount, long seed) {
@@ -479,26 +357,20 @@ public class EdenSkyRenderer {
 		matrices.translate(offset1 * (70 + orbitRadius), offset1 * orbitAngle, offset2 * orbitRadius - 100);
 		
 		Matrix4f matrix = matrices.last().pose();
-		RenderSystem.setShaderColor(color.x(), color.y(), color.z(), 1F);
-		RenderSystem.setShaderTexture(0, MOON_TEXTURE);
 		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 		bufferBuilder.addVertex(matrix, -size,  size, 0.0F).setUv(0.0F, v0);
 		bufferBuilder.addVertex(matrix,  size,  size, 0.0F).setUv(1.0F, v0);
 		bufferBuilder.addVertex(matrix,  size, -size, 0.0F).setUv(1.0F, v1);
 		bufferBuilder.addVertex(matrix, -size, -size, 0.0F).setUv(0.0F, v1);
-		BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
+        EdenMesh.layer(bufferBuilder, MOON_TEXTURE, new org.joml.Vector4f(color.x(), color.y(), color.z(), 1F), false);
 		
 		matrices.popPose();
 	}
 	
 	private Vec3 getSkyColor(Vec3 pos, float tickDelta, ClientLevel level) {
-		Vec3 samplePos = pos.subtract(2.0, 2.0, 2.0).scale(0.25);
-		BiomeManager biomeManager = level.getBiomeManager();
-		Vec3 color = CubicSampler.gaussianSampleVec3(
-			samplePos,
-			(i, j, k) -> Vec3.fromRGB24(biomeManager.getNoiseBiomeAtQuart(i, j, k).value().getSkyColor())
-		);
-		float light = Mth.cos(level.getTimeOfDay(tickDelta) * MHelper.PI2) * 2.0F + 0.5F;
+		int rgb = level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SKY_COLOR, pos);
+        Vec3 color = new Vec3((rgb >> 16 & 255) / 255.0, (rgb >> 8 & 255) / 255.0, (rgb & 255) / 255.0);
+        float light = Mth.cos((level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, pos) / 360.0F) * MHelper.PI2) * 2.0F + 0.5F;
 		light = Mth.clamp(light, 0.0f, 1.0f);
 		return color.multiply(light, light, light);
 	}

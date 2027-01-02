@@ -11,8 +11,8 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
-import paulevs.edenring.entities.DiskwingEntity;
-public class DiskwingEntityModel extends EntityModel<DiskwingEntity> {
+import paulevs.edenring.client.entities.renderers.DiskwingEntityRenderer.State;
+public class DiskwingEntityModel extends EntityModel<State> {
 	private final ModelPart model;
 	private final ModelPart tailPivot1;
 	private final ModelPart tailPivot2;
@@ -20,6 +20,7 @@ public class DiskwingEntityModel extends EntityModel<DiskwingEntity> {
 	private final ModelPart wingLeft;
 	
 	public DiskwingEntityModel(ModelPart root) {
+        super(root);
 		this.model = root.getChild("model");
 		this.tailPivot1 = model.getChild("tail_pivot_1");
 		this.tailPivot2 = tailPivot1.getChild("tail_pivot_2");
@@ -103,24 +104,17 @@ public class DiskwingEntityModel extends EntityModel<DiskwingEntity> {
 	}
 	
 	@Override
-	public void setupAnim(DiskwingEntity entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
-		float angle = Mth.sin(animationProgress * 0.1F) * 0.2F;
+	public void setupAnim(State entity) {
+        super.setupAnim(entity);
+        float animationProgress = entity.ageInTicks;
+        float angle = Mth.sin(animationProgress * 0.1F) * 0.2F;
 		float angle2 = Mth.sin(animationProgress * 0.2F) * 0.1F;
-		float y = (float) entity.getDeltaMovement().y;
+		float y = entity.verticalSpeed;
 		y = Mth.clamp(y, -1F, 1F);
 		model.xRot = -angle * 0.1F - y;
 		tailPivot1.xRot = angle;
 		tailPivot2.xRot = angle;
 		wingRight.zRot = angle2;
 		wingLeft.zRot = -wingRight.zRot;
-	}
-
-	public void renderToBuffer(PoseStack matrices, VertexConsumer vertices, int light, int overlay, float red, float green, float blue, float alpha) {
-		model.render(matrices, vertices, light, overlay);
-	}
-
-	@Override
-	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int light, int overlay, int color) {
-		model.render(poseStack, vertexConsumer, light, overlay, color);
 	}
 }

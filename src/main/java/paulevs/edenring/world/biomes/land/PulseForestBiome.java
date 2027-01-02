@@ -11,7 +11,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class PulseForestBiome extends EdenRingBiome.Config {
     public PulseForestBiome() {
-        super(EdenBiomes.PULSE_FOREST.location());
+        super(EdenBiomes.PULSE_FOREST.identifier());
     }
 
     @Override

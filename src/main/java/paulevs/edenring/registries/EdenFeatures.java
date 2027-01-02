@@ -8,7 +8,7 @@ import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -143,9 +143,9 @@ public class EdenFeatures {
 
 	@SuppressWarnings("unchecked")
 	public static <F extends Feature<FC>, FC extends FeatureConfiguration> F inlineBuild(String name, F feature) {
-		ResourceLocation l = EdenRing.makeID(name);
+		Identifier l = EdenRing.makeID(name);
 		if (BuiltInRegistries.FEATURE.containsKey(l)) {
-			return (F) BuiltInRegistries.FEATURE.get(l);
+			return (F) BuiltInRegistries.FEATURE.getValue(l);
 		}
 		return FeatureManager.register(l, feature);
 	}
@@ -177,7 +177,7 @@ public class EdenFeatures {
 			Function<FeaturePlacementBuilder, FeaturePlacementBuilder> placement
 	) {
 		feature = inlineBuild(name, feature);
-		ResourceLocation id = EdenRing.makeID(name);
+		Identifier id = EdenRing.makeID(name);
 		ConfiguredFeatureKey<WithConfiguration<Feature<NoneFeatureConfiguration>, NoneFeatureConfiguration>> configuredKey =
 				ConfiguredFeatureManager.configuration(id, feature);
 		PlacedConfiguredFeatureKey placedKey = PlacedFeatureManager.createKey(id, configuredKey).setDecoration(decoration);

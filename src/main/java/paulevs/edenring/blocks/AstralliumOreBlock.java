@@ -1,8 +1,8 @@
 package paulevs.edenring.blocks;
 
 import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.MultiVariant;
-import net.minecraft.resources.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-import net.minecraft.client.renderer.RenderType;
+
 
 import org.betterx.bclib.client.models.ModelsHelper;
 import paulevs.edenring.EdenRing;
@@ -35,7 +35,7 @@ public class AstralliumOreBlock extends Block {
     }
 
     @Override
-    public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+    public int getLightBlock(BlockState state) {
         return 15;
     }
 

@@ -136,7 +136,7 @@ public class OldBalloonMushroomTreeFeature extends DefaultFeature {
 		
 		updateBlocks.forEach(pos -> {
 			BlockState s = level.getBlockState(pos);
-			s = s.updateShape(Direction.UP, AIR, level, pos, pos);
+			s = s.updateShape(level, level, pos, Direction.UP, pos.above(), AIR, level.getRandom());
 			BlocksHelper.setWithoutUpdate(level, pos, s);
 		});
 	}

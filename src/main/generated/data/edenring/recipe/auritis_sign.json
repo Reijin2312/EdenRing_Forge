@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "sign",
   "key": {
-    "#": {
-      "item": "edenring:auritis_planks"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:auritis_planks",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "###",

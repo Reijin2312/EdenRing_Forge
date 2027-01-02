@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "ladder",
   "key": {
-    "#": {
-      "item": "edenring:brain_tree_planks"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:brain_tree_planks",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "I I",

@@ -1,14 +1,14 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -33,15 +33,13 @@ public class GraviliteTallLanternBlock extends BaseRotatedPillarBlock implements
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		Axis axis = blockState.getValue(AXIS);
 		return ModelsHelper.createRotatedModel(EdenRing.makeID("block/gravilite_lantern_tall"), axis);
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation resourceLocation) {
+	public BlockModel getItemModel(Identifier resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/gravilite_lantern_tall.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);
 	}

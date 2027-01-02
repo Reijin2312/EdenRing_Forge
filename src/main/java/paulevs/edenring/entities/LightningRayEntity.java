@@ -61,22 +61,19 @@ public class LightningRayEntity extends Entity {
 	}
 	
 	@Override
-	protected void readAdditionalSaveData(CompoundTag tag) {
-		if (tag.contains("direction")) {
-			setDir(vecFromNBT((ListTag) tag.get("direction")));
-		}
-		
-		if (tag.contains("age")) {
-			age = tag.getInt("age");
-		}
-		else {
-			age = MAX_AGE;
-		}
-	}
-	
-	@Override
-	protected void addAdditionalSaveData(CompoundTag tag) {
-		tag.put("direction", vecToNBT(getDir()));
+	protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
+		tag.read("direction", Vec3.CODEC).ifPresent(this::setDir);
+        age = tag.getIntOr("age", MAX_AGE);
+    }
+
+    @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel world, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
+	protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
+		tag.store("direction", Vec3.CODEC, getDir());
 		tag.putInt("age", age);
 	}
 	
@@ -99,18 +96,5 @@ public class LightningRayEntity extends Entity {
 		return 1.0F;
 	}*/
 	
-	private ListTag vecToNBT(Vec3 vec) {
-		ListTag tag = new ListTag();
-		tag.add(DoubleTag.valueOf(vec.x));
-		tag.add(DoubleTag.valueOf(vec.y));
-		tag.add(DoubleTag.valueOf(vec.z));
-		return tag;
-	}
 	
-	private Vec3 vecFromNBT(ListTag tag) {
-		double x = tag.getDouble(0);
-		double y = tag.getDouble(1);
-		double z = tag.getDouble(2);
-		return new Vec3(x, y, z);
-	}
 }

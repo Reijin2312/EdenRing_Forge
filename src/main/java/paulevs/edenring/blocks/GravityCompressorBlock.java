@@ -1,13 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -40,11 +40,10 @@ public class GravityCompressorBlock extends BaseBlock implements RuntimeBlockMod
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		boolean active = blockState.getValue(POWER) > 0;
-		String modId = stateId.id().getNamespace();
-		String path = stateId.id().getPath();
+		String modId = stateId.getNamespace();
+		String path = stateId.getPath();
 		String side = active ? path + "_side_on" : path + "_side_off";
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%top%", "minecraft:block/piston_top");
@@ -55,8 +54,7 @@ public class GravityCompressorBlock extends BaseBlock implements RuntimeBlockMod
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation blockId) {
+	public BlockModel getItemModel(Identifier blockId) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -68,7 +66,7 @@ public class GravityCompressorBlock extends BaseBlock implements RuntimeBlockMod
 	}
 	
 	@Override
-	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos pos2, boolean bl) {
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean bl) {
 		BlockState newState = updateSignal(state, level, pos);
 		if (!newState.equals(state)) {
 			level.setBlockAndUpdate(pos, newState);

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "edenring:guide_book"
-    },
-    "E": {
-      "item": "minecraft:book"
-    }
+    "B": "edenring:guide_book",
+    "E": "minecraft:book"
   },
   "pattern": [
     "BE"

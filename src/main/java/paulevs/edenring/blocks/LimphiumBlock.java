@@ -43,7 +43,7 @@ public class LimphiumBlock extends OverlayPlantBlock {
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		return canSurvive(state, world, pos) ? state : Blocks.AIR.defaultBlockState();
 	}
 	

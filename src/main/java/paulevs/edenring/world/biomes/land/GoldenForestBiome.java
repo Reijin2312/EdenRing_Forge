@@ -11,7 +11,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class GoldenForestBiome extends EdenRingBiome.Config {
     public GoldenForestBiome() {
-        super(EdenBiomes.GOLDEN_FOREST.location());
+        super(EdenBiomes.GOLDEN_FOREST.identifier());
     }
 
     @Override

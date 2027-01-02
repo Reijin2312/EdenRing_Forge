@@ -1,12 +1,12 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GrassBlock;
@@ -35,14 +35,12 @@ public class MetalGrassBlock extends GrassBlock implements RuntimeBlockModelProv
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation blockId) {
+	public BlockModel getItemModel(Identifier blockId) {
 		return this.getBlockModel(blockId, this.defaultBlockState());
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		Map<String, String> textures = Maps.newHashMap();
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
@@ -54,10 +52,9 @@ public class MetalGrassBlock extends GrassBlock implements RuntimeBlockModelProv
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		ModelResourceLocation modelId = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath()), "");
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		Identifier modelId = stateId.withPrefix("block/");
 		this.registerBlockModel(stateId, modelId, blockState, modelCache);
-		return ModelsHelper.createRandomTopModel(modelId.id());
+		return ModelsHelper.createRandomTopModel(modelId);
 	}
 }

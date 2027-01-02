@@ -1,15 +1,15 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -54,7 +54,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	private static final VoxelShape VOXEL_SHAPE = Block.box(2, 0, 2, 14, 16, 14);
 	
 	public ShadedVineBlock() {
-		this(BehaviourBuilders.createPlant().sound(SoundType.VINE).noCollission().noOcclusion());
+		this(BehaviourBuilders.createPlant().sound(SoundType.VINE).noCollision().noOcclusion());
 	}
 	
 	public ShadedVineBlock(Properties properties) {
@@ -63,10 +63,9 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modId = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		String modId = stateId.getNamespace();
+		String name = stateId.getPath();
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (QuadShape shape : QuadShape.values()) {
 			String suffix = switch (shape) {
@@ -75,21 +74,20 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 				case SMALL -> "_small";
 				case MIDDLE -> "";
 			};
-			ModelResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(
 					stateId, blockState, suffix.isEmpty() ? "_mid" : suffix
 			);
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%modid%", modId);
 			textures.put("%texture%", name + suffix);
-			modelCache.put(modelId.id(), ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
-			model.part(modelId.id()).setCondition(state -> state.getValue(SHAPE) == shape).add();
+			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
+			model.part(modelId).setCondition(state -> state.getValue(SHAPE) == shape).add();
 		}
 		return model.build();
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -124,7 +122,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		if (!canSurvive(state, world, pos)) {
 			return Blocks.AIR.defaultBlockState();
 		}

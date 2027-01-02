@@ -14,7 +14,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import org.betterx.bclib.util.JsonFactory;
@@ -29,8 +29,13 @@ import java.util.Stack;
 import java.util.function.Function;
 
 public class GuideBookScreen extends Screen {
+	public static void open() {
+		Minecraft minecraft = Minecraft.getInstance();
+		minecraft.setScreen(new GuideBookScreen());
+	}
+
 	private static final Map<String, Function<JsonObject, PageEntry>> ENTRY_REGISTRY = Maps.newHashMap();
-	private static final ResourceLocation BOOK_TEXTURE = EdenRing.makeID("textures/gui/book.png");
+	private static final Identifier BOOK_TEXTURE = EdenRing.makeID("textures/gui/book.png");
 	private static final Map<String, BookInfo> BOOKS_CACHE = Maps.newHashMap();
 	private static final Stack<Integer> BACK_PAGES = new Stack<>();
 	private static int pageIndex = 0;
@@ -93,7 +98,8 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	@Override
-	public boolean mouseClicked(double x, double y, int i) {
+	public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean twice) {
+        double x = event.x(), y = event.y();
 		SoundManager soundManager = Minecraft.getInstance().getSoundManager();
 		if (pageIndex < book.pages.length - 2 && x > arrowNext.x && y > arrowNext.y && x < arrowNext.x + 16 && y < arrowNext.y + 16) {
 			pageIndex = pageIndex == 0 ? 1 : pageIndex + 2;
@@ -139,17 +145,16 @@ public class GuideBookScreen extends Screen {
 				}
 			}
 		}
-		return super.mouseClicked(x, y, i);
+		return super.mouseClicked(event, twice);
 	}
 	
 	@Override
 	public void render(GuiGraphics guiGraphics, int i, int j, float f) {
-		this.renderBackground(guiGraphics, i, j, f);
-		RenderSystem.setShader(GameRenderer::getPositionTexShader);
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		RenderSystem.setShaderTexture(0, BOOK_TEXTURE);
-		RenderSystem.defaultBlendFunc();
-		RenderSystem.enableBlend();
+
+
+
+
+
 		
 		int posY = (this.height - 180) / 2;
 		int arrowY = posY + (180 - 16) / 2;
@@ -202,7 +207,7 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	private void renderImage(GuiGraphics guiGraphics, int x, int y, int u, int v, int width, int height, int atlasWidth, int atlasHeight) {
-		guiGraphics.blit(BOOK_TEXTURE, x, y, u, v, width, height, atlasWidth, atlasHeight);
+		guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, x, y, u, v, width, height, atlasWidth, atlasHeight);
 	}
 	
 	class BookInfo {
@@ -400,14 +405,14 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	class IllustrationPageEntry extends PageEntry {
-		final ResourceLocation texture;
+		final Identifier texture;
 		final boolean centered;
 		final int height;
 		final int width;
 		
 		IllustrationPageEntry(JsonObject obj) {
 			super(obj);
-			this.texture = ResourceLocation.parse(obj.get("image").getAsString());
+			this.texture = Identifier.parse(obj.get("image").getAsString());
 			height = obj.get("height").getAsInt();
 			width = obj.get("width").getAsInt();
 			JsonElement preCentered = obj.get("centered");
@@ -418,8 +423,9 @@ public class GuideBookScreen extends Screen {
 		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			int posSide = posX + (pageWidth - width) / 2;
 			int posHeight = centered ? posY - 16 + (pageHeight - height) / 2 : posY;
-			RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-			guiGraphics.blit(texture, posSide, posHeight, 0, 0, width, height, width, height);
+
+
+			guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, posSide, posHeight, 0, 0, width, height, width, height);
 			return posY + height;
 		}
 	}
@@ -433,8 +439,8 @@ public class GuideBookScreen extends Screen {
 			super(obj);
 			String text = obj.get("item").getAsString();
 			height = obj.get("height").getAsInt();
-			ResourceLocation location = ResourceLocation.parse(text);
-			item = new ItemStack(BuiltInRegistries.ITEM.get(location));
+			Identifier location = Identifier.parse(text);
+			item = new ItemStack(BuiltInRegistries.ITEM.getValue(location));
 			JsonElement preCentered = obj.get("centered");
 			centered = preCentered == null ? false : preCentered.getAsBoolean();
 		}

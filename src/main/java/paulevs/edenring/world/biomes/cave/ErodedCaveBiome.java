@@ -13,7 +13,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class ErodedCaveBiome extends EdenRingBiome.Config {
     public ErodedCaveBiome() {
-        super(EdenBiomes.ERODED_CAVE.location());
+        super(EdenBiomes.ERODED_CAVE.identifier());
     }
 
     @Override

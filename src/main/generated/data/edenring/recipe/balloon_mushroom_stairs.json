@@ -3,9 +3,7 @@
   "category": "building",
   "group": "stairs",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_planks"
-    }
+    "#": "edenring:balloon_mushroom_planks"
   },
   "pattern": [
     "#  ",

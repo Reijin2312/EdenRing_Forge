@@ -4,58 +4,24 @@
   "group": "eden_balloon_mushroom_sporocarp",
   "key": {
     "#": [
-      {
-        "item": "edenring:mycotic_lantern_white"
-      },
-      {
-        "item": "edenring:mycotic_lantern_orange"
-      },
-      {
-        "item": "edenring:mycotic_lantern_magenta"
-      },
-      {
-        "item": "edenring:mycotic_lantern_light_blue"
-      },
-      {
-        "item": "edenring:mycotic_lantern_yellow"
-      },
-      {
-        "item": "edenring:mycotic_lantern_lime"
-      },
-      {
-        "item": "edenring:mycotic_lantern_pink"
-      },
-      {
-        "item": "edenring:mycotic_lantern_gray"
-      },
-      {
-        "item": "edenring:mycotic_lantern_light_gray"
-      },
-      {
-        "item": "edenring:mycotic_lantern_cyan"
-      },
-      {
-        "item": "edenring:mycotic_lantern_purple"
-      },
-      {
-        "item": "edenring:mycotic_lantern_blue"
-      },
-      {
-        "item": "edenring:mycotic_lantern_brown"
-      },
-      {
-        "item": "edenring:mycotic_lantern_green"
-      },
-      {
-        "item": "edenring:mycotic_lantern_red"
-      },
-      {
-        "item": "edenring:mycotic_lantern_black"
-      }
+      "edenring:mycotic_lantern_white",
+      "edenring:mycotic_lantern_orange",
+      "edenring:mycotic_lantern_magenta",
+      "edenring:mycotic_lantern_light_blue",
+      "edenring:mycotic_lantern_yellow",
+      "edenring:mycotic_lantern_lime",
+      "edenring:mycotic_lantern_pink",
+      "edenring:mycotic_lantern_gray",
+      "edenring:mycotic_lantern_light_gray",
+      "edenring:mycotic_lantern_cyan",
+      "edenring:mycotic_lantern_purple",
+      "edenring:mycotic_lantern_blue",
+      "edenring:mycotic_lantern_brown",
+      "edenring:mycotic_lantern_green",
+      "edenring:mycotic_lantern_red",
+      "edenring:mycotic_lantern_black"
     ],
-    "D": {
-      "item": "minecraft:green_dye"
-    }
+    "D": "minecraft:green_dye"
   },
   "pattern": [
     "###",

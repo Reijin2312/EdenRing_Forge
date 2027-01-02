@@ -25,7 +25,7 @@ public final class EdenServerTest {
         }
         var players = server.getPlayerList().getPlayers();
         if (players.isEmpty()) return;
-        var player = players.get(0);
+        var player = players.getFirst();
         if (stage == 0) {
             var origin = EdenRing.class.getProtectionDomain().getCodeSource().getLocation();
             if (!origin.toString().contains(".jar")) throw new AssertionError(origin);
@@ -34,7 +34,7 @@ public final class EdenServerTest {
             player.getAbilities().flying = true;
             player.onUpdateAbilities();
             EdenPortal.buildPortal(server.overworld(),new BlockPos(0,200,0));
-            player.teleportTo(server.overworld(),0.5,200,0.5,0,0);
+            player.teleportTo(server.overworld(),0.5,200,0.5,java.util.Set.of(),0,0,false);
             stage++;
         } else if (stage == 1 && player.level().dimension().equals(EdenRing.EDEN_RING_KEY)) {
             exit = player.blockPosition();

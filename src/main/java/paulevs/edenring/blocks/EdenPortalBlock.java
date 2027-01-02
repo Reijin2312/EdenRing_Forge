@@ -1,12 +1,12 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -46,12 +46,11 @@ public class EdenPortalBlock extends BaseBlockNotFull implements RuntimeBlockMod
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		EdenPortalState shape = blockState.getValue(EDEN_PORTAL);
 		String name = shape.getSerializedName();
 		if (name.startsWith("center")) {
-			String modId = stateId.id().getNamespace();
+			String modId = stateId.getNamespace();
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%top%", modId + ":block/portal_block_" + name);
 			textures.put("%side%", "minecraft:block/copper_block");
@@ -59,7 +58,7 @@ public class EdenPortalBlock extends BaseBlockNotFull implements RuntimeBlockMod
 			Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_TOP_SIDE_BOTTOM, textures);
 			return ModelsHelper.fromPattern(pattern);
 		}
-		ResourceLocation modelId = EdenRing.makeID("block/portal_" + name);
+		Identifier modelId = EdenRing.makeID("block/portal_" + name);
 		return ModelsHelper.createBlockSimple(modelId);
 	}
 

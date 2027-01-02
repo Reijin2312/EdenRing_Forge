@@ -110,7 +110,7 @@ public class BalloonMushroomTreeFeature extends DefaultFeature {
 			}
 			updateBlocks.forEach(p -> {
 				BlockState s = level.getBlockState(p);
-				s = s.updateShape(Direction.UP, AIR, level, p, p);
+				s = s.updateShape(level, level, p, Direction.UP, p.above(), AIR, level.getRandom());
 				BlocksHelper.setWithoutUpdate(level, p, s);
 			});
 		}

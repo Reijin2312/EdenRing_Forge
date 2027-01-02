@@ -1,6 +1,7 @@
 {
   "parent": "bclib:block/chest_item",
   "textures": {
-    "texture": "edenring:entity/chest/brain_tree_chest"
+    "texture": "edenring:item/brain_tree_chest",
+    "particle": "edenring:item/brain_tree_chest"
   }
 }

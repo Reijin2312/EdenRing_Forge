@@ -3,7 +3,7 @@ package paulevs.edenring.mixin.common;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.progress.ChunkProgressListener;
+
 import net.minecraft.world.RandomSequences;
 import net.minecraft.world.level.CustomSpawner;
 import net.minecraft.world.level.Level;
@@ -30,25 +30,11 @@ import java.util.concurrent.Executor;
 @Mixin(ServerLevel.class)
 public class ServerLevelMixin {
 	@Inject(method = "<init>*", at = @At("TAIL"))
-	private void eden_onServerInit(
-			MinecraftServer minecraftServer,
-			Executor executor,
-			LevelStorageSource.LevelStorageAccess levelStorageAccess,
-			ServerLevelData serverLevelData,
-			ResourceKey<Level> resourceKey,
-			LevelStem levelStem,
-			ChunkProgressListener chunkProgressListener,
-			boolean bl,
-			long seed,
-			List<CustomSpawner> list,
-			boolean bl2,
-			@Nullable RandomSequences randomSequences,
-			CallbackInfo ci
-	) {
-		ServerLevel level = ServerLevel.class.cast(this);
-		
-		ChunkGenerator chunkGenerator = levelStem.generator();
-		BiomeSource source = chunkGenerator.getBiomeSource();
+	private void eden_onServerInit(CallbackInfo ci) {
+        ServerLevel level = ServerLevel.class.cast(this);
+        long seed = net.minecraft.world.level.biome.BiomeManager.obfuscateSeed(level.getSeed());
+        ChunkGenerator chunkGenerator = level.getChunkSource().getGenerator();
+        BiomeSource source = chunkGenerator.getBiomeSource();
 		if (source instanceof EdenBiomeSource) {
 			EdenBiomeSource.class.cast(source).setSeed(seed);
 			CaveGenerator.init(seed);

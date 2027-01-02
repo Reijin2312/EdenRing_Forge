@@ -1,6 +1,6 @@
 package paulevs.edenring.client.entities.models;
 
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -8,13 +8,15 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import paulevs.edenring.entities.LilWormEntity;
+import paulevs.edenring.client.entities.renderers.LilWormEntityRenderer.State;
 
-public class LilWormEntityModel extends HierarchicalModel<LilWormEntity> {
-	private final ModelPart root;
+public class LilWormEntityModel extends EntityModel<State> {
+	private final net.minecraft.client.animation.KeyframeAnimation move, death;
 
 	public LilWormEntityModel(ModelPart root) {
-		this.root = root.getChild("root");
+        super(root);
+		move = LilWormEntityAnimations.WORM_MOVE.bake(root);
+        death = LilWormEntityAnimations.DEATH.bake(root);
 	}
 
 	public static LayerDefinition getTexturedModelData() {
@@ -52,14 +54,9 @@ public class LilWormEntityModel extends HierarchicalModel<LilWormEntity> {
 	}
 
 	@Override
-	public void setupAnim(LilWormEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(entity.moveAnimationState, LilWormEntityAnimations.WORM_MOVE, ageInTicks, 1.0F);
-		this.animate(entity.deathAnimationState, LilWormEntityAnimations.DEATH, ageInTicks, 1.0F);
-	}
-
-	@Override
-	public ModelPart root() {
-		return this.root;
-	}
+	public void setupAnim(State state) {
+        super.setupAnim(state);
+        move.apply(state.move, state.ageInTicks);
+        death.apply(state.death, state.ageInTicks);
+    }
 }

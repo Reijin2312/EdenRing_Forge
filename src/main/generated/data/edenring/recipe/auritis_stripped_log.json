@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "edenring:auritis_stripped_bark"
-    }
+    "#": "edenring:auritis_stripped_bark"
   },
   "pattern": [
     "##",

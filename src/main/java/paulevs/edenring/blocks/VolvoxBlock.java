@@ -1,13 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -45,15 +45,13 @@ public class VolvoxBlock extends SlimeBlock implements RenderLayerProvider, Runt
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		Optional<String> pattern = PatternsHelper.createBlockColored(stateId.id());
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		Optional<String> pattern = PatternsHelper.createBlockColored(stateId);
 		return ModelsHelper.fromPattern(pattern);
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		Optional<String> pattern = PatternsHelper.createBlockColored(itemID);
 		return ModelsHelper.fromPattern(pattern);
 	}

@@ -2,22 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "M": {
-      "item": "edenring:brain_tree_block_copper"
-    },
+    "M": "edenring:brain_tree_block_copper",
     "T": [
-      {
-        "item": "edenring:brain_tree_log"
-      },
-      {
-        "item": "edenring:brain_tree_stripped_log"
-      },
-      {
-        "item": "edenring:brain_tree_stripped_bark"
-      },
-      {
-        "item": "edenring:brain_tree_bark"
-      }
+      "edenring:brain_tree_log",
+      "edenring:brain_tree_stripped_log",
+      "edenring:brain_tree_stripped_bark",
+      "edenring:brain_tree_bark"
     ]
   },
   "pattern": [

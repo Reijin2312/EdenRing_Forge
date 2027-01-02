@@ -1,17 +1,17 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.GrassColor;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MossBlock;
+import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,11 +36,11 @@ import org.betterx.ui.ColorUtil;
 import java.util.Map;
 import java.util.Optional;
 
-public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvider, CustomColorProvider, RenderLayerProvider {
+public class EdenMossBlock extends BonemealableFeaturePlacerBlock implements RuntimeBlockModelProvider, CustomColorProvider, RenderLayerProvider {
 	private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 	
 	public EdenMossBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).sound(SoundType.MOSS).offsetType(OffsetType.NONE).noCollission());
+		super(net.minecraft.data.worldgen.features.CaveFeatures.MOSS_PATCH_BONEMEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).sound(SoundType.MOSS).offsetType(OffsetType.NONE).noCollision());
 	}
 	
 	@Override
@@ -51,8 +51,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -63,8 +62,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -75,11 +73,10 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		ModelResourceLocation modelId = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath()), "");
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		Identifier modelId = stateId.withPrefix("block/");
 		this.registerBlockModel(stateId, modelId, blockState, modelCache);
-		return ModelsHelper.createRandomTopModel(modelId.id());
+		return ModelsHelper.createRandomTopModel(modelId);
 	}
 	
 	@Override
@@ -88,7 +85,6 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			if (blockAndTintGetter == null || blockPos == null) {
@@ -103,7 +99,6 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> GrassColor.get(0.5D, 1.0D);
 	}
@@ -114,7 +109,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		return canSurvive(state, world, pos) ? state : Blocks.AIR.defaultBlockState();
 	}
 }

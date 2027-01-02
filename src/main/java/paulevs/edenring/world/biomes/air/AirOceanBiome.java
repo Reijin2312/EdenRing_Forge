@@ -8,7 +8,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class AirOceanBiome extends EdenRingBiome.Config {
     public AirOceanBiome() {
-        super(EdenBiomes.AIR_OCEAN.location());
+        super(EdenBiomes.AIR_OCEAN.identifier());
     }
 
     @Override

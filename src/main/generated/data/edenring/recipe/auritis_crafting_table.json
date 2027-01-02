@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "table",
   "key": {
-    "#": {
-      "item": "edenring:auritis_planks"
-    }
+    "#": "edenring:auritis_planks"
   },
   "pattern": [
     "##",

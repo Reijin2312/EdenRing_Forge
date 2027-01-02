@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "edenring:gravilite_shards"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "#": "edenring:gravilite_shards",
+    "I": "minecraft:iron_ingot"
   },
   "pattern": [
     " I ",

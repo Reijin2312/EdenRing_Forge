@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -17,7 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -87,12 +87,13 @@ public class EdenPainting extends HangingEntity {
 	}
 	
 	@Override
-	public void moveTo(double d, double e, double f, float g, float h) {
+	public void snapTo(double d, double e, double f, float g, float h) {
 		this.setPos(d, e, f);
 	}
 	
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
 		builder.define(DATA_RAW_ID, 0);
 	}
 
@@ -113,29 +114,30 @@ public class EdenPainting extends HangingEntity {
 	@Override
 	public void onSyncedDataUpdated(EntityDataAccessor<?> entityDataAccessor) {
 		super.onSyncedDataUpdated(entityDataAccessor);
+		if (!DATA_RAW_ID.equals(entityDataAccessor)) return;
 		info = EdenPaintings.getPainting(this.getEntityData().get(DATA_RAW_ID));
 		this.recalculateBoundingBox();
 	}
 	
 	@Override
-	public void addAdditionalSaveData(CompoundTag compoundTag) {
+	public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compoundTag) {
 		super.addAdditionalSaveData(compoundTag);
 		compoundTag.putString("PaintingInfo", info.getId().toString());
-		compoundTag.putInt("Facing", this.direction.get2DDataValue());
+		compoundTag.putInt("Facing", this.getDirection().get2DDataValue());
 	}
 	
 	@Override
-	public void readAdditionalSaveData(CompoundTag compoundTag) {
+	public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compoundTag) {
 		super.readAdditionalSaveData(compoundTag);
-		var saved = EdenPaintings.getPainting(ResourceLocation.tryParse(compoundTag.getString("PaintingInfo")));
+		var saved = EdenPaintings.getPainting(Identifier.tryParse(compoundTag.getStringOr("PaintingInfo", "")));
         if (saved != null) this.info = saved;
-		this.setDirection(Direction.from2DDataValue(compoundTag.getInt("Facing")));
+		this.setDirection(Direction.from2DDataValue(compoundTag.getIntOr("Facing", 0)));
 		this.updateData();
 	}
 	
 	@Override
-	public void dropItem(@Nullable Entity entity) {
-		if (!this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+	public void dropItem(net.minecraft.server.level.ServerLevel world, @Nullable Entity entity) {
+		if (!world.getGameRules().get(GameRules.ENTITY_DROPS)) {
 			return;
 		}
 		this.playSound(SoundEvents.PAINTING_BREAK, 1.0f, 1.0f);
@@ -145,7 +147,7 @@ public class EdenPainting extends HangingEntity {
 				return;
 			}
 		}
-		this.spawnAtLocation(EdenItems.LIMPHIUM_PAINTING);
+		this.spawnAtLocation(world, EdenItems.LIMPHIUM_PAINTING);
 	}
 	
 	@Override
@@ -168,7 +170,7 @@ public class EdenPainting extends HangingEntity {
 
 	@Override
 	public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entity) {
-		return new ClientboundAddEntityPacket(this, entity, this.direction.get2DDataValue());
+		return new ClientboundAddEntityPacket(this, entity, this.getDirection().get2DDataValue());
 	}
 	
 	@Override

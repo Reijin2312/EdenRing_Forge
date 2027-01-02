@@ -1,6 +1,6 @@
 package paulevs.edenring.mixin.common;
 
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -24,7 +24,6 @@ import java.util.concurrent.CompletableFuture;
 @Mixin(NoiseBasedChunkGenerator.class)
 public class NoiseBasedChunkGeneratorMixin implements EdenTargetChecker {
 	private boolean eden_isTarget;
-	@Shadow @Final protected Holder<NoiseGeneratorSettings> settings;
 	
 	@Inject(
 		method = "fillFromNoise(Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/CompletableFuture;",
@@ -32,19 +31,18 @@ public class NoiseBasedChunkGeneratorMixin implements EdenTargetChecker {
 	)
 	private void eden_fillFromNoise(Blender blender, RandomState randomState, StructureManager structureFeatureManager, ChunkAccess chunkAccess, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> info) {
 		if (eden_isTarget()) {
-			info.setReturnValue(CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("wgen_fill_noise", () -> {
+			info.setReturnValue(CompletableFuture.supplyAsync(() -> {
 				synchronized (chunkAccess) {
 					InterpolationCell cellTerrain = TerrainFiller.fill(chunkAccess);
 					CaveGenerator.carve(chunkAccess, cellTerrain);
 				}
 				return chunkAccess;
-			}), Util.backgroundExecutor()));
+			}, Util.backgroundExecutor().forName("wgen_fill_noise")));
 		}
 	}
 	
 	@Override
 	public void eden_setTarget(boolean target) {
-		EdenTargetChecker.class.cast(settings.value().noiseSettings()).eden_setTarget(target);
 		eden_isTarget = target;
 	}
 	

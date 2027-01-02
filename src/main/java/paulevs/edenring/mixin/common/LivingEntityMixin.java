@@ -13,7 +13,7 @@ import paulevs.edenring.world.GravityController;
 
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
-	@Redirect(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getGravity()D"))
+	@Redirect(method = "getEffectiveGravity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getGravity()D"))
 	private double eden_changeGravity(LivingEntity entity) {
 		double gravity = entity.getGravity();
 		if (entity.level().dimension() == EdenRing.EDEN_RING_KEY) {

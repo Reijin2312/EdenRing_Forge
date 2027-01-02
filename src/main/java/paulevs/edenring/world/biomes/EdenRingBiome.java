@@ -3,7 +3,7 @@ package paulevs.edenring.world.biomes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
@@ -122,13 +122,13 @@ public class EdenRingBiome extends WoverBiomeData implements SurfaceMaterialProv
     public abstract static class Config {
         public static final SurfaceMaterialProvider DEFAULT_MATERIAL = new DefaultSurfaceMaterialProvider();
 
-        public final ResourceLocation ID;
+        public final Identifier ID;
 
         protected Config(String name) {
             this.ID = EdenRing.makeID(name);
         }
 
-        protected Config(ResourceLocation ID) {
+        protected Config(Identifier ID) {
             this.ID = ID;
         }
 

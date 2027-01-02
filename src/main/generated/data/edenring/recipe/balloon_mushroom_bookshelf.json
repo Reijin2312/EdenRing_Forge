@@ -3,12 +3,8 @@
   "category": "building",
   "group": "bookshelf",
   "key": {
-    "#": {
-      "item": "edenring:balloon_mushroom_planks"
-    },
-    "P": {
-      "item": "minecraft:book"
-    }
+    "#": "edenring:balloon_mushroom_planks",
+    "P": "minecraft:book"
   },
   "pattern": [
     "###",

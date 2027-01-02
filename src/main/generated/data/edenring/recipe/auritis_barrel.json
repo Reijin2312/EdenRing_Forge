@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "barrel",
   "key": {
-    "#": {
-      "item": "edenring:auritis_planks"
-    },
-    "S": {
-      "item": "edenring:auritis_slab"
-    }
+    "#": "edenring:auritis_planks",
+    "S": "edenring:auritis_slab"
   },
   "pattern": [
     "#S#",

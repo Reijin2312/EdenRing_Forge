@@ -7,7 +7,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class SkyColonyBiome extends EdenRingBiome.Config {
     public SkyColonyBiome() {
-        super(EdenBiomes.SKY_COLONY.location());
+        super(EdenBiomes.SKY_COLONY.identifier());
     }
 
     @Override

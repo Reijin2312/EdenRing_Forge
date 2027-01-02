@@ -1,12 +1,12 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -38,8 +38,7 @@ public class MossyStoneBlock extends BaseBlock implements BonemealableBlock, Run
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%top%", modId + ":block/mossy_stone_top");

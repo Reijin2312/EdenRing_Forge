@@ -1,18 +1,18 @@
 package paulevs.edenring.particles;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import org.betterx.bclib.util.MHelper;
 
-public class LeafParticle extends TextureSheetParticle {
+public class LeafParticle extends SingleQuadParticle {
 	private double preVX;
 	private double preVY;
 	private double preVZ;
@@ -21,8 +21,8 @@ public class LeafParticle extends TextureSheetParticle {
 	private double nextVZ;
 	
 	protected LeafParticle(ClientLevel world, double x, double y, double z, double r, double g, double b, SpriteSet sprites) {
-		super(world, x, y, z, r, g, b);
-		pickSprite(sprites);
+		super(world, x, y, z, r, g, b, sprites.first());
+		setSprite(sprites.get(random));
 		
 		this.lifetime = MHelper.randRange(120, 200, random);
 		this.quadSize = MHelper.randRange(0.15F, 0.25F, random);
@@ -65,10 +65,9 @@ public class LeafParticle extends TextureSheetParticle {
 	}
 	
 	@Override
-	public ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+	protected Layer getLayer() {
+		return Layer.TRANSLUCENT;
 	}
-	@OnlyIn(Dist.CLIENT)
 	public static class ParticleFactory implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprites;
 		
@@ -77,7 +76,7 @@ public class LeafParticle extends TextureSheetParticle {
 		}
 		
 		@Override
-		public Particle createParticle(SimpleParticleType type, ClientLevel world, double x, double y, double z, double vX, double vY, double vZ) {
+		public Particle createParticle(SimpleParticleType type, ClientLevel world, double x, double y, double z, double vX, double vY, double vZ, net.minecraft.util.RandomSource random) {
 			return new LeafParticle(world, x, y, z, 1, 1, 1, sprites);
 		}
 	}

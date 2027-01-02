@@ -1,7 +1,7 @@
 package paulevs.edenring.registries;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -11,7 +11,6 @@ import paulevs.edenring.client.entities.renderers.DiskwingEntityRenderer;
 import paulevs.edenring.client.entities.renderers.EdenPaintingRenderer;
 import paulevs.edenring.client.entities.renderers.LightningRayRenderer;
 
-@OnlyIn(Dist.CLIENT)
 @SuppressWarnings("all")
 public class EdenEntitiesRenderers {
 	public static final ModelLayerLocation LIGHTNING_RAY_MODEL = registerMain("lightning_ray");

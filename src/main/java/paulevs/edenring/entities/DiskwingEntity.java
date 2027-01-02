@@ -5,7 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -16,7 +16,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -60,7 +60,7 @@ public class DiskwingEntity extends DespawnableAnimal {
 	
 	@Override
 	@SuppressWarnings("resource")
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType spawnReason, SpawnGroupData entityData) {
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData entityData) {
 		SpawnGroupData data = super.finalizeSpawn(world, difficulty, spawnReason, entityData);
 
 		this.entityData.set(VARIANT, world.getLevel().random.nextInt(DiskwingType.VALUES.length));
@@ -80,32 +80,32 @@ public class DiskwingEntity extends DespawnableAnimal {
 	}
 	
 	@Override
-	public void addAdditionalSaveData(CompoundTag tag) {
+	public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
 		super.addAdditionalSaveData(tag);
 		tag.putInt("Variant", this.entityData.get(VARIANT));
 		tag.putInt("Size", this.entityData.get(SIZE));
 	}
 	
 	@Override
-	public void readAdditionalSaveData(CompoundTag tag) {
+	public void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
 		super.readAdditionalSaveData(tag);
-		if (tag.contains("Variant")) {
-			int variant = tag.getInt("Variant");
-			if (variant >= DiskwingType.VALUES.length) {
+		tag.getInt("Variant").ifPresent(value -> {
+			int variant = value;
+			if (variant < 0 || variant >= DiskwingType.VALUES.length) {
 				variant = 0;
 			}
 			this.entityData.set(VARIANT, variant);
-		}
-		if (tag.contains("Size")) {
-			int variant = tag.getInt("Size");
+		});
+		tag.getInt("Size").ifPresent(value -> {
+			int variant = value;
 			this.entityData.set(SIZE, variant);
-		}
+		});
 	}
 	
 	@Nullable
 	@Override
 	public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-		DiskwingEntity entity = EdenEntities.DISKWING.create(serverLevel);
+		DiskwingEntity entity = EdenEntities.DISKWING.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.BREEDING);
 		entity.setVariant(DiskwingEntity.class.cast(ageableMob).getVariant());
 		entity.setScale(ageableMob.getRandom().nextInt(255));
 		return entity;
@@ -127,7 +127,7 @@ public class DiskwingEntity extends DespawnableAnimal {
 	}
 	
 	@Override
-	public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource) {
+	public boolean causeFallDamage(double fallDistance, float damageMultiplier, DamageSource damageSource) {
 		return false;
 	}
 	
@@ -166,8 +166,7 @@ public class DiskwingEntity extends DespawnableAnimal {
 		this.entityData.set(VARIANT, variant.ordinal());
 	}
 	
-	@Override
-	public float getScale() {
+	public float getDiskwingScale() {
 		short size = (short) (this.entityData.get(SIZE) & 255);
 		float scale = this.isBaby() ? 0.5F : 1.0F;
 		return scale * Mth.lerp(size / 255F, 0.75F, 1.0F);
@@ -198,19 +197,19 @@ public class DiskwingEntity extends DespawnableAnimal {
 		PURPLE("purple");
 		
 		public static final DiskwingType[] VALUES = DiskwingType.values();
-		private final ResourceLocation texture;
-		private final ResourceLocation glow;
+		private final Identifier texture;
+		private final Identifier glow;
 		
 		DiskwingType(String texture) {
 			this.texture = EdenRing.makeID("textures/entity/diskwing/diskwing_" + texture + ".png");
 			this.glow = EdenRing.makeID("textures/entity/diskwing/diskwing_" + texture + "_glow.png");
 		}
 		
-		public ResourceLocation getTexture() {
+		public Identifier getTexture() {
 			return texture;
 		}
 		
-		public ResourceLocation getGlow() {
+		public Identifier getGlow() {
 			return glow;
 		}
 	}
@@ -296,11 +295,11 @@ public class DiskwingEntity extends DespawnableAnimal {
 			int x = point.getX() + MHelper.randRange(-20, 20, random);
 			int y = point.getY() + MHelper.randRange(-20, 20, random);
 			int z = point.getZ() + MHelper.randRange(-20, 20, random);
-			if (point.getY() - 64 < level.getMinBuildHeight()) {
-				y = level.getMinBuildHeight() + 64;
+			if (point.getY() - 64 < level.getMinY()) {
+				y = level.getMinY() + 64;
 			}
-			else if (point.getY() + 64 > level.getMaxBuildHeight()) {
-				y = level.getMaxBuildHeight() - 64;
+			else if (point.getY() + 64 > level.getMaxY()) {
+				y = level.getMaxY() - 64;
 			}
 			point = new BlockPos(x, y, z);
 			if (level.getBlockState(point).isAir()) {

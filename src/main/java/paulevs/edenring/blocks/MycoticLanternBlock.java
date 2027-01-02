@@ -1,13 +1,13 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -36,10 +36,9 @@ public class MycoticLanternBlock extends BaseBlockNotFull implements RuntimeBloc
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		Map<String, String> textures = Maps.newHashMap();
-		String texture = stateId.id().getNamespace() + ":block/" + stateId.id().getPath();
+		String texture = stateId.getNamespace() + ":block/" + stateId.getPath();
 		textures.put("%side%", texture + "_side");
 		textures.put("%top%", texture + "_top");
 		Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.BLOCK_MYCOTIC_LANTERN, textures);
@@ -47,8 +46,7 @@ public class MycoticLanternBlock extends BaseBlockNotFull implements RuntimeBloc
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		String texture = itemID.getNamespace() + ":block/" + itemID.getPath();
 		textures.put("%side%", texture + "_side");

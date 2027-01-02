@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "sign",
   "key": {
-    "#": {
-      "item": "edenring:pulse_tree_planks"
-    },
-    "I": {
-      "item": "minecraft:stick"
-    }
+    "#": "edenring:pulse_tree_planks",
+    "I": "minecraft:stick"
   },
   "pattern": [
     "###",

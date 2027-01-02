@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "edenring:golden_grass"
-    }
+    "edenring:golden_grass"
   ],
   "result": {
     "count": 1,

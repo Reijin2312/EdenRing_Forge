@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "composter",
   "key": {
-    "#": {
-      "item": "edenring:pulse_tree_slab"
-    }
+    "#": "edenring:pulse_tree_slab"
   },
   "pattern": [
     "# #",

@@ -1,11 +1,6 @@
 package paulevs.edenring.blocks;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import com.google.common.collect.Maps;
-import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -16,16 +11,11 @@ import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.MapColor;
 
-import org.betterx.bclib.client.models.BasePatterns;
 import org.betterx.bclib.client.models.ModelsHelper;
-import org.betterx.bclib.client.models.ModelsHelper.MultiPartBuilder;
-import org.betterx.bclib.client.models.PatternsHelper;
 import org.betterx.wover.block.api.CustomBlockItemProvider;
 import paulevs.edenring.BaseCTBlock;
 import paulevs.edenring.items.BalloonMushroomBlockItem;
 
-import java.util.Map;
-import java.util.Optional;
 
 public class BalloonMushroomBlock extends BaseCTBlock implements CustomBlockItemProvider {
 	public static final BooleanProperty NATURAL = EdenBlockProperties.NATURAL;
@@ -42,28 +32,9 @@ public class BalloonMushroomBlock extends BaseCTBlock implements CustomBlockItem
 	}
 	
 	@Override
-	public BlockItem getCustomBlockItem(ResourceLocation resourceLocation, Item.Properties itemProperties) {
+	public BlockItem getCustomBlockItem(Identifier resourceLocation, Item.Properties itemProperties) {
 		return new BalloonMushroomBlockItem(this, itemProperties);
 	}
 	
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	protected void appendCentralModel(ResourceLocation stateId, MultiPartBuilder builder, ResourceLocation keyCube, Map<ResourceLocation, UnbakedModel> modelCache) {
-		builder.part(keyCube).setCondition(state -> !state.getValue(NATURAL)).add();
 
-		keyCube = ResourceLocation.fromNamespaceAndPath(stateId.getNamespace(), "block/" + stateId.getPath() + "_natural");
-		if (!modelCache.containsKey(keyCube)) {
-			Map<String, String> textures = Maps.newHashMap();
-			String side = stateId.getNamespace() + ":block/" + stateId.getPath();
-			textures.put("%bottom%", side + "_bottom");
-			textures.put("%side%", side);
-			textures.put("%top%", side);
-			Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_TOP_SIDE_BOTTOM, textures);
-			
-			BlockModel model = ModelsHelper.fromPattern(pattern);
-			modelCache.put(keyCube, model);
-		}
-
-		builder.part(keyCube).setCondition(state -> state.getValue(NATURAL)).add();
-	}
 }

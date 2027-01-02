@@ -15,18 +15,18 @@ public class TransformHelper {
 	private static final Vector3f p2 = new Vector3f();
 
 	public static void fixBobbing(PoseStack poseStack, Player player, float tickDelta) {
-		float g = player.walkDist - player.walkDistO;
-		float h = -(player.walkDist + g * tickDelta);
-		float i = Mth.lerp(tickDelta, player.oBob, player.bob);
-		poseStack.translate(Mth.sin(h * (float)Math.PI) * i * 0.5f, -Math.abs(Mth.cos(h * (float)Math.PI) * i), 0.0);
+		var avatar = ((net.minecraft.client.player.AbstractClientPlayer) player).avatarState();
+        float h = avatar.getBackwardsInterpolatedWalkDistance(tickDelta);
+        float i = avatar.getInterpolatedBob(tickDelta);
+        poseStack.translate(Mth.sin(h * (float)Math.PI) * i * 0.5f, -Math.abs(Mth.cos(h * (float)Math.PI) * i), 0.0);
 		poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(h * (float)Math.PI) * i * 3.0f));
 		poseStack.mulPose(Axis.XP.rotationDegrees(Math.abs(Mth.cos(h * (float)Math.PI - 0.2f) * i) * 5.0f));
 	}
 	
 	public static void translateAndRotate(double posX, double posY, double posZ, PoseStack poseStack, Camera camera) {
-		double dx = posX - camera.getPosition().x;
-		double dy = posY - camera.getPosition().y;
-		double dz = posZ - camera.getPosition().z;
+		double dx = posX - camera.position().x;
+		double dy = posY - camera.position().y;
+		double dz = posZ - camera.position().z;
 		translateAndRotateRelative(dx, dy, dz, poseStack);
 	}
 	

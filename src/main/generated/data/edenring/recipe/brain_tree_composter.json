@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "composter",
   "key": {
-    "#": {
-      "item": "edenring:brain_tree_slab"
-    }
+    "#": "edenring:brain_tree_slab"
   },
   "pattern": [
     "# #",

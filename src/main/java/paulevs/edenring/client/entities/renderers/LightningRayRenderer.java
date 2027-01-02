@@ -5,18 +5,23 @@ import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+
+
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.phys.Vec3;
 import paulevs.edenring.entities.LightningRayEntity;
-public class LightningRayRenderer extends EntityRenderer<LightningRayEntity> {
-	private static final ResourceLocation GUARDIAN_BEAM_LOCATION = ResourceLocation.withDefaultNamespace("textures/entity/guardian_beam.png");
-	private static final RenderType BEAM_RENDER_TYPE = RenderType.entityTranslucent(GUARDIAN_BEAM_LOCATION, true);
+public class LightningRayRenderer extends EntityRenderer<LightningRayEntity, LightningRayRenderer.State> {
+	private static final Identifier GUARDIAN_BEAM_LOCATION = Identifier.withDefaultNamespace("textures/entity/guardian_beam.png");
+	private static final RenderType BEAM_RENDER_TYPE = RenderTypes.entityTranslucent(GUARDIAN_BEAM_LOCATION);
 	private static final Vec3 SIDE = new Vec3(1, 0, 0);
 	private static final Vec3 UP = new Vec3(0, 1, 0);
 	private static final int COLOR = 15728880;
@@ -26,34 +31,21 @@ public class LightningRayRenderer extends EntityRenderer<LightningRayEntity> {
 		this.shadowRadius = 0.0F;
 	}
 	
-	@Override
-	public ResourceLocation getTextureLocation(LightningRayEntity entity) {
-		return GUARDIAN_BEAM_LOCATION;
-	}
-	
-	@Override
-	protected int getSkyLightLevel(LightningRayEntity entity, BlockPos blockPos) {
-		return 15;
-	}
-	
-	@Override
-	protected int getBlockLightLevel(LightningRayEntity entity, BlockPos blockPos) {
-		return 15;
-	}
-	
-	@Override
-	public void render(LightningRayEntity entity, float f, float deltaTick, PoseStack poseStack, MultiBufferSource multiBufferSource, int i) {
-		if (entity.getDir() == null) {
-			return;
-		}
-		
-		Vec3 axis = entity.getDir();
-		if (axis.x == 0 && axis.y == 0 && axis.z == 0) {
-			return;
-		}
-		
-		float time = -(entity.tickCount + deltaTick) * 0.75F;
-		float dv = (float) axis.length() + time;
+	public static final class State extends EntityRenderState {
+        Vec3 axis;
+    }
+    @Override public State createRenderState() { return new State(); }
+    @Override public void extractRenderState(LightningRayEntity entity, State state, float partialTick) {
+        super.extractRenderState(entity, state, partialTick);
+        state.axis = entity.getDir();
+    }
+
+    @Override public void submit(State state, PoseStack poseStack, SubmitNodeCollector nodes, CameraRenderState camera) {
+        super.submit(state, poseStack, nodes, camera);
+        Vec3 axis = state.axis;
+        if (axis == null || axis.lengthSqr() == 0) return;
+        float time = -state.ageInTicks * 0.75F;
+        float dv = (float) axis.length() + time;
 		Vec3 side = axis.y == 1 || axis.y == -1 ? SIDE : axis.cross(UP).normalize();
 		float x1 = (float) side.x * 0.25F;
 		float y1 = (float) side.y * 0.25F;
@@ -65,20 +57,17 @@ public class LightningRayRenderer extends EntityRenderer<LightningRayEntity> {
 		float y3 = (float) axis.y + y1;
 		float z3 = (float) axis.z + z1;
 		
-		VertexConsumer vertexConsumer = multiBufferSource.getBuffer(BEAM_RENDER_TYPE);//multiBufferSource.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
-		poseStack.pushPose();
-		Pose lastPose = poseStack.last();
-		Matrix4f pose = lastPose.pose();
+		nodes.submitCustomGeometry(poseStack, BEAM_RENDER_TYPE, (lastPose, vertexConsumer) -> {
+            Matrix4f pose = lastPose.pose();
 		vertex(vertexConsumer, pose, -x1, y1, -z1, 0.0F, time);
 		vertex(vertexConsumer, pose,  x2, y2,  z2, 0.0F,   dv);
 		vertex(vertexConsumer, pose,  x3, y3,  z3, 0.5F,   dv);
 		vertex(vertexConsumer, pose,  x1, y1,  z1, 0.5F, time);
-		poseStack.popPose();
+		
+        });
+    }
 
-		super.render(entity, f, deltaTick, poseStack, multiBufferSource, i);
-	}
-
-	private void vertex(VertexConsumer vertexConsumer, Matrix4f pose, float x, float y, float z, float u, float v) {
+    private void vertex(VertexConsumer vertexConsumer, Matrix4f pose, float x, float y, float z, float u, float v) {
 		vertexConsumer
 				.addVertex(pose, x, y, z)
 				.setColor(255, 255, 255, 255)

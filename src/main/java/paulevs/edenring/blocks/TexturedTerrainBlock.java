@@ -1,14 +1,14 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -48,14 +48,12 @@ public class TexturedTerrainBlock extends GrassBlock implements RuntimeBlockMode
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation blockId) {
+	public BlockModel getItemModel(Identifier blockId) {
 		return this.getBlockModel(blockId, this.defaultBlockState());
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -67,11 +65,10 @@ public class TexturedTerrainBlock extends GrassBlock implements RuntimeBlockMode
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		ModelResourceLocation modelId = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath()), "");
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		Identifier modelId = stateId.withPrefix("block/");
 		this.registerBlockModel(stateId, modelId, blockState, modelCache);
-		return ModelsHelper.createRandomTopModel(modelId.id());
+		return ModelsHelper.createRandomTopModel(modelId);
 	}
 
 	@Override

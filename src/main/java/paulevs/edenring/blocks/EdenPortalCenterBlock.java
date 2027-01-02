@@ -1,11 +1,11 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -32,7 +32,7 @@ import java.util.Optional;
 
 public class EdenPortalCenterBlock extends BaseBlockWithEntity implements RuntimeBlockModelProvider {
 	public EdenPortalCenterBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.BARRIER).mapColor(MapColor.NONE).lightLevel(state -> 15).noCollission().noOcclusion());
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.BARRIER).mapColor(MapColor.NONE).lightLevel(state -> 15).noCollision().noOcclusion());
 	}
 
 	@Override
@@ -56,7 +56,7 @@ public class EdenPortalCenterBlock extends BaseBlockWithEntity implements Runtim
 	}
 	
 	@Override
-	public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+	public boolean propagatesSkylightDown(BlockState blockState) {
 		return true;
 	}
 	
@@ -71,9 +71,8 @@ public class EdenPortalCenterBlock extends BaseBlockWithEntity implements Runtim
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
-		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_EMPTY, ResourceLocation.withDefaultNamespace("stone"));
+	public BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
+		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_EMPTY, Identifier.withDefaultNamespace("stone"));
 		return ModelsHelper.fromPattern(pattern);
 	}
 }

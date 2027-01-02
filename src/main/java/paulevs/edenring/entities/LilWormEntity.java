@@ -61,7 +61,7 @@ public class LilWormEntity extends PathfinderMob {
 	}
 
 	private void applyWallSlide() {
-		if (this.onGround() || this.isInWaterOrBubble() || this.isPassenger() || this.isDeadOrDying()) {
+		if (this.onGround() || this.isInWater() || this.isPassenger() || this.isDeadOrDying()) {
 			return;
 		}
 
@@ -136,7 +136,7 @@ public class LilWormEntity extends PathfinderMob {
 	}
 
 	@Override
-	public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource damageSource) {
+	public boolean causeFallDamage(double fallDistance, float damageMultiplier, DamageSource damageSource) {
 		return false;
 	}
 

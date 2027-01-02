@@ -1,19 +1,28 @@
 {
-	"ultrawarm": false,
-	"natural": true,
-	"coordinate_scale": 1,
-	"ambient_light": 0.1,
-	"has_skylight": true,
-	"has_ceiling": false,
-	"infiniburn": "#minecraft:infiniburn_overworld",
-	"logical_height" : 320,
-	"has_raids": false,
-	"respawn_anchor_works": true,
-	"bed_works": true,
-	"piglin_safe": false,
-	"height": 320,
-	"min_y": 0,
-	"effects": "edenring:edenring",
-	"monster_spawn_block_light_limit": 8,
-	"monster_spawn_light_level": 5
+  "coordinate_scale": 1,
+  "ambient_light": 0.1,
+  "has_skylight": true,
+  "has_ceiling": false,
+  "infiniburn": "#minecraft:infiniburn_overworld",
+  "logical_height": 320,
+  "height": 320,
+  "min_y": 0,
+  "monster_spawn_block_light_limit": 8,
+  "monster_spawn_light_level": 5,
+  "attributes": {
+    "neoforge:custom_skybox": "edenring:edenring",
+    "neoforge:custom_clouds": "edenring:edenring",
+    "neoforge:custom_weather_effects": "edenring:edenring",
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "always",
+      "can_sleep": "when_dark",
+      "error_message": {
+        "translate": "block.minecraft.bed.no_sleep"
+      }
+    },
+    "minecraft:gameplay/respawn_anchor_works": true,
+    "minecraft:visual/cloud_height": 128.0,
+    "minecraft:visual/cloud_color": "#ffffffff"
+  },
+  "timelines": "#minecraft:in_overworld"
 }

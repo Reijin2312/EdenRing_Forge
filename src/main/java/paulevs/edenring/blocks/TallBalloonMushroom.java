@@ -1,16 +1,16 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -81,37 +81,35 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		int below = getBlocksBelow(level, pos);
 		if (below > 3) return Blocks.AIR.defaultBlockState();
 		boolean isEmptyAbove = !level.getBlockState(pos.above()).is(this);
 		if (isEmptyAbove) state = state.setValue(TEXTURE, 3);
-		BlockState result = super.updateShape(state, facing, neighborState, level, pos, neighborPos);
+		BlockState result = super.updateShape(state, level, ticks, pos, facing, neighborPos, neighborState, random);
 		if (result.is(this) && !isEmptyAbove) {
 			result = result.setValue(TEXTURE, below);
 		}
 		return result;
 	}
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modId = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		String modId = stateId.getNamespace();
+		String name = stateId.getPath();
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (int texture = 0; texture <= 3; texture++) {
-			ModelResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(stateId, blockState, "_" + texture);
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(stateId, blockState, "_" + texture);
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%texture%", name + "_" + texture);
 			textures.put("%modid%", modId);
-			modelCache.put(modelId.id(), ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
+			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
 			final int t = texture;
-			model.part(modelId.id()).setCondition(state -> state.getValue(TEXTURE) == t).add();
+			model.part(modelId).setCondition(state -> state.getValue(TEXTURE) == t).add();
 		}
 		return model.build();
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		return ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_3"));
 	}
 	
@@ -137,7 +135,7 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 		return false;
 	}
 	
-	private int getBlocksBelow(LevelAccessor level, BlockPos pos) {
+	private int getBlocksBelow(net.minecraft.world.level.LevelReader level, BlockPos pos) {
 		MutableBlockPos p = pos.mutable();
 		p.setY(p.getY() - 1);
 		int count;

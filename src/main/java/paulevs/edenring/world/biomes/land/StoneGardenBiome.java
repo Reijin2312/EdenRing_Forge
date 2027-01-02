@@ -12,7 +12,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class StoneGardenBiome extends EdenRingBiome.Config {
     public StoneGardenBiome() {
-        super(EdenBiomes.STONE_GARDEN.location());
+        super(EdenBiomes.STONE_GARDEN.identifier());
     }
 
     @Override

@@ -6,58 +6,45 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.blocks.entities.EdenPortalBlockEntity;
 
-public class EdenPortalBlockEntityRenderer <T extends EdenPortalBlockEntity> implements BlockEntityRenderer<T> {
-	private static final ResourceLocation PORTAL_RAY_DEEP = EdenRing.makeID("textures/block/portal_ray_deep.png");
-	private static final ResourceLocation PORTAL_RAY = EdenRing.makeID("textures/block/portal_ray.png");
+public class EdenPortalBlockEntityRenderer <T extends EdenPortalBlockEntity> implements BlockEntityRenderer<T, EdenPortalBlockEntityRenderer.State> {
+	private static final Identifier PORTAL_RAY_DEEP = EdenRing.makeID("textures/block/portal_ray_deep.png");
+	private static final Identifier PORTAL_RAY = EdenRing.makeID("textures/block/portal_ray.png");
 	
 	public EdenPortalBlockEntityRenderer(Context context) {
 		super();
 	}
 	
-	@Override
-	public void render(T entity, float tickDelta, PoseStack poseStack, MultiBufferSource multiBufferSource, int light, int overlay) {
-		poseStack.pushPose();
-		Matrix4f matrix = poseStack.last().pose();
+	public static final class State extends BlockEntityRenderState {
+        float age;
+    }
+    @Override public State createRenderState() { return new State(); }
+    @Override public void extractRenderState(T entity, State state, float partialTick, Vec3 camera, ModelFeatureRenderer.CrumblingOverlay overlay) {
+        BlockEntityRenderer.super.extractRenderState(entity, state, partialTick, camera, overlay);
+        state.age = entity.getTicks() + partialTick;
+    }
+    @Override public void submit(State state, PoseStack stack, SubmitNodeCollector nodes, CameraRenderState camera) {
+        float deep = (state.age * 0.04F) % 1 + 0.3F;
+        float outer = (state.age * 0.025F) % 1;
+        nodes.submitCustomGeometry(stack, RenderTypes.beaconBeam(PORTAL_RAY_DEEP, true),
+                (pose, consumer) -> renderFaces(consumer, pose.pose(), deep + 1, deep, 0.25F));
+        nodes.submitCustomGeometry(stack, RenderTypes.beaconBeam(PORTAL_RAY, true),
+                (pose, consumer) -> renderFaces(consumer, pose.pose(), outer + 1, outer, 0.375F));
+    }
 
-		RenderSystem.disableCull();
-
-		float time1 = (float) ((((double) entity.getTicks() + tickDelta) * 0.025) % 1.0);
-		float time2 = (float) ((((double) entity.getTicks() + tickDelta) * 0.04) % 1.0);
-
-		float v1 = 1.0F + time1;
-		float v2 = time1;
-
-		float v3 = 1.0F + time2 + 0.3F;
-		float v4 = time2 + 0.3F;
-
-		VertexConsumer consumer = multiBufferSource.getBuffer(RenderType.beaconBeam(
-			PORTAL_RAY_DEEP,
-			true
-		));
-		RenderSystem.setShaderTexture(0, PORTAL_RAY_DEEP);
-		renderFaces(consumer, matrix, v3, v4, 0.25F);
-
-		consumer = multiBufferSource.getBuffer(RenderType.beaconBeam(
-			PORTAL_RAY,
-			true
-		));
-		RenderSystem.setShaderTexture(0, PORTAL_RAY);
-		renderFaces(consumer, matrix, v1, v2, 0.375F);
-
-		poseStack.popPose();
-
-		RenderSystem.enableCull();
-	}
-
-	private void renderFaces(VertexConsumer consumer, Matrix4f matrix, float v1, float v2, float offset) {
+    private void renderFaces(VertexConsumer consumer, Matrix4f matrix, float v1, float v2, float offset) {
 		float xz1 = -offset;
 		float xz2 = 1.0F + offset;
 		

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "edenring:gravilite_shards"
-    }
+    "#": "edenring:gravilite_shards"
   },
   "pattern": [
     "##",

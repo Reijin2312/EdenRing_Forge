@@ -3,12 +3,8 @@
   "category": "misc",
   "group": "barrel",
   "key": {
-    "#": {
-      "item": "edenring:pulse_tree_planks"
-    },
-    "S": {
-      "item": "edenring:pulse_tree_slab"
-    }
+    "#": "edenring:pulse_tree_planks",
+    "S": "edenring:pulse_tree_slab"
   },
   "pattern": [
     "#S#",

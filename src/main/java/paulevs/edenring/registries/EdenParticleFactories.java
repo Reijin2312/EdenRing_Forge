@@ -1,13 +1,12 @@
 package paulevs.edenring.registries;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import paulevs.edenring.particles.LeafParticle;
 import paulevs.edenring.particles.OscillatingParticle;
 import paulevs.edenring.particles.WindParticle;
 
-@OnlyIn(Dist.CLIENT)
 public class EdenParticleFactories {
 	public static void register(RegisterParticleProvidersEvent event) {
 		event.registerSpriteSet(EdenParticles.AURITIS_LEAF_PARTICLE, LeafParticle.ParticleFactory::new);

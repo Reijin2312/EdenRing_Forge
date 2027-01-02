@@ -1,6 +1,7 @@
 {
   "parent": "bclib:block/chest_item",
   "textures": {
-    "texture": "edenring:entity/chest/auritis_chest"
+    "texture": "edenring:item/auritis_chest",
+    "particle": "edenring:item/auritis_chest"
   }
 }

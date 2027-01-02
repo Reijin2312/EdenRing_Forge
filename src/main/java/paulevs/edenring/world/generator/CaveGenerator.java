@@ -32,8 +32,8 @@ public class CaveGenerator {
 	public static void carve(ChunkAccess chunkAccess, InterpolationCell cellTerrain) {
 		short minX = (short) chunkAccess.getPos().getMinBlockX();
 		short minZ = (short) chunkAccess.getPos().getMinBlockZ();
-		short minY = (short) chunkAccess.getMinBuildHeight();
-		short maxY = (short) chunkAccess.getMaxBuildHeight();
+		short minY = (short) chunkAccess.getMinY();
+		short maxY = (short) chunkAccess.getMaxY();
 		
 		final float[] buffer9 = new float[9];
 		final float[] buffer27 = new float[27];

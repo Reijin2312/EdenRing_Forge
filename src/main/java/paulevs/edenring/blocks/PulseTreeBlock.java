@@ -1,22 +1,19 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.BlockModelRotation;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.UnbakedModel;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -31,7 +28,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.betterx.bclib.blocks.BaseBlockNotFull;
 import org.betterx.bclib.client.models.ModelsHelper;
-import org.betterx.bclib.client.models.ModelsHelper.MultiPartBuilder;
 import org.betterx.bclib.client.models.PatternsHelper;
 import org.betterx.bclib.client.render.BCLRenderLayer;
 import org.betterx.bclib.interfaces.RenderLayerProvider;
@@ -80,29 +76,10 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 		return shape == null ? Shapes.block() : shape;
 	}
 	
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
-		for (PulseTreeState pulseState : PulseTreeState.values()) {
-			MultiPartBuilder.ModelPart part;
-			switch (pulseState) {
-				case UP, HEAD_BIG, HEAD_MEDIUM, HEAD_SMALL -> part = model.part(EdenRing.makeID(
-						"block/pulse_tree_" + (pulseState == PulseTreeState.UP ? "up" : pulseState.getSerializedName())));
-				case NORTH_SOUTH -> part = model.part(EdenRing.makeID("block/pulse_tree_up"))
-						.setTransformation(BlockModelRotation.X90_Y0.getRotation());
-				case EAST_WEST -> part = model.part(EdenRing.makeID("block/pulse_tree_up"))
-						.setTransformation(BlockModelRotation.X90_Y90.getRotation());
-				default -> throw new IllegalStateException("Unexpected pulse tree state: " + pulseState);
-			}
-			part.setCondition(state -> state.getValue(PULSE_TREE) == pulseState).add();
-		}
-		return model.build();
-	}
+
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation resourceLocation) {
+	public BlockModel getItemModel(Identifier resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/pulse_tree_up.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);
 	}
@@ -127,13 +104,13 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
-		world.scheduleTick(pos, this, 1);
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+		ticks.scheduleTick(pos, this, 1);
 		return state;
 	}
 	
 	@Override
-	public boolean propagatesSkylightDown(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+	public boolean propagatesSkylightDown(BlockState blockState) {
 		return blockState.getFluidState().isEmpty();
 	}
 	

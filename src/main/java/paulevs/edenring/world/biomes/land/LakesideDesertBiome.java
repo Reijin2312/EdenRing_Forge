@@ -19,7 +19,7 @@ public class LakesideDesertBiome extends EdenRingBiome.Config {
     private static final BlockState SAND = Blocks.SAND.defaultBlockState();
 
     public LakesideDesertBiome() {
-        super(EdenBiomes.LAKESIDE_DESERT.location());
+        super(EdenBiomes.LAKESIDE_DESERT.identifier());
     }
 
     @Override

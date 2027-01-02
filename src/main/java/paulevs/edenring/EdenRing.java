@@ -6,7 +6,7 @@ import org.betterx.wover.state.api.WorldConfig;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -30,14 +30,14 @@ public static final Logger LOGGER = C.LOG;
 
 public static final ResourceKey<DimensionType> EDEN_RING_TYPE_KEY = ResourceKey.create(Registries.DIMENSION_TYPE, makeID(MOD_ID));
 public static final ResourceKey<Level> EDEN_RING_KEY = ResourceKey.create(Registries.DIMENSION, makeID(MOD_ID));
-private static final ResourceLocation[] GUIDE_BOOK_LOOT_TABLES = new ResourceLocation[] {
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/end_city_treasure"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/buried_treasure"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/desert_pyramid"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/jungle_temple"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/pillager_outpost"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/shipwreck_treasure"),
-	ResourceLocation.fromNamespaceAndPath("minecraft", "chests/simple_dungeon")
+private static final Identifier[] GUIDE_BOOK_LOOT_TABLES = new Identifier[] {
+	Identifier.fromNamespaceAndPath("minecraft", "chests/end_city_treasure"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/buried_treasure"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/desert_pyramid"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/jungle_temple"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/pillager_outpost"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/shipwreck_treasure"),
+	Identifier.fromNamespaceAndPath("minecraft", "chests/simple_dungeon")
 };
 	
 public void onInitialize() {
@@ -56,8 +56,8 @@ public void onInitialize() {
 }
 
 public static void onLootTableLoad(LootTableLoadEvent event) {
-  ResourceLocation tableId = event.getName();
-  for (ResourceLocation resourceLocation: GUIDE_BOOK_LOOT_TABLES) {
+  Identifier tableId = event.getName();
+  for (Identifier resourceLocation: GUIDE_BOOK_LOOT_TABLES) {
     if (!tableId.equals(resourceLocation)) {
       continue;
     }
@@ -71,9 +71,9 @@ public static void onLootTableLoad(LootTableLoadEvent event) {
   }
 }
 
-public static ResourceLocation id(String path) { return C.mk(path); }
-public static ResourceLocation of(String path) { return C.mk(path); }
-public static ResourceLocation makeID(String path) {
+public static Identifier id(String path) { return C.mk(path); }
+public static Identifier of(String path) { return C.mk(path); }
+public static Identifier makeID(String path) {
   return C.mk(path);
 }
 }

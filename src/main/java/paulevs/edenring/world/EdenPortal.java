@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.betterx.bclib.util.BlocksHelper;
 import paulevs.edenring.blocks.EdenBlockProperties;
@@ -95,7 +95,7 @@ public class EdenPortal {
 		PORTAL.put(below.west(), portal.setValue(portalProperty, EdenPortalState.CENTER_W));
 		PORTAL.put(below.north().west(), portal.setValue(portalProperty, EdenPortalState.CENTER_NW));
 		
-		DirectionProperty facing = HorizontalDirectionalBlock.FACING;
+		var facing = HorizontalDirectionalBlock.FACING;
 		BlockState stairs = Blocks.WAXED_CUT_COPPER_STAIRS.defaultBlockState();
 		for (int i = -1; i < 2; i++) {
 			PORTAL.put(below.north(2).east(i), stairs.setValue(facing, Direction.SOUTH));

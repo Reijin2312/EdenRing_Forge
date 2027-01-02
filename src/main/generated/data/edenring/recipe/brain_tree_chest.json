@@ -3,9 +3,7 @@
   "category": "misc",
   "group": "chest",
   "key": {
-    "#": {
-      "item": "edenring:brain_tree_planks"
-    }
+    "#": "edenring:brain_tree_planks"
   },
   "pattern": [
     "###",

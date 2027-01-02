@@ -1,6 +1,6 @@
 package paulevs.edenring.client;
 
-import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
 import net.neoforged.fml.ModList;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.client.environment.renderers.EdenCloudRenderer;
@@ -24,8 +24,12 @@ public final class EdenRingClient {
 		hasIris = ModList.get().isLoaded("iris") || ModList.get().isLoaded("oculus");
 	}
 
-	public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
-		event.register(EdenRing.EDEN_RING_TYPE_KEY.location(), new EdenDimensionEffects(SKY_RENDERER, CLOUD_RENDERER, WEATHER_RENDERER));
+	public static void registerDimensionEffects(RegisterCustomEnvironmentEffectRendererEvent event) {
+		var effects = new EdenDimensionEffects(SKY_RENDERER, CLOUD_RENDERER, WEATHER_RENDERER);
+        var id = EdenRing.EDEN_RING_TYPE_KEY.identifier();
+        event.registerCloudRenderer(id, effects);
+        event.registerSkyboxRenderer(id, effects);
+        event.registerWeatherEffectRenderer(id, effects);
 	}
 	
 	public static boolean hasIris() {

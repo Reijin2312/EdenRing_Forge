@@ -57,8 +57,8 @@ public class EdenSounds {
 	}
 
 	private static SoundEvent register(RegisterEvent.RegisterHelper<SoundEvent> helper, ResourceKey<SoundEvent> key) {
-		SoundEvent event = SoundEvent.createVariableRangeEvent(key.location());
-		helper.register(key.location(), event);
+		SoundEvent event = SoundEvent.createVariableRangeEvent(key.identifier());
+		helper.register(key.identifier(), event);
 		return event;
 	}
 
@@ -66,8 +66,8 @@ public class EdenSounds {
 			RegisterEvent.RegisterHelper<SoundEvent> helper,
 			ResourceKey<SoundEvent> key
 	) {
-		helper.register(key.location(), SoundEvent.createVariableRangeEvent(key.location()));
-		return BuiltInRegistries.SOUND_EVENT.getHolder(key).orElseThrow();
+		helper.register(key.identifier(), SoundEvent.createVariableRangeEvent(key.identifier()));
+		return BuiltInRegistries.SOUND_EVENT.get(key).orElseThrow();
 	}
 
 	private static ResourceKey<SoundEvent> key(String id) {

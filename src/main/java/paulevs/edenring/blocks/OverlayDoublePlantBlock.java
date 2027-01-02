@@ -1,16 +1,16 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
 import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -38,26 +38,24 @@ import java.util.Optional;
 
 public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements CustomColorProvider, RuntimeBlockModelProvider {
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modId = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		String modId = stateId.getNamespace();
+		String name = stateId.getPath();
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (boolean top : new boolean[]{false, true}) {
-			ModelResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(stateId, blockState, top ? "_top" : "_bottom");
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(stateId, blockState, top ? "_top" : "_bottom");
 			String suffix = top ? "_top" : "_bottom";
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%texture%", modId + ":block/" + name + suffix + "_color");
 			textures.put("%overlay%", modId + ":block/" + name + suffix + "_overlay");
-			modelCache.put(modelId.id(), ModelsHelper.fromPattern(PatternsHelper.createJson(EdenPatterns.BLOCK_TINTED_CROSS_OVERLAY, textures)));
-			model.part(modelId.id()).setCondition(state -> state.getValue(TOP) == top).add();
+			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(EdenPatterns.BLOCK_TINTED_CROSS_OVERLAY, textures)));
+			model.part(modelId).setCondition(state -> state.getValue(TOP) == top).add();
 		}
 		return model.build();
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();
@@ -68,7 +66,6 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			return blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
@@ -76,7 +73,6 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> i == 1 ? GrassColor.get(0.5D, 1.0D) : ColorUtil.color(255, 255, 255);
 	}

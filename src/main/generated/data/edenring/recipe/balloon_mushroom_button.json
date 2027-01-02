@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "button",
   "ingredients": [
-    {
-      "item": "edenring:balloon_mushroom_planks"
-    }
+    "edenring:balloon_mushroom_planks"
   ],
   "result": {
     "id": "edenring:balloon_mushroom_button"

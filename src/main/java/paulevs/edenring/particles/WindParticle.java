@@ -1,18 +1,18 @@
 package paulevs.edenring.particles;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import org.betterx.bclib.util.MHelper;
 
-public class WindParticle extends TextureSheetParticle {
+public class WindParticle extends SingleQuadParticle {
 	private static final int[] OFFSET = new int[] { 0, 10, 18 };
 	private static final int[] COUNT = new int[] { 10, 8, 8 };
 	private static final int TOTAL = 10 + 8 + 8;
@@ -20,7 +20,7 @@ public class WindParticle extends TextureSheetParticle {
 	private final int type;
 	
 	protected WindParticle(ClientLevel world, double x, double y, double z, double r, double g, double b, SpriteSet sprites) {
-		super(world, x, y, z, r, g, b);
+		super(world, x, y, z, r, g, b, sprites.first());
 		this.sprites = sprites;
 		this.lifetime = MHelper.randRange(20, 30, random);
 		this.quadSize = MHelper.randRange(0.5F, 0.75F, random);
@@ -46,10 +46,9 @@ public class WindParticle extends TextureSheetParticle {
 	}
 	
 	@Override
-	public ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+	protected Layer getLayer() {
+		return Layer.TRANSLUCENT;
 	}
-	@OnlyIn(Dist.CLIENT)
 	public static class ParticleFactory implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprites;
 		
@@ -58,7 +57,7 @@ public class WindParticle extends TextureSheetParticle {
 		}
 		
 		@Override
-		public Particle createParticle(SimpleParticleType type, ClientLevel world, double x, double y, double z, double vX, double vY, double vZ) {
+		public Particle createParticle(SimpleParticleType type, ClientLevel world, double x, double y, double z, double vX, double vY, double vZ, net.minecraft.util.RandomSource random) {
 			return new WindParticle(world, x, y, z, 1, 1, 1, sprites);
 		}
 	}

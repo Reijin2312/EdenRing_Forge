@@ -1,11 +1,11 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import org.betterx.bclib.blocks.BaseVineBlock;
 import org.betterx.wover.block.api.BlockProperties.TripleShape;
@@ -26,8 +26,7 @@ public class SimpleVineBlock extends BaseVineBlock {
 	public SimpleVineBlock(boolean tripple) {
 		this.tripple = tripple;
 	}
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
 		String modId = stateId.getNamespace();
 		String name = stateId.getPath();
 		if (tripple && blockState.getValue(BaseVineBlock.SHAPE) == TripleShape.TOP) {
@@ -42,8 +41,7 @@ public class SimpleVineBlock extends BaseVineBlock {
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures);
 		return ModelsHelper.fromPattern(pattern);
 	}
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
 		Map<String, String> textures = Maps.newHashMap();

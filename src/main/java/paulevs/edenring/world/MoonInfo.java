@@ -1,12 +1,11 @@
 package paulevs.edenring.world;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.betterx.bclib.util.MHelper;
 import org.joml.Vector3f;
-@OnlyIn(Dist.CLIENT)
 	public final class MoonInfo {
 	public final float orbitRadius;
 	public final float orbitState;

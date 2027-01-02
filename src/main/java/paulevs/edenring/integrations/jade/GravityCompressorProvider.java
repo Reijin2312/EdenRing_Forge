@@ -1,7 +1,7 @@
 package paulevs.edenring.integrations.jade;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import paulevs.edenring.EdenRing;
@@ -13,7 +13,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum GravityCompressorProvider implements IBlockComponentProvider {
 	INSTANCE;
 
-	public static final ResourceLocation ID = EdenRing.makeID("gravity_compressor");
+	public static final Identifier ID = EdenRing.makeID("gravity_compressor");
 
 	@Override
 	public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
@@ -30,7 +30,7 @@ public enum GravityCompressorProvider implements IBlockComponentProvider {
 	}
 
 	@Override
-	public ResourceLocation getUid() {
+	public Identifier getUid() {
 		return ID;
 	}
 }

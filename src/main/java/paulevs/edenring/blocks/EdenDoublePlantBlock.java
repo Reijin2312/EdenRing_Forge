@@ -1,14 +1,14 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -36,8 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements RuntimeBlockModelProvider {
-	@OnlyIn(Dist.CLIENT)
-	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
+	public @Nullable BlockModel getBlockModel(Identifier blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath() + (blockState.getValue(TOP) ? "_top" : "_bottom");
 		Map<String, String> textures = Maps.newHashMap();
@@ -48,23 +47,21 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modId = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		String modId = stateId.getNamespace();
+		String name = stateId.getPath();
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (boolean top : new boolean[]{false, true}) {
-			ModelResourceLocation modelId = RuntimeBlockModelProvider.remapModelResourceLocation(stateId, blockState, top ? "_top" : "_bottom");
+			Identifier modelId = RuntimeBlockModelProvider.remapModelIdentifier(stateId, blockState, top ? "_top" : "_bottom");
 			Map<String, String> textures = Maps.newHashMap();
 			textures.put("%texture%", name + (top ? "_top" : "_bottom"));
 			textures.put("%modid%", modId);
-			modelCache.put(modelId.id(), ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
-			model.part(modelId.id()).setCondition(state -> state.getValue(TOP) == top).add();
+			modelCache.put(modelId, ModelsHelper.fromPattern(PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures)));
+			model.part(modelId).setCondition(state -> state.getValue(TOP) == top).add();
 		}
 		return model.build();
 	}
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		return  ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_top"));
 	}
 	

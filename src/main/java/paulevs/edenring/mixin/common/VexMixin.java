@@ -30,10 +30,10 @@ public abstract class VexMixin extends MobMixin{
             if ((this.getHasLimitedLife()) && (this.getLimitedLifeTicks() < 20)) {
                 this.setLimitedLifeTicks(20);
             }
-            float timeOfDay = this.level().getTimeOfDay(1.0F);
+            float timeOfDay = this.level().environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, ((net.minecraft.world.entity.Mob)(Object)this).position()) / 360.0F;
             if ((timeOfDay < 0.25) || (timeOfDay > 0.75)){
                 if (!this.level().isClientSide()) {
-                    this.convertTo(EntityType.ALLAY, true).tick();
+                    edenConvert(EntityType.ALLAY);
                     ci.cancel();
                 }
 

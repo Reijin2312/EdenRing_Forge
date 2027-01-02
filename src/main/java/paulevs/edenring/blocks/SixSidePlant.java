@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import org.betterx.bclib.interfaces.BlockColorProvider;
@@ -67,7 +67,7 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 		registerDefaultState(state);
 	}
 	
-	public boolean isWall(LevelAccessor level, BlockPos pos, Direction face) {
+	public boolean isWall(net.minecraft.world.level.LevelReader level, BlockPos pos, Direction face) {
 		BlockState state = level.getBlockState(pos);
 		return state.isFaceSturdy(level, pos, face.getOpposite()) || state.is(BlockTags.LEAVES);
 	}
@@ -143,7 +143,7 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		int count = 0;
 		for (Direction dir: BlocksHelper.DIRECTIONS) {
 			int index = dir.get3DDataValue();
@@ -179,13 +179,11 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
 	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
 	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> i == 0 ? GrassColor.get(0.5D, 1.0D) : ColorUtil.color(255, 255, 255);
 	}
@@ -195,7 +193,7 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 		return BCLRenderLayer.CUTOUT;
 	}
 	
-	public BlockState getAttachedState(LevelAccessor level, BlockPos pos) {
+	public BlockState getAttachedState(net.minecraft.world.level.LevelReader level, BlockPos pos) {
 		BlockState state = defaultBlockState();
 		boolean isEmpty = true;
 		for (Direction dir: BlocksHelper.DIRECTIONS) {

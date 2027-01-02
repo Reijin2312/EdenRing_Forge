@@ -1,20 +1,17 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+
 import com.google.common.collect.Maps;
-import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.client.resources.model.UnbakedModel;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,7 +22,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.betterx.bclib.blocks.BaseBlockNotFull;
 import org.betterx.bclib.client.models.ModelsHelper;
-import org.betterx.bclib.client.models.ModelsHelper.MultiPartBuilder;
 import org.betterx.bclib.client.models.PatternsHelper;
 import org.betterx.bclib.interfaces.RuntimeBlockModelProvider;
 import org.betterx.bclib.util.BlocksHelper;
@@ -79,7 +75,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
 		return getConnectedState(level, pos);
 	}
 	
@@ -90,7 +86,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 		return getConnectedState(level, pos);
 	}
 	
-	public BlockState getConnectedState(LevelAccessor level, BlockPos pos) {
+	public BlockState getConnectedState(net.minecraft.world.level.LevelReader level, BlockPos pos) {
 		BlockState state = defaultBlockState();
 		for (Direction dir: BlocksHelper.DIRECTIONS) {
 			if (isWall(level, pos.relative(dir), dir)) {
@@ -101,7 +97,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 		return state;
 	}
 	
-	private boolean isWall(LevelAccessor level, BlockPos pos, Direction face) {
+	private boolean isWall(net.minecraft.world.level.LevelReader level, BlockPos pos, Direction face) {
 		BlockState state = level.getBlockState(pos);
 		if (state.getBlock() instanceof BalloonMushroomStemBlock) {
 			BalloonMushroomStemState stem = state.getValue(BalloonMushroomStemBlock.BALLOON_MUSHROOM_STEM);
@@ -112,43 +108,10 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 		return state.is(this) || state.isFaceSturdy(level, pos, face.getOpposite());
 	}
 	
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		String modID = stateId.id().getNamespace();
-		String name = stateId.id().getPath();
 
-		ResourceLocation keyCenter = ResourceLocation.fromNamespaceAndPath(modID, "block/" + name);
-		ResourceLocation keyUp = ResourceLocation.fromNamespaceAndPath(modID, "block/" + name + "_up");
-
-		if (!modelCache.containsKey(keyCenter)) {
-			Map<String, String> textures = Maps.newHashMap();
-			textures.put("%texture%", modID + ":block/" + name);
-			Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.BLOCK_BRANCH_CENTER, textures);
-			BlockModel model = ModelsHelper.fromPattern(pattern);
-			modelCache.put(keyCenter, model);
-			
-			pattern = PatternsHelper.createJson(EdenPatterns.BLOCK_BRANCH_SIDE, textures);
-			model = ModelsHelper.fromPattern(pattern);
-			modelCache.put(keyUp, model);
-		}
-		
-		MultiPartBuilder builder = MultiPartBuilder.create(stateDefinition);
-		builder.part(keyCenter).add();
-		
-		for (Direction dir: BlocksHelper.DIRECTIONS) {
-			Transformation transformation = new Transformation(null, dir.getRotation(), null, null);
-			int index = dir.get3DDataValue();
-			final BooleanProperty prop = DIRECTIONS[index];
-			builder.part(keyUp).setTransformation(transformation).setCondition(state -> state.getValue(prop)).add();
-		}
-		
-		return builder.build();
-	}
 	
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public BlockModel getItemModel(ResourceLocation itemID) {
+	public BlockModel getItemModel(Identifier itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%texture%", itemID.getNamespace() + ":block/" + itemID.getPath());
 		Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.BLOCK_BRANCH_CENTER, textures);

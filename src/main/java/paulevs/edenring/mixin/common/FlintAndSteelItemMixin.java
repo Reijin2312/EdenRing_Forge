@@ -24,7 +24,7 @@ public class FlintAndSteelItemMixin {
 			Level level = useOnContext.getLevel();
 			if (correctDimension(level.dimension()) && level.getBlockState(pos).is(Blocks.GOLD_BLOCK)) {
 				if (EdenPortal.checkNewPortal(level, pos.above())) {
-					info.setReturnValue(InteractionResult.sidedSuccess(level.isClientSide()));
+					info.setReturnValue(InteractionResult.SUCCESS);
 					EdenPortal.buildPortal(level, pos.above());
 				}
 			}

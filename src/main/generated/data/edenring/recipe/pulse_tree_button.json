@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "button",
   "ingredients": [
-    {
-      "item": "edenring:pulse_tree_planks"
-    }
+    "edenring:pulse_tree_planks"
   ],
   "result": {
     "id": "edenring:pulse_tree_button"

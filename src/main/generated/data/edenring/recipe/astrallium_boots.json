@@ -6,9 +6,7 @@
     "I I"
   ],
   "key": {
-    "I": {
-      "item": "edenring:astrallium_ingot"
-    }
+    "I": "edenring:astrallium_ingot"
   },
   "result": {
     "id": "edenring:astrallium_boots"

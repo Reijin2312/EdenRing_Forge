@@ -2,7 +2,7 @@ package paulevs.edenring.client.environment.animation;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -68,7 +68,7 @@ public class SpriteGrid {
 		missingChunks.add(new ArrayList<ChunkPos>(1024));
 	}
 	
-	public void render(ClientLevel level, ChunkPos pos, int distance, PoseStack poseStack, Camera camera, float tickDelta, @Nullable Frustum frustum) {
+	public void render(ClientLevel level, ChunkPos pos, int distance, PoseStack poseStack, Camera camera, float tickDelta, @Nullable Frustum frustum, net.minecraft.resources.Identifier texture) {
 		if (distance > 127) distance = 127;
 		int half = distance >> 1;
 		
@@ -150,14 +150,15 @@ public class SpriteGrid {
 		float min = 128F;
 		if (max < min) max = min * 1.5F;
 		float delta = max - min;
-		Vec3 camPos = camera.getPosition();
+		Vec3 camPos = camera.position();
 		
 		if (animation.useFogColor()) {
-			fogColor = RenderSystem.getShaderFogColor();
-			fogStart = RenderSystem.getShaderFogStart() * animation.fogStartMultiplier();
-			fogEnd = RenderSystem.getShaderFogEnd() * animation.fogEndMultiplier();
-			fogDelta = fogEnd - fogStart;
-			float dayTime = level.getTimeOfDay(tickDelta);
+			int rgb = level.environmentAttributes().getValue(EnvironmentAttributes.FOG_COLOR, camPos);
+            fogColor = new float[]{((rgb >> 16) & 255) / 255F, ((rgb >> 8) & 255) / 255F, (rgb & 255) / 255F};
+			fogStart = Math.min(max * 0.75F, level.environmentAttributes().getValue(EnvironmentAttributes.FOG_START_DISTANCE, camPos)) * animation.fogStartMultiplier();
+			fogEnd = Math.min(max, level.environmentAttributes().getValue(EnvironmentAttributes.FOG_END_DISTANCE, camPos)) * animation.fogEndMultiplier();
+			fogDelta = Math.max(1.0F, fogEnd - fogStart);
+			float dayTime = (level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, camera.position()) / 360.0F);
 			light = Mth.clamp((float) Math.cos(dayTime * Math.PI * 2) * 1.1F, 0.2F, 1.0F);
 		}
 		
@@ -212,7 +213,7 @@ public class SpriteGrid {
 			hasContent[0] = true;
 		});
 		if (hasContent[0]) {
-			BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
+			paulevs.edenring.client.environment.renderers.EdenMesh.sprites(bufferBuilder, texture);
 		}
 	}
 	
@@ -224,7 +225,7 @@ public class SpriteGrid {
 		Optional<ResourceKey<Biome>> key = levelChunk.getNoiseBiome(2, 32, 2).unwrapKey();
 		if (key.isPresent()) {
 			try {
-				biome = WoverBiomeData.getDataRegistry("eden ring sprite grid", key.get()).get(BiomeDataRegistry.createKey(key.get()));
+				biome = WoverBiomeData.getDataRegistry("eden ring sprite grid", key.get()).getValue(BiomeDataRegistry.createKey(key.get()));
 			}
 			catch (IllegalStateException ignored) {
 			}
@@ -249,7 +250,7 @@ public class SpriteGrid {
 	}
 	
 	private void sort(Camera camera) {
-		BlockPos camBlockPos = camera.getBlockPosition();
+		BlockPos camBlockPos = camera.blockPosition();
 		animations.sort((c1, c2) -> {
 			float d1 = camBlockPos.distManhattan(c1.getOrigin());
 			float d2 = camBlockPos.distManhattan(c2.getOrigin());

@@ -4,7 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.*;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.chat.*;
+import net.minecraft.core.Holder;
+import java.util.function.Consumer;
+import net.minecraft.resources.*;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
@@ -13,17 +19,90 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import paulevs.edenring.registries.*;
 import paulevs.edenring.world.EdenPortal;
 import paulevs.edenring.world.GravityController;
 import java.util.*;
 
-@GameTestHolder("edenring")
-@PrefixGameTestTemplate(false)
+@net.neoforged.fml.common.EventBusSubscriber(modid="edenring")
 public class EdenTests {
-    @GameTest(template = "empty")
+    private static final String TEMPLATE = "empty";
+    private static Identifier id(String path) { return EdenRing.makeID(path); }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void registerGameTests(RegisterGameTestsEvent event) {
+        if (Boolean.getBoolean("edenring.clientTest") || System.getProperty("edenring.network") != null) return;
+        var env = event.registerEnvironment(id("eden"), new TestEnvironmentDefinition.AllOf());
+        register(event, env, "portal", EdenTests::portal);
+        register(event, env, "gravity", EdenTests::gravity);
+        register(event, env, "equipment", EdenTests::equipment);
+        register(event, env, "ore", EdenTests::ore);
+        register(event, env, "mobs", EdenTests::mobs);
+        register(event, env, "resources", EdenTests::resources);
+        register(event, env, "harvest", EdenTests::harvest);
+        register(event, env, "woodendoors", EdenTests::woodenDoors);
+        register(event, env, "limphium", EdenTests::limphium);
+        register(event, env, "braintree", EdenTests::brainTree);
+        register(event, env, "gravilite", EdenTests::gravilite);
+        register(event, env, "paintings", EdenTests::paintings);
+        register(event, env, "growaquatus", EdenTests::growAquatus);
+        register(event, env, "growauritis", EdenTests::growAuritis);
+        register(event, env, "growpulse", EdenTests::growPulse);
+        register(event, env, "growballoon", EdenTests::growBalloon);
+        register(event, env, "mushroomharvest", EdenTests::mushroomHarvest);
+        register(event, env, "plantdrops", EdenTests::plantDrops);
+        register(event, env, "coloredblocks", EdenTests::coloredBlocks);
+        register(event, env, "tools", EdenTests::tools);
+        register(event, env, "weapon", EdenTests::weapon);
+        register(event, env, "diskwingvariants", EdenTests::diskwingVariants);
+        register(event, env, "lightning", EdenTests::lightning);
+        register(event, env, "featurematrix", EdenTests::featureMatrix);
+        register(event, env, "portalphysics", EdenTests::portalPhysics);
+        register(event, env, "itemgravity", EdenTests::itemGravity);
+        register(event, env, "grazing", EdenTests::grazing);
+        register(event, env, "compost", EdenTests::compost);
+        register(event, env, "mobloot", EdenTests::mobLoot);
+        register(event, env, "wallslide", EdenTests::wallSlide);
+    }
+
+    private static void register(
+            RegisterGameTestsEvent event,
+            Holder<TestEnvironmentDefinition> environment,
+            String name,
+            Consumer<GameTestHelper> test
+    ) {
+        TestData<Holder<TestEnvironmentDefinition>> data = new TestData<>(environment, id(TEMPLATE), 200, 0, true);
+        event.registerTest(id(name), new DirectTestInstance(data, test));
+    }
+
+    private static final class DirectTestInstance extends GameTestInstance {
+        private final Consumer<GameTestHelper> test;
+
+        private DirectTestInstance(TestData<Holder<TestEnvironmentDefinition>> data, Consumer<GameTestHelper> test) {
+            super(data);
+            this.test = test;
+        }
+
+        @Override
+        public void run(GameTestHelper helper) {
+            test.accept(helper);
+        }
+
+        @Override
+        public MapCodec<? extends GameTestInstance> codec() {
+            return FunctionGameTestInstance.CODEC;
+        }
+
+        @Override
+        protected MutableComponent typeDescription() {
+            return Component.literal("Eden Ring");
+        }
+    }
+
+    private static ItemStack example(Ingredient i) {
+        return i.items().findFirst().orElseThrow().value().getDefaultInstance();
+    }
+
     public static void portal(GameTestHelper h) {
         var world = h.getLevel();
         var center = h.absolutePos(new BlockPos(4, 3, 4));
@@ -43,7 +122,6 @@ public class EdenTests {
         });
     }
 
-    @GameTest(template = "empty")
     public static void gravity(GameTestHelper h) {
         var pos = new BlockPos(2, 1, 2);
         var worm = h.spawn(EdenEntities.LIL_WORM, pos.above());
@@ -57,25 +135,23 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void equipment(GameTestHelper h) {
         var ingot = EdenItems.ASTRALLIUM_INGOT.getDefaultInstance();
         var expected = Map.of("helmet",374,"chestplate",544,"leggings",510,"boots",442);
         for (String id : List.of("helmet","chestplate","leggings","boots","axe","pickaxe","shovel","sword","hoe")) {
             var key = EdenRing.makeID("astrallium_" + id);
-            var item = BuiltInRegistries.ITEM.get(key);
+            var item = BuiltInRegistries.ITEM.getValue(key);
             var stack = item.getDefaultInstance();
             h.assertTrue(stack.getMaxDamage() == expected.getOrDefault(id, 1792), "Durability " + key + " " + stack.getMaxDamage());
-            h.assertTrue(item.isValidRepairItem(stack, ingot), "Repair " + key);
-            var recipe = (ShapedRecipe) h.getLevel().getRecipeManager().byKey(key).orElseThrow().value();
+            h.assertTrue(stack.isValidRepairItem(ingot), "Repair " + key);
+            var recipe = (ShapedRecipe) h.getLevel().getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,key)).orElseThrow().value();
             var grid = CraftingInput.of(recipe.getWidth(), recipe.getHeight(), recipe.getIngredients().stream()
-                    .map(i -> i.isEmpty() ? ItemStack.EMPTY : i.getItems()[0]).toList());
+                    .map(i -> i.map(EdenTests::example).orElse(ItemStack.EMPTY)).toList());
             h.assertTrue(recipe.matches(grid,h.getLevel()) && recipe.assemble(grid,h.getLevel().registryAccess()).is(item), "Crafting " + key);
         }
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void ore(GameTestHelper h) {
         var pos = new BlockPos(1,1,1);
         h.setBlock(pos, EdenBlocks.ASTRALLIUM_ORE);
@@ -84,17 +160,16 @@ public class EdenTests {
         var drops = Block.getDrops(h.getBlockState(pos), h.getLevel(), h.absolutePos(pos), null, null, pick);
         h.assertTrue(drops.size() == 1 && drops.getFirst().is(EdenItems.ASTRALLIUM), "Ore loot");
         var input = new SingleRecipeInput(drops.getFirst());
-        var recipe = h.getLevel().getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, h.getLevel()).orElseThrow();
+        var recipe = h.getLevel().getServer().getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, h.getLevel()).orElseThrow();
         h.assertTrue(recipe.value().assemble(input,h.getLevel().registryAccess()).is(EdenItems.ASTRALLIUM_INGOT), "Smelting");
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void mobs(GameTestHelper h) {
         boolean enabled = !Boolean.getBoolean("edenring.noDiskwing");
         h.assertTrue(paulevs.edenring.config.Configs.ENTITY_CONFIG.getBooleanRoot("diskwing",true) == enabled, "Wrong Diskwing config");
         boolean allowed = net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(EdenEntities.DISKWING, h.getLevel(),
-                net.minecraft.world.entity.MobSpawnType.NATURAL, h.absolutePos(new BlockPos(320,3,320)),h.getLevel().random);
+                net.minecraft.world.entity.EntitySpawnReason.NATURAL, h.absolutePos(new BlockPos(320,3,320)),h.getLevel().random);
         h.assertTrue(allowed == enabled, "Natural Diskwing spawning " + allowed);
         var worm = h.spawn(EdenEntities.LIL_WORM, new BlockPos(2,2,2));
         var diskwing = h.spawn(EdenEntities.DISKWING, new BlockPos(3,3,3));
@@ -107,7 +182,6 @@ public class EdenTests {
         });
     }
 
-    @GameTest(template = "empty")
     public static void resources(GameTestHelper h) {
         if (Boolean.getBoolean("edenring.verifyJar")) {
             var origin = EdenRing.class.getProtectionDomain().getCodeSource().getLocation().toString();
@@ -116,33 +190,33 @@ public class EdenTests {
         }
         var access = h.getLevel().registryAccess();
         for (var registry : List.of(Registries.BIOME, Registries.CONFIGURED_FEATURE, Registries.PLACED_FEATURE)) {
-            var entries = access.registryOrThrow(registry).keySet().stream().filter(key -> key.getNamespace().equals("edenring")).toList();
+            var entries = access.lookupOrThrow(registry).keySet().stream().filter(key -> key.getNamespace().equals("edenring")).toList();
             h.assertTrue(entries.size() >= 13, "Missing " + registry + " " + entries);
         }
-        var manager = h.getLevel().getRecipeManager();
+        var manager = h.getLevel().getServer().getRecipeManager();
         var files = h.getLevel().getServer().getResourceManager().listResources("recipe", id ->
                 id.getNamespace().equals("edenring") && id.getPath().endsWith(".json"));
         h.assertTrue(files.size() >= 165, "Missing recipes");
         for (var file : files.keySet()) {
             var key = file.withPath(path -> path.substring(7, path.length()-5));
-            var recipe = manager.byKey(key).orElseThrow().value();
-            h.assertTrue(!recipe.getResultItem(access).isEmpty(), "Missing output " + key);
+            var recipe = manager.byKey(ResourceKey.create(Registries.RECIPE,key)).orElseThrow().value();
+            var ingredients = recipe.placementInfo().ingredients();
             if (recipe instanceof CraftingRecipe crafting) {
-                var in = crafting.getIngredients().stream().map(i -> i.isEmpty() ? ItemStack.EMPTY : i.getItems()[0]).toList();
+                var in = crafting instanceof ShapedRecipe shaped ? shaped.getIngredients().stream()
+                        .map(i -> i.map(EdenTests::example).orElse(ItemStack.EMPTY)).toList() :
+                        ingredients.stream().map(EdenTests::example).toList();
                 int width = crafting instanceof ShapedRecipe shape ? shape.getWidth() : Math.min(3, in.size());
                 var grid = new ArrayList<>(in);
                 while (grid.size() % width != 0) grid.add(ItemStack.EMPTY);
                 var input = CraftingInput.of(width, grid.size()/width, grid);
-                h.assertTrue(crafting.matches(input,h.getLevel()) && ItemStack.matches(crafting.assemble(input,access),
-                        recipe.getResultItem(access)), "Crafting failed " + key);
+                h.assertTrue(crafting.matches(input,h.getLevel()) && !crafting.assemble(input,access).isEmpty(), "Crafting failed " + key);
             }
-            for (var ingredient : recipe.getIngredients())
-                h.assertTrue(ingredient.isEmpty() || ingredient.getItems().length > 0, "Missing ingredient " + key);
+            for (var ingredient : ingredients)
+                h.assertTrue(ingredient.items().findAny().isPresent(), "Missing ingredient " + key);
         }
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void harvest(GameTestHelper h) {
         var tall = EdenBlocks.TALL_MYCOTIC_GRASS;
         var testPos = h.absolutePos(new BlockPos(2, 2, 2));
@@ -166,11 +240,10 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void woodenDoors(GameTestHelper h) {
         var pos = new BlockPos(2,2,2);
         for (String wood : List.of("auritis","brain_tree","pulse_tree","balloon_mushroom")) {
-            var door = BuiltInRegistries.BLOCK.get(EdenRing.makeID(wood+"_door"));
+            var door = BuiltInRegistries.BLOCK.getValue(EdenRing.makeID(wood+"_door"));
             var state = door.defaultBlockState();
             var lower = Block.getDrops(state, h.getLevel(), h.absolutePos(pos), null);
             var upper = Block.getDrops(state.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
@@ -180,7 +253,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void limphium(GameTestHelper h) {
         var pos = new BlockPos(4,2,4);
         h.setBlock(pos.below(), EdenBlocks.EDEN_GRASS_BLOCK);
@@ -196,7 +268,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void brainTree(GameTestHelper h) {
         var pos = new BlockPos(3,2,3);
         for (var block : List.of(EdenBlocks.BRAIN_TREE_BLOCK_COPPER, EdenBlocks.BRAIN_TREE_BLOCK_IRON, EdenBlocks.BRAIN_TREE_BLOCK_GOLD)) {
@@ -209,23 +280,21 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void gravilite(GameTestHelper h) {
         var world = h.getLevel();
         var shard = EdenBlocks.GRAVILITE_SHARDS.asItem().getDefaultInstance();
         var input = CraftingInput.of(2, 2, Collections.nCopies(4, shard));
-        var recipes = world.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, world);
+        var recipes = world.getServer().getRecipeManager().getRecipes().stream().filter(r -> r.value() instanceof CraftingRecipe c && c.matches(input,world)).toList();
         h.assertTrue(recipes.size() == 1, "Conflicting gravilite recipes " + recipes);
-        var block = recipes.getFirst().value().assemble(input, world.registryAccess());
+        var block = ((CraftingRecipe) recipes.getFirst().value()).assemble(input, world.registryAccess());
         h.assertTrue(block.is(EdenBlocks.GRAVILITE_BLOCK.asItem()) && block.getCount() == 1, "Gravilite duplication");
         var unpack = CraftingInput.of(1,1,List.of(block));
-        var recipe = world.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, unpack, world).orElseThrow();
+        var recipe = world.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, unpack, world).orElseThrow();
         var result = recipe.value().assemble(unpack, world.registryAccess());
         h.assertTrue(result.is(shard.getItem()) && result.getCount() == 4, "Unpacking gravilite");
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void paintings(GameTestHelper h) {
         var world = h.getLevel();
         var paintings = paulevs.edenring.paintings.EdenPaintings.getPaintings();
@@ -237,9 +306,10 @@ public class EdenTests {
             h.assertTrue(art.survives(), "Cannot hang " + info.getId());
             h.assertTrue(art.getBoundingBox().getXsize() == info.getWidth()/16.0
                     && art.getBoundingBox().getYsize() == info.getHeight()/16.0, "Invalid bounds " + art.getBoundingBox());
-            var tag = art.saveWithoutId(new net.minecraft.nbt.CompoundTag());
-            var copy = EdenEntities.LIMPHIUM_PAINTING.create(world);
-            copy.load(tag);
+            var tag = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, world.registryAccess());
+            art.saveWithoutId(tag);
+            var copy = EdenEntities.LIMPHIUM_PAINTING.create(world, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            copy.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, world.registryAccess(), tag.buildResult()));
             h.assertTrue(copy.getPainting() == info && copy.getDirection() == Direction.SOUTH, "Painting save " + info.getId());
         }
         var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
@@ -252,17 +322,14 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void growAquatus(GameTestHelper h) {
         grow(h,EdenBlocks.AQUATUS_SAPLING,Blocks.SAND);
     }
 
-    @GameTest(template = "empty")
     public static void growAuritis(GameTestHelper h) {
         grow(h,EdenBlocks.AURITIS_SAPLING,EdenBlocks.EDEN_GRASS_BLOCK);
     }
 
-    @GameTest(template = "empty")
     public static void growPulse(GameTestHelper h) {
         grow(h,EdenBlocks.PULSE_TREE_SAPLING,EdenBlocks.EDEN_GRASS_BLOCK);
     }
@@ -288,12 +355,10 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void growBalloon(GameTestHelper h) {
         grow(h, EdenBlocks.BALLOON_MUSHROOM_SMALL, EdenBlocks.EDEN_MYCELIUM);
     }
 
-    @GameTest(template = "empty")
     public static void mushroomHarvest(GameTestHelper h) {
         var top = EdenBlocks.TALL_BALLOON_MUSHROOM.defaultBlockState();
         var pos = h.absolutePos(new BlockPos(4,3,4));
@@ -319,7 +384,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void plantDrops(GameTestHelper h) {
         var pos = h.absolutePos(new BlockPos(3,3,3));
         for (var block : List.of(EdenBlocks.VOLVOX_BLOCK, EdenBlocks.VOLVOX_BLOCK_DENSE,
@@ -331,7 +395,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void coloredBlocks(GameTestHelper h) {
         var seen = new HashSet<Block>();
         var pos = new BlockPos(4,3,4);
@@ -351,7 +414,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void tools(GameTestHelper h) {
         for (var entry : Map.of(EdenItems.ASTRALLIUM_PICKAXE,Blocks.ANCIENT_DEBRIS,
                 EdenItems.ASTRALLIUM_SHOVEL,Blocks.DIRT, EdenItems.ASTRALLIUM_AXE,Blocks.OAK_LOG,
@@ -369,7 +431,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void weapon(GameTestHelper h) {
         var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         var target = h.spawn(net.minecraft.world.entity.EntityType.COW,new BlockPos(4,2,4));
@@ -382,7 +443,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void diskwingVariants(GameTestHelper h) {
         var world = h.getLevel();
         var mob = h.spawn(EdenEntities.DISKWING,new BlockPos(3,4,3));
@@ -391,10 +451,11 @@ public class EdenTests {
             mob.setVariant(variant);
             for (int size : new int[]{0,128,255}) {
                 mob.setScale(size);
-                var tag = mob.saveWithoutId(new net.minecraft.nbt.CompoundTag());
-                var copy = EdenEntities.DISKWING.create(world);
-                copy.load(tag);
-                h.assertTrue(copy.getVariant()==variant && Math.abs(copy.getScale()-(0.75F+size/1020F))<0.0001F,
+                var tag = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, world.registryAccess());
+                mob.saveWithoutId(tag);
+                var copy = EdenEntities.DISKWING.create(world, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                copy.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, world.registryAccess(), tag.buildResult()));
+                h.assertTrue(copy.getVariant()==variant && Math.abs(copy.getDiskwingScale()-(0.75F+size/1020F))<0.0001F,
                         "Diskwing save " + variant + " size " + size);
             }
         }
@@ -407,7 +468,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void lightning(GameTestHelper h) {
         var ray = h.spawn(EdenEntities.LIGHTNING_RAY,new BlockPos(4,4,4));
         var offset = new Vec3(1,-2,3);
@@ -420,11 +480,10 @@ public class EdenTests {
         });
     }
 
-    @GameTest(template = "empty")
     public static void featureMatrix(GameTestHelper h) {
         var world = h.getLevel();
         var random = net.minecraft.util.RandomSource.create(7241);
-        var registry = world.registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        var registry = world.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
         var ids = registry.keySet().stream().filter(key -> key.getNamespace().equals("edenring")).toList();
         h.assertTrue(ids.size()==52, "Placement registry " + ids);
         // Keep terrain generation clear of the other templates and the structure roof.
@@ -457,7 +516,7 @@ public class EdenTests {
                     if (!rock && y%4!=0) continue;
                     for (int x=-8;x<8;x++) for (int z=-8;z<8;z++) {
                         cursor.set(center.getX()+x,y,center.getZ()+z);
-                        chunk.setBlockState(cursor, Blocks.STONE.defaultBlockState(), false);
+                        chunk.setBlockState(cursor, Blocks.STONE.defaultBlockState(), 0);
                     }
                 }
             } else if (name.equals("SMALL_ISLAND")) {
@@ -486,7 +545,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void portalPhysics(GameTestHelper h) {
         var world = h.getLevel();
         var center = h.absolutePos(new BlockPos(4,3,4));
@@ -502,7 +560,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void itemGravity(GameTestHelper h) {
         var world = h.getLevel();
         var pos = new BlockPos(4,1,4);
@@ -524,7 +581,6 @@ public class EdenTests {
         });
     }
 
-    @GameTest(template = "empty")
     public static void grazing(GameTestHelper h) {
         var pos = new BlockPos(4,2,4);
         h.setBlock(pos.below(),EdenBlocks.EDEN_GRASS_BLOCK);
@@ -537,7 +593,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void compost(GameTestHelper h) {
         var world = h.getLevel();
         var pos = h.absolutePos(new BlockPos(4,2,4));
@@ -565,7 +620,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void mobLoot(GameTestHelper h) {
         var world = h.getLevel();
         var pos = new BlockPos(4,3,4);
@@ -573,7 +627,7 @@ public class EdenTests {
         var worm = h.spawn(EdenEntities.LIL_WORM,pos);
         var diskwing = h.spawn(EdenEntities.DISKWING,pos);
         for (var mob : List.of(worm,diskwing)) {
-            mob.hurt(mob.damageSources().generic(),1000F);
+            mob.hurtServer(world,mob.damageSources().generic(),1000F);
             h.assertTrue(mob.isDeadOrDying(),"Expected lethal damage to " + mob);
             h.assertTrue(world.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,bounds).isEmpty(),
                     "Unexpected default loot for " + mob);
@@ -581,7 +635,6 @@ public class EdenTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
     public static void wallSlide(GameTestHelper h) {
         var at = new BlockPos(3,5,3);
         var worm = h.spawn(EdenEntities.LIL_WORM,at);

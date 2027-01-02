@@ -7,7 +7,7 @@ import paulevs.edenring.world.biomes.EdenRingBiome;
 
 public class GraviliteDebrisFieldBiome extends EdenRingBiome.Config {
     public GraviliteDebrisFieldBiome() {
-        super(EdenBiomes.GRAVILITE_DEBRIS_FIELD.location());
+        super(EdenBiomes.GRAVILITE_DEBRIS_FIELD.identifier());
     }
 
     @Override

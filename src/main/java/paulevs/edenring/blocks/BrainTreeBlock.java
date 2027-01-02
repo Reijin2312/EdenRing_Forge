@@ -1,15 +1,15 @@
 package paulevs.edenring.blocks;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.minecraft.client.resources.model.ModelResourceLocation;
+
+
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,9 +18,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.ArmorMaterials;
+
+
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -54,14 +54,13 @@ import java.util.Optional;
 public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, RuntimeBlockModelProvider {
 	public static final BooleanProperty	ACTIVE = BlockProperties.ACTIVE;
 	public static final BooleanProperty	POWERED = BlockStateProperties.POWERED;
-	private static final Holder<ArmorMaterial>[] PROTECTIVE = new Holder[]{
-		ArmorMaterials.CHAIN,
-		ArmorMaterials.IRON,
-		ArmorMaterials.GOLD,
-		ArmorMaterials.NETHERITE
-	};
-	
-	public BrainTreeBlock(MapColor color) {
+	private static final java.util.Set<?> PROTECTIVE = java.util.Set.of(
+            net.minecraft.world.item.equipment.EquipmentAssets.CHAINMAIL,
+            net.minecraft.world.item.equipment.EquipmentAssets.IRON,
+            net.minecraft.world.item.equipment.EquipmentAssets.GOLD,
+            net.minecraft.world.item.equipment.EquipmentAssets.NETHERITE);
+
+    public BrainTreeBlock(MapColor color) {
 		super(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(color).lightLevel(state -> state.getValue(ACTIVE) ? 15 : 0).randomTicks());
 		this.registerDefaultState(this.getStateDefinition().any().setValue(ACTIVE, false).setValue(POWERED, false));
 	}
@@ -83,7 +82,7 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
 	}
 	
 	@Override
-	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos pos2, boolean bl) {
+	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean bl) {
 		boolean hasSignal = level.getBestNeighborSignal(pos) > 0;
 		boolean powered = state.getValue(POWERED);
 		if (hasSignal && !powered) {
@@ -151,7 +150,7 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
 			}
 			
 			if (hit) {
-				LightningRayEntity lightningRay = EdenEntities.LIGHTNING_RAY.create(world);
+				LightningRayEntity lightningRay = EdenEntities.LIGHTNING_RAY.create(world, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 				lightningRay.teleportTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
 				lightningRay.setEnd(entity.position());
 				world.addFreshEntity(lightningRay);
@@ -172,21 +171,12 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
 				}
 				
 				float resistance = 0;
-				Iterator<ItemStack> iterator = entity.getArmorSlots().iterator();
-				while (iterator.hasNext()) {
-					ItemStack stack = iterator.next();
-					if (stack.getItem() instanceof ArmorItem item) {
-						ArmorMaterial material = item.getMaterial().value();
-						for (Holder<ArmorMaterial> m: PROTECTIVE) {
-							if (material == m.value()) {
-								resistance += 0.25F;
-								break;
-							}
-						}
-					}
-				}
-				
-				if (resistance < 1) {
+				for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+                    if (slot.getType() != net.minecraft.world.entity.EquipmentSlot.Type.HUMANOID_ARMOR) continue;
+                    var piece = entity.getItemBySlot(slot).get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+                    if (piece != null && piece.assetId().filter(PROTECTIVE::contains).isPresent()) resistance += 0.25F;
+                }
+                if (resistance < 1) {
 					entity.hurt(world.damageSources().lightningBolt(), (1 - resistance) * 3F);
 				}
 			}
@@ -194,9 +184,8 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
-	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
-		Optional<String> pattern = PatternsHelper.createBlockSimple(blockState.getValue(ACTIVE) ? EdenRing.makeID(stateId.id().getPath() + "_active") : stateId.id());
+	public Object getModelVariant(Identifier stateId, BlockState blockState, Map modelCache) {
+		Optional<String> pattern = PatternsHelper.createBlockSimple(blockState.getValue(ACTIVE) ? EdenRing.makeID(stateId.getPath() + "_active") : stateId);
 		return ModelsHelper.fromPattern(pattern);
 	}
 	
