@@ -24,7 +24,7 @@ import org.joml.Vector3f;
 		float r = MHelper.randRange(0.7F, 1F, random);
 		float b = MHelper.randRange(0.7F, 1F, random);
 		float g = MHelper.min(r, b) + MHelper.randRange(0.01F, 0.05F, random);
-		g = Mth.clamp(g, 0, 1);
+		g = Math.clamp(g, 0, 1);
 		color = new Vector3f(r, g, b);
 	}
 }

@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -25,7 +25,7 @@ public class BalloonMushroomSmallBlock extends FeatureSaplingBlock {
 		super(BehaviourBuilders.createPlant()
 			.noCollision()
 			.instabreak()
-			.sound(SoundType.GRASS)
+			.sound(BlockSoundSets.GRASS)
 			.offsetType(OffsetType.XZ),
 			(level, pos, state, rnd) -> EdenFeatures.placeInWorld(EdenFeatures.BALLOON_MUSHROOM_TREE, level, pos, rnd)
 		);

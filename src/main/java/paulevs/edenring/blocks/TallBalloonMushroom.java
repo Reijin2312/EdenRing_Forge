@@ -21,7 +21,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -49,7 +49,7 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 	public static final IntegerProperty TEXTURE = EdenBlockProperties.TEXTURE_4;
 	
 	public TallBalloonMushroom() {
-		super(BehaviourBuilders.createPlant().sound(SoundType.FUNGUS));
+		super(BehaviourBuilders.createPlant().sound(BlockSoundSets.FUNGUS));
 		registerDefaultState(getStateDefinition().any().setValue(TEXTURE, 3));
 	}
 	

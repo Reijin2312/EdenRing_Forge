@@ -248,9 +248,9 @@ public class EdenTests {
         for (String wood : List.of("auritis","brain_tree","pulse_tree","balloon_mushroom")) {
             var door = BuiltInRegistries.BLOCK.getValue(EdenRing.makeID(wood+"_door"));
             var state = door.defaultBlockState();
-            var lower = Block.getDrops(state, h.getLevel(), h.absolutePos(pos), null);
+            var lower = Block.getDrops(state, h.getLevel(), h.absolutePos(pos), null, null, ItemStack.EMPTY);
             var upper = Block.getDrops(state.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
-                    net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), h.getLevel(), h.absolutePos(pos.above()), null);
+                    net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), h.getLevel(), h.absolutePos(pos.above()), null, null, ItemStack.EMPTY);
             h.assertTrue(lower.size() == 1 && lower.getFirst().is(door.asItem()) && upper.isEmpty(), "Door drops " + wood);
         }
         h.succeed();

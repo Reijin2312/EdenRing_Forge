@@ -5,7 +5,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.minecraft.client.resources.model.UnbakedModel;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 import org.betterx.bclib.behaviours.BehaviourBuilders;
 import org.betterx.bclib.blocks.BaseBlock;
@@ -17,7 +17,7 @@ import java.util.Optional;
 
 public class VolvoxBlockDense extends BaseBlock implements RuntimeBlockModelProvider {
 	public VolvoxBlockDense() {
-		super(BehaviourBuilders.createWood().strength(1F).sound(SoundType.SLIME_BLOCK));
+		super(BehaviourBuilders.createWood().strength(1F).sound(BlockSoundSets.SLIME_BLOCK));
 	}
 	
 	@Override

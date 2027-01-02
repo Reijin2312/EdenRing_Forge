@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import paulevs.edenring.registries.EdenBlocks;
 
-@Mixin(AmethystClusterBlock.class)
+@Mixin(net.minecraft.world.level.block.AbstractCrystalClusterBlock.class)
 public class AmethystClusterBlockMixin {
 	@Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
 	private void eden_canCrystalSurvive(BlockState blockState, LevelReader levelReader, BlockPos blockPos, CallbackInfoReturnable<Boolean> info) {
-		if (blockState.getValue(BlockStateProperties.FACING) == Direction.UP) {
+		if (blockState.getBlock() instanceof AmethystClusterBlock && blockState.getValue(BlockStateProperties.FACING) == Direction.UP) {
 			if (levelReader.getBlockState(blockPos.below()).is(EdenBlocks.PORTAL_BLOCK)) {
 				info.setReturnValue(true);
 			}

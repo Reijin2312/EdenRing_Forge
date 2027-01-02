@@ -20,7 +20,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -40,7 +40,7 @@ public class EdenMossBlock extends BonemealableFeaturePlacerBlock implements Run
 	private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 2, 16);
 	
 	public EdenMossBlock() {
-		super(net.minecraft.data.worldgen.features.CaveFeatures.MOSS_PATCH_BONEMEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).sound(SoundType.MOSS).offsetType(OffsetType.NONE).noCollision());
+		super(net.minecraft.data.worldgen.features.CaveFeatures.MOSS_PATCH_BONEMEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK).sound(BlockSoundSets.MOSS).offsetType(OffsetType.NONE).noCollision());
 	}
 	
 	@Override

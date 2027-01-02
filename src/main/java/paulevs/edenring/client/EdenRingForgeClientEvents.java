@@ -1,8 +1,6 @@
 package paulevs.edenring.client;
 
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -23,9 +21,9 @@ public final class EdenRingForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        EdenEntitiesRenderers.registerRenderers(event);
-        EdenBlockEntitiesRenderers.registerRenderers(event);
+    public static void registerRenderers(net.neoforged.neoforge.registries.RegisterEvent event) {
+        if (event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER)) EdenEntitiesRenderers.registerRenderers(event);
+        if (event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER)) EdenBlockEntitiesRenderers.registerRenderers(event);
     }
 
     @SubscribeEvent
@@ -34,12 +32,12 @@ public final class EdenRingForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
-        EdenParticleFactories.register(event);
+    public static void registerParticleProviders(net.neoforged.neoforge.registries.RegisterEvent event) {
+        if (event.getRegistryKey().equals(net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER)) EdenParticleFactories.register(event);
     }
 
     @SubscribeEvent
-    public static void registerDimensionEffects(RegisterCustomEnvironmentEffectRendererEvent event) {
+    public static void registerDimensionEffects(net.neoforged.neoforge.registries.RegisterEvent event) {
         EdenRingClient.registerDimensionEffects(event);
     }
 

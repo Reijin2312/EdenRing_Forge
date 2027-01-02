@@ -137,7 +137,7 @@ public class DiskwingEntity extends DespawnableAnimal {
 	}
 	
 	@Override
-	protected void checkFallDamage(double d, boolean bl, BlockState blockState, BlockPos blockPos) {}
+	protected void checkFallDamage(boolean bl, BlockState blockState, BlockPos blockPos) {}
 	
 	@Override
 	public boolean onClimbable() {
@@ -259,7 +259,7 @@ public class DiskwingEntity extends DespawnableAnimal {
 		}
 	}
 	
-	class DiskwingLookControl extends LookControl {
+	class DiskwingLookControl extends net.minecraft.world.entity.ai.control.StandardLookControl {
 		public DiskwingLookControl(Mob mob) {
 			super(mob);
 		}

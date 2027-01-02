@@ -110,7 +110,7 @@ public class DiskwingEntityModel extends EntityModel<State> {
         float angle = Mth.sin(animationProgress * 0.1F) * 0.2F;
 		float angle2 = Mth.sin(animationProgress * 0.2F) * 0.1F;
 		float y = entity.verticalSpeed;
-		y = Mth.clamp(y, -1F, 1F);
+		y = Math.clamp(y, -1F, 1F);
 		model.xRot = -angle * 0.1F - y;
 		tailPivot1.xRot = angle;
 		tailPivot2.xRot = angle;

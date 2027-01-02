@@ -105,11 +105,12 @@ public class EdenClientTest {
     private static void verifyGeneration(net.minecraft.server.level.ServerLevel level) {
         var source = level.getChunkSource().getGenerator().getBiomeSource();
         check(source instanceof EdenBiomeSource, "Unexpected biome source");
+        var resolver = source.createUncachedResolver(level.getChunkSource().randomState());
         var seen = new HashSet<String>();
         for (int x = -384; x <= 384; x += 32) {
             for (int z = -384; z <= 384; z += 32) {
                 for (int y = 0; y < 64; y += 4) {
-                    seen.add(level.getNoiseBiome(x,y,z).unwrapKey().orElseThrow().identifier().toString());
+                    seen.add(resolver.getNoiseBiome(x,y,z).unwrapKey().orElseThrow().identifier().toString());
                 }
             }
         }
@@ -127,7 +128,7 @@ public class EdenClientTest {
                     .map(net.minecraft.client.gui.components.Button.class::cast)
                     .filter(button -> button.getMessage().getString().equals(proceed)).findFirst()
                     .orElseThrow(() -> new AssertionError("Fatal NeoForge loading error"))
-                    .onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
+                    .onPress(new net.minecraft.client.input.KeyEvent(257,0,0,false));
             return;
         }
         if (stage == 0 && game.gui.screen() instanceof org.betterx.wover.ui.impl.client.WelcomeScreen) game.gui.screen().onClose();
@@ -148,7 +149,7 @@ public class EdenClientTest {
             var skip = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString();
             screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
                     .map(net.minecraft.client.gui.components.Button.class::cast)
-                    .filter(button -> button.getMessage().getString().equals(skip)).findFirst().orElseThrow().onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
+                    .filter(button -> button.getMessage().getString().equals(skip)).findFirst().orElseThrow().onPress(new net.minecraft.client.input.KeyEvent(257,0,0,false));
             return;
         }
         if (++ticks > 3600) throw new AssertionError("Timed out in stage " + stage + " screen " + game.gui.screen());

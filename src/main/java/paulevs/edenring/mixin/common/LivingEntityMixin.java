@@ -28,7 +28,7 @@ public class LivingEntityMixin {
 	}
 	
 	@Inject(method = "checkFallDamage", at = @At("TAIL"))
-	private void eden_checkFallDamage(double d, boolean bl, BlockState blockState, BlockPos blockPos, CallbackInfo info) {
+	private void eden_checkFallDamage(boolean bl, BlockState blockState, BlockPos blockPos, CallbackInfo info) {
 		LivingEntity entity = LivingEntity.class.cast(this);
 		if (entity.level().dimension().equals(EdenRing.EDEN_RING_KEY)) {
 			entity.fallDistance *= GravityController.getGravityMultiplier(entity.getY());

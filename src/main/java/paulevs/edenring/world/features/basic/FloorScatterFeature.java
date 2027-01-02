@@ -37,9 +37,9 @@ public class FloorScatterFeature extends DefaultFeature {
 		MutableBlockPos pos = new MutableBlockPos();
 		int count = MHelper.randRange(100, 200, random);
 		for (int i = 0; i < count; i++) {
-			int px = center.getX() + Mth.floor(Mth.clamp(random.nextGaussian() * 2, -8, 8));
-			int py = center.getY() + Mth.floor(Mth.clamp(random.nextGaussian() * 2, -8, 8));
-			int pz = center.getZ() + Mth.floor(Mth.clamp(random.nextGaussian() * 2, -8, 8));
+			int px = center.getX() + Mth.floor(Math.clamp(random.nextGaussian() * 2, -8, 8));
+			int py = center.getY() + Mth.floor(Math.clamp(random.nextGaussian() * 2, -8, 8));
+			int pz = center.getZ() + Mth.floor(Math.clamp(random.nextGaussian() * 2, -8, 8));
 			pos.set(px, py, pz);
 			for (Block floor: floors) {
 				if (level.getBlockState(pos).is(floor) && (!checkAir || level.getBlockState(pos.above()).isAir())) {

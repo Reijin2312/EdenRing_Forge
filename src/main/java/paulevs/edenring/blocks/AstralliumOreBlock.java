@@ -8,7 +8,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.ItemStack;
@@ -27,7 +27,7 @@ import java.util.Map;
 
 
 public class AstralliumOreBlock extends Block {
-    public static BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().sound(SoundType.STONE).strength(30f, 10f).lightLevel(s -> 2).requiresCorrectToolForDrops()
+    public static BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).strength(30f, 10f).lightLevel(s -> 2).requiresCorrectToolForDrops()
             .pushReaction(PushReaction.IMMOVEABLE);
 
     public AstralliumOreBlock() {

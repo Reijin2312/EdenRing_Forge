@@ -4,15 +4,14 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix4f;
@@ -57,7 +56,7 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     }
 
     public static void register(RegisterRenderPipelinesEvent event) {
-        for (var pipeline : java.util.List.of(SKY, SUN, SPRITE, SOLID)) event.registerPipeline(pipeline);
+        for (var pipeline : java.util.List.of(SKY, SUN, SPRITE, SOLID)) event.registerStaticPipeline(pipeline, net.minecraft.client.renderer.RenderPassLayouts.COLOR_DEPTH);
     }
 
     public static EdenMesh upload(MeshData mesh) {
@@ -95,17 +94,7 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     }
 
     private void draw(Matrix4f view, Identifier id, Vector4f tint, RenderPipeline pipeline) {
-        var client = Minecraft.getInstance();
-        var target = client.gameRenderer.mainRenderTarget();
-        if (ACTIVE_PASS.isBound()) {
-            drawInPass(ACTIVE_PASS.get(), view, id, tint, pipeline);
-            return;
-        }
-        try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-                () -> "Eden Ring environment", target.getColorTextureView(), java.util.Optional.empty(),
-                target.getDepthTextureView(), OptionalDouble.empty())) {
-            drawInPass(pass, view, id, tint, pipeline);
-        }
+        drawInPass(ACTIVE_PASS.get(), view, id, tint, pipeline);
     }
 
     private void drawInPass(com.mojang.renderpearl.api.commands.RenderPass pass, Matrix4f view, Identifier id, Vector4f tint, RenderPipeline pipeline) {
@@ -113,11 +102,11 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
         var transform = RenderSystem.getDynamicUniforms().writeTransform(view, tint, new Vector3f(), new Matrix4f());
         var quads = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         var indexBuffer = quads.getBuffer(indices);
-            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DynamicTransforms", transform);
             pass.setVertexBuffer(0, buffer.slice());
-            if (texture != null) pass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
+            if (texture != null) pass.setUniform("Sampler0", texture.textureView(), texture.sampler());
             pass.setIndexBuffer(indexBuffer, quads.type());
             pass.drawIndexed(indices, 1, 0, 0, 0);
     }

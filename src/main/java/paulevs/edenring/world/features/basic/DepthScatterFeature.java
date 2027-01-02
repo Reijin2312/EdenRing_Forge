@@ -55,9 +55,9 @@ public class DepthScatterFeature extends DefaultFeature {
 			int count = (int) (radius * radius * MHelper.randRange(0.7F, 2F, random));
 			float multiplier = radius / 3.0F;
 			for (int i = 0; i < count; i++) {
-				int px = wx + Mth.floor(Mth.clamp(random.nextGaussian() * multiplier, -radius, radius));
-				int py = wy + Mth.floor(Mth.clamp(random.nextGaussian() * multiplier, -radius, radius));
-				int pz = wz + Mth.floor(Mth.clamp(random.nextGaussian() * multiplier, -radius, radius));
+				int px = wx + Mth.floor(Math.clamp(random.nextGaussian() * multiplier, -radius, radius));
+				int py = wy + Mth.floor(Math.clamp(random.nextGaussian() * multiplier, -radius, radius));
+				int pz = wz + Mth.floor(Math.clamp(random.nextGaussian() * multiplier, -radius, radius));
 				pos.set(px, py, pz);
 				
 				BlockState state = level.getBlockState(pos);

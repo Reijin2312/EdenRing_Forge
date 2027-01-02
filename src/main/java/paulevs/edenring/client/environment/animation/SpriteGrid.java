@@ -6,7 +6,6 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import paulevs.edenring.client.environment.renderers.EdenMesh;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -159,7 +158,7 @@ public class SpriteGrid {
 			fogEnd = Math.min(max, level.environmentAttributes().getValue(EnvironmentAttributes.FOG_END_DISTANCE, camPos)) * animation.fogEndMultiplier();
 			fogDelta = Math.max(1.0F, fogEnd - fogStart);
 			float dayTime = (level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, camera.position()) / 360.0F);
-			light = Mth.clamp((float) Math.cos(dayTime * Math.PI * 2) * 1.1F, 0.2F, 1.0F);
+			light = Math.clamp((float) Math.cos(dayTime * Math.PI * 2) * 1.1F, 0.2F, 1.0F);
 		}
 		
 		final double time = (double) level.getGameTime() + tickDelta;
@@ -190,16 +189,16 @@ public class SpriteGrid {
 			}
 			dist = 1.0F - dist * dist;
 			
-			float a = Mth.clamp(sprite.getAlpha() * dist * 0.75F, 0.0F, 1.0F);
+			float a = Math.clamp(sprite.getAlpha() * dist * 0.75F, 0.0F, 1.0F);
 			if (a < 0.01F) return;
 			
 			if (sprite.useFogColor()) {
 				float fogMix = (length - fogStart) / fogDelta;
 				if (fogMix > 1.0F) fogMix = 1.0F;
 				
-				float r = Mth.clamp(Mth.lerp(fogMix, light, fogColor[0] * 1.2F), 0.2F, 1.0F);
-				float g = Mth.clamp(Mth.lerp(fogMix, light, fogColor[1] * 1.2F), 0.2F, 1.0F);
-				float b = Mth.clamp(Mth.lerp(fogMix, light, fogColor[2] * 1.2F), 0.2F, 1.0F);
+				float r = Math.clamp(Mth.lerp(fogMix, light, fogColor[0] * 1.2F), 0.2F, 1.0F);
+				float g = Math.clamp(Mth.lerp(fogMix, light, fogColor[1] * 1.2F), 0.2F, 1.0F);
+				float b = Math.clamp(Mth.lerp(fogMix, light, fogColor[2] * 1.2F), 0.2F, 1.0F);
 				this.color.set(r, g, b, a);
 			}
 			else {
@@ -222,7 +221,7 @@ public class SpriteGrid {
 		if (levelChunk.isEmpty()) return null;
 		random.setSeed(MHelper.getSeed(0, px, pz));
 		BiomeData biome = null;
-		Optional<ResourceKey<Biome>> key = levelChunk.getNoiseBiome(2, 32, 2).unwrapKey();
+		Optional<ResourceKey<Biome>> key = levelChunk.getBiome(8, 128, 8).unwrapKey();
 		if (key.isPresent()) {
 			try {
 				biome = WoverBiomeData.getDataRegistry("eden ring sprite grid", key.get()).getValue(BiomeDataRegistry.createKey(key.get()));

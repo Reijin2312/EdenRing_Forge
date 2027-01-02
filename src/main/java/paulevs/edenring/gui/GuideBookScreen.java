@@ -103,7 +103,7 @@ public class GuideBookScreen extends Screen {
 		SoundManager soundManager = Minecraft.getInstance().getSoundManager();
 		if (pageIndex < book.pages.length - 2 && x > arrowNext.x && y > arrowNext.y && x < arrowNext.x + 16 && y < arrowNext.y + 16) {
 			pageIndex = pageIndex == 0 ? 1 : pageIndex + 2;
-			soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+			soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 		}
 		if (pageIndex > 0) {
 			if (x > arrowBack.x && y > arrowBack.y && x < arrowBack.x + 16 && y < arrowBack.y + 16) {
@@ -111,11 +111,11 @@ public class GuideBookScreen extends Screen {
 				if (pageIndex < 0) {
 					pageIndex = 0;
 				}
-				soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+				soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 			}
 			else if (!BACK_PAGES.isEmpty() && x > arrowToHyper.x && y > arrowToHyper.y && x < arrowToHyper.x + 16 && y < arrowToHyper.y + 16) {
 				Integer index = BACK_PAGES.pop();
-				soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+				soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 				pageIndex = index.intValue();
 			}
 			else {
@@ -133,7 +133,7 @@ public class GuideBookScreen extends Screen {
 									float py = (float) (y - start.y);
 									if (px >= 0 && py >= 0 && px < size.x && py < size.y) {
 										if (hyperText.pages[n] == -1) break;
-										soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+										soundManager.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
 										BACK_PAGES.push(Integer.valueOf(pageIndex));
 										pageIndex = hyperText.pages[n];
 										break;
@@ -149,7 +149,7 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
 
 
 
@@ -207,7 +207,7 @@ public class GuideBookScreen extends Screen {
 	}
 	
 	private void renderImage(GuiGraphicsExtractor guiGraphics, int x, int y, int u, int v, int width, int height, int atlasWidth, int atlasHeight) {
-		guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, x, y, u, v, width, height, atlasWidth, atlasHeight);
+		guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BOOK_TEXTURE, x, y, u, v, width, height, atlasWidth, atlasHeight);
 	}
 	
 	class BookInfo {
@@ -425,7 +425,7 @@ public class GuideBookScreen extends Screen {
 			int posHeight = centered ? posY - 16 + (pageHeight - height) / 2 : posY;
 
 
-			guiGraphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, posSide, posHeight, 0, 0, width, height, width, height);
+			guiGraphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, posSide, posHeight, 0, 0, width, height, width, height);
 			return posY + height;
 		}
 	}

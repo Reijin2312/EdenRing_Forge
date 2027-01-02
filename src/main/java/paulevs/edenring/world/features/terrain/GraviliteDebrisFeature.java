@@ -67,8 +67,8 @@ public class GraviliteDebrisFeature extends DefaultFeature {
 		int count = (int) MHelper.randRange(radius * 5, radius * 10, random);
 		
 		for (int i = 0; i < count; i++) {
-			int px = Mth.floor(Mth.clamp((float) random.nextGaussian() * radius * 0.3F, -radius, radius) + 0.5F);
-			int pz = Mth.floor(Mth.clamp((float) random.nextGaussian() * radius * 0.3F, -radius, radius) + 0.5F);
+			int px = Mth.floor(Math.clamp((float) random.nextGaussian() * radius * 0.3F, -radius, radius) + 0.5F);
+			int pz = Mth.floor(Math.clamp((float) random.nextGaussian() * radius * 0.3F, -radius, radius) + 0.5F);
 			pos.setX(px + center.getX());
 			pos.setZ(pz + center.getZ());
 			int h = Mth.floor(height - MHelper.length(px, pz) * 3 - random.nextInt(2));

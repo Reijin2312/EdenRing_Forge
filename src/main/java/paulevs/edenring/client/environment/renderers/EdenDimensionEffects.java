@@ -10,9 +10,9 @@ import org.joml.Matrix4f;
 
 public record EdenDimensionEffects(EdenSkyRenderer sky, EdenCloudRenderer clouds, EdenWeatherRenderer weather)
         implements CustomSkyboxRenderer, CustomCloudsRenderer, CustomWeatherEffectRenderer {
-    @Override public boolean renderSky(LevelRenderState state, SkyRenderState skyState, org.joml.Matrix4fc view, com.mojang.renderpearl.api.buffers.GpuBufferSlice fog) {
+    @Override public boolean renderSky(com.mojang.renderpearl.api.commands.RenderPass pass, LevelRenderState state, SkyRenderState skyState, org.joml.Matrix4fc view) {
         var client = Minecraft.getInstance();
-        sky.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), new Matrix4f(view));
+        ScopedValue.where(EdenMesh.ACTIVE_PASS, pass).run(() -> sky.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), new Matrix4f(view)));
         return true;
     }
 
@@ -25,7 +25,7 @@ public record EdenDimensionEffects(EdenSkyRenderer sky, EdenCloudRenderer clouds
         return true;
     }
 
-    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, Vec3 pos, com.mojang.renderpearl.api.commands.RenderPass pass) {
+    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, Vec3 pos, net.minecraft.client.renderer.oit.OitStage stage, com.mojang.renderpearl.api.commands.RenderPass pass) {
         var client = Minecraft.getInstance();
         var stack = new PoseStack();
         stack.rotate(new org.joml.Quaternionf(client.gameRenderer.mainCamera().rotation()).conjugate());

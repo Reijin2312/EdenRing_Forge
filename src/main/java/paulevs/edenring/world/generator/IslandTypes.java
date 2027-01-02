@@ -47,7 +47,7 @@ public class IslandTypes {
 			final float scale1 = options.scale * 0.0125F;
 			final float scale2 = options.scale * 0.025F;
 			final float scale3 = options.scale * 0.05F;
-			final float scale4 = Mth.clamp((options.scale - 50) / 50F, 0.3F, 1.0F) / options.scale;
+			final float scale4 = Math.clamp((options.scale - 50) / 50F, 0.3F, 1.0F) / options.scale;
 			
 			final float islandScale = random.nextFloat() + 0.5F;
 			
@@ -105,7 +105,7 @@ public class IslandTypes {
 			
 			final OpenSimplexNoise noise1 = new OpenSimplexNoise(random.nextInt());
 			final float scale1 = 0.5F * options.scale;
-			final float noiseScale = Mth.clamp((options.scale - 30) / 30F, 0.1F, 1.0F);
+			final float noiseScale = Math.clamp((options.scale - 30) / 30F, 0.1F, 1.0F);
 			final float scale2 = 20F / options.scale * noiseScale;
 			
 			island = new SDFDisplacement()

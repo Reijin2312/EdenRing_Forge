@@ -106,7 +106,7 @@ public class EdenBiomeSource extends BiomeSource {
 	}
 
 	@Override
-	public net.minecraft.world.level.biome.BiomeResolver createResolver(Sampler sampler) {
+	public net.minecraft.world.level.biome.NoiseBiomeResolver createResolver(Sampler sampler) {
         return this::resolveBiome;
     }
 

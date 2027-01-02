@@ -17,11 +17,11 @@ public class EdenEntitiesRenderers {
 	public static final ModelLayerLocation LIL_WORM_MODEL = registerMain("lil_worm");
     public static final ModelLayerLocation DISKWING_MODEL = registerMain("diskwing");
 	
-	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(EdenEntities.LIGHTNING_RAY, LightningRayRenderer::new);
-		event.registerEntityRenderer(EdenEntities.LIMPHIUM_PAINTING, EdenPaintingRenderer::new);
-		event.registerEntityRenderer(EdenEntities.LIL_WORM, paulevs.edenring.client.entities.renderers.LilWormEntityRenderer::new);
-        event.registerEntityRenderer(EdenEntities.DISKWING, DiskwingEntityRenderer::new);
+	public static void registerRenderers(net.neoforged.neoforge.registries.RegisterEvent event) {
+		org.betterx.bclib.registry.BaseBlockEntityRenders.registerEntityRenderer(event, EdenEntities.LIGHTNING_RAY, LightningRayRenderer::new);
+		org.betterx.bclib.registry.BaseBlockEntityRenders.registerEntityRenderer(event, EdenEntities.LIMPHIUM_PAINTING, EdenPaintingRenderer::new);
+		org.betterx.bclib.registry.BaseBlockEntityRenders.registerEntityRenderer(event, EdenEntities.LIL_WORM, paulevs.edenring.client.entities.renderers.LilWormEntityRenderer::new);
+        org.betterx.bclib.registry.BaseBlockEntityRenders.registerEntityRenderer(event, EdenEntities.DISKWING, DiskwingEntityRenderer::new);
 	}
 
 	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

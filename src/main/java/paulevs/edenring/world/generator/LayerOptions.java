@@ -23,22 +23,22 @@ public class LayerOptions {
 	}
 	
 	private float clampDistance(float value) {
-		return Mth.clamp(value, 1, 8192);
+		return Math.clamp(value, 1, 8192);
 	}
 	
 	private float clampScale(float value) {
-		return Mth.clamp(value, 0.1F, 1024);
+		return Math.clamp(value, 0.1F, 1024);
 	}
 	
 	private float clampCoverage(float value) {
-		return 0.9999F - Mth.clamp(value, 0, 1) * 2;
+		return 0.9999F - Math.clamp(value, 0, 1) * 2;
 	}
 	
 	private int clampCenter(int value) {
-		return Mth.clamp(value, 0, 255);
+		return Math.clamp(value, 0, 255);
 	}
 	
 	private int clampVariation(int value) {
-		return Mth.clamp(value, 0, 255);
+		return Math.clamp(value, 0, 255);
 	}
 }

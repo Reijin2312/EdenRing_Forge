@@ -39,8 +39,8 @@ public class ScatterFeature extends DefaultFeature {
 		MutableBlockPos pos = new MutableBlockPos();
 		int count = getCount(random);
 		for (int i = 0; i < count; i++) {
-			int px = center.getX() + Mth.floor(Mth.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
-			int pz = center.getZ() + Mth.floor(Mth.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
+			int px = center.getX() + Mth.floor(Math.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
+			int pz = center.getZ() + Mth.floor(Math.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
 			pos.setX(px);
 			pos.setZ(pz);
 			for (int y = 5; y > -5; y--) {

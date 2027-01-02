@@ -79,7 +79,7 @@ public class EdenBlocks {
 			DyeColor color = DyeColor.byId(i);
 			Block lantern = register(
 				BLOCKS_REGISTRY.prepareConstructionPath("balloon_mushroom_sporocarp_" + color.getName()),
-				new BaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).sound(SoundType.WOOL))
+				new BaseBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL))
 			);
 			BALLOON_MUSHROOM_SPOROCARP_COLORED.put(color, lantern);
 		}
@@ -146,8 +146,8 @@ public class EdenBlocks {
 	//public static final Block INSULECTRICA_ROD = register(BLOCKS_REGISTRY.prepareConstructionPath("insulectrica_rod"), new BaseBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
 	//public static final block CLOUD_ANEMONE_BLOCK = register(BLOCKS_REGISTRY.prepareConstructionPath("cloud_anemone_block"), new CloudAnemoneBlock());
 
-	//public static final Block METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge"), new MetalSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.COPPER_GRATE)));
-	//public static final Block SOAKED_METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge_soaked"), new SoakedMetalSpongeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6F).sound(SoundType.WET_SPONGE)));
+	//public static final Block METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge"), new MetalSpongeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_GRATE).mapColor(MapColor.COLOR_LIGHT_GRAY).sound(BlockSoundSets.COPPER_GRATE)));
+	//public static final Block SOAKED_METAL_SPONGE = register(BLOCKS_REGISTRY.prepareConstructionPath("metal_sponge_soaked"), new SoakedMetalSpongeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.6F).sound(BlockSoundSets.WET_SPONGE)));
 
 
 

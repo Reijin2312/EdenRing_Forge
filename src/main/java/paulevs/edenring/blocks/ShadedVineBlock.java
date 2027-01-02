@@ -23,7 +23,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -54,7 +54,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	private static final VoxelShape VOXEL_SHAPE = Block.box(2, 0, 2, 14, 16, 14);
 	
 	public ShadedVineBlock() {
-		this(BehaviourBuilders.createPlant().sound(SoundType.VINE).noCollision().noOcclusion());
+		this(BehaviourBuilders.createPlant().sound(BlockSoundSets.VINE).noCollision().noOcclusion());
 	}
 	
 	public ShadedVineBlock(Properties properties) {

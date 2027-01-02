@@ -133,7 +133,7 @@ public class CaveGenerator {
 	}
 	
 	private static float smoothUnion(float a, float b, float radius) {
-		float h = Mth.clamp(0.5F + 0.5F * (b - a) / radius, 0F, 1F);
+		float h = Math.clamp(0.5F + 0.5F * (b - a) / radius, 0F, 1F);
 		return Mth.lerp(h, b, a) - radius * h * (1F - h);
 	}
 	

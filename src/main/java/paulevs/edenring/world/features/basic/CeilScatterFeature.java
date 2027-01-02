@@ -30,8 +30,8 @@ public abstract class CeilScatterFeature extends DefaultFeature {
 				if (level.getBlockState(pos).isFaceSturdy(level, pos, Direction.DOWN)) {
 					int count = MHelper.randRange(5, 20, random);
 					for (int n = 0; n < count; n++) {
-						int px = center.getX() + Mth.floor(Mth.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
-						int pz = center.getZ() + Mth.floor(Mth.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
+						int px = center.getX() + Mth.floor(Math.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
+						int pz = center.getZ() + Mth.floor(Math.clamp(random.nextGaussian() * 2 + 0.5F, -8, 8));
 						
 						if (level.getBiome(pos.set(px, y, pz)).value() != biome) continue;
 						

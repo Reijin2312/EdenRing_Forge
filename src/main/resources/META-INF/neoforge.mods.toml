@@ -10,7 +10,7 @@ displayName="${mod_name}"
 description="Sci-fi dimension mod with unique world generation, flora, structures and creatures."
 authors="paulevs, y3z0n, Firel, ErzeKawek, ChristopherJ123, OpenBagTwo, Villhume, Raijin"
 displayURL="https://modrinth.com/mod/edenring-forge"
-logoFile="assets/edenring/icon.png"
+iconFile="assets/edenring/icon.png"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
@@ -22,7 +22,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
-versionRange="[26.3,26.4)"
+versionRange="[26.4,26.5)"
 ordering="NONE"
 side="BOTH"
 

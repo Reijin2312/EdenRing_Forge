@@ -26,7 +26,7 @@ public class GravityController {
 		if (dist == 8) {
 			return 1.0;
 		}
-		float delta = Mth.clamp((dist + (float) (entity.getY() - (int) entity.getY())) / 8F, 0, 1);
+		float delta = Math.clamp((dist + (float) (entity.getY() - (int) entity.getY())) / 8F, 0, 1);
 		return Mth.lerp(delta, 0.1, 1.0);
 	}
 	
@@ -46,7 +46,7 @@ public class GravityController {
 		if (dist == 64) {
 			return 1.0;
 		}
-		float delta = Mth.clamp((dist + (float) (entity.getY() - (int) entity.getY())) / 64F, 0, 1);
+		float delta = Math.clamp((dist + (float) (entity.getY() - (int) entity.getY())) / 64F, 0, 1);
 		delta = (1 - delta) * (power / 15F);
 		return power > 0 ? Mth.lerp(delta, 1.0, -1.0) : Mth.lerp(delta, 1.0, 0.1);
 	}
