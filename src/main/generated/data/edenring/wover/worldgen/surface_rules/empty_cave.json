@@ -13,7 +13,7 @@
     "then_run": {
       "type": "minecraft:block",
       "result_state": {
-        "Name": "minecraft:stone"
+        "id": "minecraft:stone"
       }
     }
   }

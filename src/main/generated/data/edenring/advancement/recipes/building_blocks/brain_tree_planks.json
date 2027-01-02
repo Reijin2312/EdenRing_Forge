@@ -30,7 +30,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:brain_tree_planks"
+        "recipes": ["edenring:brain_tree_planks"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

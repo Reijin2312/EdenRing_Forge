@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_hanging_sign"
+        "recipes": ["edenring:auritis_hanging_sign"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

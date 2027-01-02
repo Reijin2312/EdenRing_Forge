@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:mycotic_lantern_black"
+        "recipes": ["edenring:mycotic_lantern_black"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -4,11 +4,9 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.SurfaceRules;
 import org.betterx.bclib.interfaces.SurfaceMaterialProvider;
 import org.betterx.wover.biome.api.data.BiomeData;
 import org.betterx.wover.biome.api.data.BiomeGenerationDataContainer;
@@ -30,7 +28,7 @@ public class EdenRingBiome extends WoverBiomeData implements SurfaceMaterialProv
             EdenRingBiome::new
     );
 
-    public static final KeyDispatchDataCodec<EdenRingBiome> KEY_CODEC = KeyDispatchDataCodec.of(CODEC);
+    public static final MapCodec<EdenRingBiome> KEY_CODEC = CODEC;
 
     protected EdenRingBiome (
             float fogDensity,
@@ -54,7 +52,7 @@ public class EdenRingBiome extends WoverBiomeData implements SurfaceMaterialProv
     public void datagenSetup(BootstrapContext<BiomeData> dataContext) {
     }
 
-    public KeyDispatchDataCodec<? extends WoverBiomeData> codec() {
+    public MapCodec<? extends WoverBiomeData> codec() {
         return KEY_CODEC;
     }
 
@@ -102,14 +100,7 @@ public class EdenRingBiome extends WoverBiomeData implements SurfaceMaterialProv
                 if (getTopMaterial() == getAltTopMaterial()) {
                     builder.surface(getTopMaterial());
                 } else {
-                    SurfaceRules.RuleSource chanced = SurfaceRules.ifTrue(
-                            SurfaceRules.ON_FLOOR,
-                            SurfaceRules.sequence(
-                                    SurfaceRules.ifTrue(Conditions.DOUBLE_BLOCK_SURFACE_NOISE, SurfaceRules.state(getTopMaterial())),
-                                    SurfaceRules.state(getAltTopMaterial())
-                            )
-                    );
-                    builder.rule(chanced, BaseSurfaceRuleBuilder.TOP_SURFACE_PRIORITY);
+                    builder.chancedFloor(getTopMaterial(), getAltTopMaterial());
                 }
             }
             if (generateSubSurfaceRule()) {

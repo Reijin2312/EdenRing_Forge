@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:pulse_tree_taburet"
+        "recipes": ["edenring:pulse_tree_taburet"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

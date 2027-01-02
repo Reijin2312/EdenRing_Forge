@@ -4,8 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.betterx.bclib.util.MHelper;
 import paulevs.edenring.blocks.LimphiumSapling;
 import paulevs.edenring.registries.EdenBlocks;
@@ -17,11 +15,11 @@ public class LimphiumFeature extends ScatterFeature {
 	}
 	
 	@Override
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> fpc) {
-		BlockPos origin = fpc.origin();
-		WorldGenLevel level = fpc.level();
+	public boolean place(WorldGenLevel featureLevel, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource featureRandom, net.minecraft.core.BlockPos featurePos) {
+		BlockPos origin = featurePos;
+		WorldGenLevel level = featureLevel;
 		origin = getPosOnSurface(level, origin);
-		return super.place(new FeaturePlaceContext<>(fpc.topFeature(), level, fpc.chunkGenerator(), fpc.random(), origin, fpc.config()));
+		return super.place(level, generator, featureRandom, origin);
 	}
 	
 	@Override

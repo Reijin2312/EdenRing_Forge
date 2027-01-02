@@ -131,7 +131,7 @@ public class TallBalloonMushroom extends BasePlantBlock implements RuntimeBlockM
 	}
 	
 	@Override
-	public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		return false;
 	}
 	

@@ -8,20 +8,20 @@
   },
   "surface": {
     "alt": {
-      "Name": "edenring:eden_mycelium",
-      "Properties": {
+      "id": "edenring:eden_mycelium",
+      "properties": {
         "snowy": "false"
       }
     },
     "floor_rule": true,
     "top": {
-      "Name": "edenring:eden_mycelium",
-      "Properties": {
+      "id": "edenring:eden_mycelium",
+      "properties": {
         "snowy": "false"
       }
     },
     "under": {
-      "Name": "minecraft:dirt"
+      "id": "minecraft:dirt"
     }
   }
 }

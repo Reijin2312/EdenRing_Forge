@@ -14,7 +14,7 @@ public class MycoticGrass extends SimplePlantBlock {
 	}
 	
 	@Override
-	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		BlockPos above = pos.above();
 		if (level.getBlockState(above).isAir()) {
 			BlockState tall = EdenBlocks.TALL_MYCOTIC_GRASS.defaultBlockState();

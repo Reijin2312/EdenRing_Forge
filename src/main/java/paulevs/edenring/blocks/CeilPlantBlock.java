@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.betterx.bclib.blocks.BasePlantBlock;
 import org.betterx.bclib.client.render.BCLRenderLayer;
 
-public class CeilPlantBlock extends BasePlantBlock {
+public class CeilPlantBlock extends BasePlantBlock implements org.betterx.bclib.interfaces.RenderLayerProvider {
 	public CeilPlantBlock(Properties settings) {
 		super(settings);
 	}

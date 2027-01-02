@@ -39,7 +39,7 @@ public class EdenCloudRenderer {
 		Minecraft minecraft = Minecraft.getInstance();
         try {
 			poseStack.pushPose();
-            poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+            poseStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 			if (minecraft.options.bobView().get() && EdenRingClient.hasIris()) {
 				TransformHelper.fixBobbing(poseStack, minecraft.player, partialTick);
 			}

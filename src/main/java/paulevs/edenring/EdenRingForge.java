@@ -66,7 +66,7 @@ public class EdenRingForge {
     }
 
     private void registerFeatures(RegisterEvent event) {
-        if (!event.getRegistryKey().equals(Registries.FEATURE)) {
+        if (!event.getRegistryKey().equals(Registries.FEATURE_TYPE)) {
             return;
         }
         EdenFeatures.register();

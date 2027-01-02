@@ -16,8 +16,8 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "edenring:eden_grass",
-            "Properties": {
+            "id": "edenring:eden_grass",
+            "properties": {
               "snowy": "false"
             }
           }
@@ -35,7 +35,7 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:dirt"
+            "id": "minecraft:dirt"
           }
         }
       }

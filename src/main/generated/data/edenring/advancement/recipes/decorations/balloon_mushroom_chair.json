@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_chair"
+        "recipes": ["edenring:balloon_mushroom_chair"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

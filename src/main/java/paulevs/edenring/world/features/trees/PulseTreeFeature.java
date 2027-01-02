@@ -6,8 +6,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.betterx.bclib.api.v2.levelgen.features.features.DefaultFeature;
 import org.betterx.bclib.util.BlocksHelper;
 import org.betterx.bclib.util.MHelper;
@@ -16,12 +14,15 @@ import paulevs.edenring.blocks.EdenBlockProperties.PulseTreeState;
 import paulevs.edenring.registries.EdenBlocks;
 
 public class PulseTreeFeature extends DefaultFeature {
+    private final com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+    @Override public com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec() { return codec; }
+
 	@Override
 	@SuppressWarnings("deprecation")
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> featurePlaceContext) {
-		WorldGenLevel level = featurePlaceContext.level();
-		BlockPos center = featurePlaceContext.origin();
-		RandomSource random = featurePlaceContext.random();
+	public boolean place(WorldGenLevel featureLevel, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource featureRandom, net.minecraft.core.BlockPos featurePos) {
+		WorldGenLevel level = featureLevel;
+		BlockPos center = featurePos;
+		RandomSource random = featureRandom;
 		
 		if (!EdenBlocks.PULSE_TREE_SAPLING.defaultBlockState().canSurvive(level, center)) {
 			return false;

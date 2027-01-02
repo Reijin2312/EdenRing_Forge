@@ -30,7 +30,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_planks"
+        "recipes": ["edenring:auritis_planks"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

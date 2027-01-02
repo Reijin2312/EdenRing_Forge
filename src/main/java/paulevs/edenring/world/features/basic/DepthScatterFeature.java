@@ -7,13 +7,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.betterx.bclib.api.v2.levelgen.features.features.DefaultFeature;
 import org.betterx.bclib.util.BlocksHelper;
 import org.betterx.bclib.util.MHelper;
 
 public class DepthScatterFeature extends DefaultFeature {
+    private final com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+    @Override public com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec() { return codec; }
+
 	private Block block;
 	private Block[] scatterIn;
 	private int minCount;
@@ -35,10 +36,10 @@ public class DepthScatterFeature extends DefaultFeature {
 	}
 	
 	@Override
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> featurePlaceContext) {
-		RandomSource random = featurePlaceContext.random();
-		BlockPos center = featurePlaceContext.origin();
-		WorldGenLevel level = featurePlaceContext.level();
+	public boolean place(WorldGenLevel featureLevel, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource featureRandom, net.minecraft.core.BlockPos featurePos) {
+		RandomSource random = featureRandom;
+		BlockPos center = featurePos;
+		WorldGenLevel level = featureLevel;
 		
 		int posX = center.getX() & 0xFFFFFFF0;
 		int posZ = center.getZ() & 0xFFFFFFF0;

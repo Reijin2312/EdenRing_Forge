@@ -7,6 +7,7 @@ import net.minecraft.world.item.equipment.*;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
+import org.betterx.bclib.api.v2.ComposterAPI;
 import org.betterx.bclib.items.ModelProviderItem;
 import org.betterx.wover.item.api.ItemRegistry;
 import paulevs.edenring.EdenRing;
@@ -40,16 +41,17 @@ public class EdenItems {
 
     public static final Item ASTRALLIUM_SWORD = register("astrallium_sword", new Item(settings("astrallium_sword").sword(TOOLS, 3F, -2.4F)));
     public static final Item ASTRALLIUM_PICKAXE = register("astrallium_pickaxe", new Item(settings("astrallium_pickaxe").pickaxe(TOOLS, 1F, -2.8F)));
-    public static final Item ASTRALLIUM_AXE = register("astrallium_axe", new AxeItem(TOOLS, 5F, -3F, settings("astrallium_axe")));
-    public static final Item ASTRALLIUM_HOE = register("astrallium_hoe", new HoeItem(TOOLS, -2F, -1F, settings("astrallium_hoe")));
-    public static final Item ASTRALLIUM_SHOVEL = register("astrallium_shovel", new ShovelItem(TOOLS, 1.5F, -3F, settings("astrallium_shovel")));
+    public static final Item ASTRALLIUM_AXE = register("astrallium_axe", new Item(settings("astrallium_axe").axe(TOOLS, 5F, -3F)));
+    public static final Item ASTRALLIUM_HOE = register("astrallium_hoe", new Item(settings("astrallium_hoe").hoe(TOOLS, -2F, -1F)));
+    public static final Item ASTRALLIUM_SHOVEL = register("astrallium_shovel", new Item(settings("astrallium_shovel").shovel(TOOLS, 1.5F, -3F)));
     public static final Item ASTRALLIUM_HELMET = register("astrallium_helmet", new Item(settings("astrallium_helmet").humanoidArmor(ARMOR, ArmorType.HELMET)));
     public static final Item ASTRALLIUM_CHESTPLATE = register("astrallium_chestplate", new Item(settings("astrallium_chestplate").humanoidArmor(ARMOR, ArmorType.CHESTPLATE)));
     public static final Item ASTRALLIUM_LEGGINGS = register("astrallium_leggings", new Item(settings("astrallium_leggings").humanoidArmor(ARMOR, ArmorType.LEGGINGS)));
     public static final Item ASTRALLIUM_BOOTS = register("astrallium_boots", new Item(settings("astrallium_boots").humanoidArmor(ARMOR, ArmorType.BOOTS)));
 
 	public static void init() {
-		// Loading this class registers the items above.
+		ComposterAPI.allowCompost(0.3F, LIMPHIUM_LEAF);
+		ComposterAPI.allowCompost(0.3F, LIMPHIUM_LEAF_DRYED);
 	}
 
 	private static Item register(String name, Item item) {

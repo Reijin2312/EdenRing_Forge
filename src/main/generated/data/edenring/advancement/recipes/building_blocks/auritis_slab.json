@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_slab"
+        "recipes": ["edenring:auritis_slab"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

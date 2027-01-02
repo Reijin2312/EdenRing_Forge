@@ -10,27 +10,26 @@ import org.joml.Matrix4f;
 
 public record EdenDimensionEffects(EdenSkyRenderer sky, EdenCloudRenderer clouds, EdenWeatherRenderer weather)
         implements CustomSkyboxRenderer, CustomCloudsRenderer, CustomWeatherEffectRenderer {
-    @Override public boolean renderSky(LevelRenderState state, SkyRenderState skyState, org.joml.Matrix4fc view, Runnable setupFog) {
+    @Override public boolean renderSky(LevelRenderState state, SkyRenderState skyState, org.joml.Matrix4fc view, com.mojang.renderpearl.api.buffers.GpuBufferSlice fog) {
         var client = Minecraft.getInstance();
-        setupFog.run();
         sky.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), new Matrix4f(view));
         return true;
     }
 
-    @Override public boolean renderClouds(LevelRenderState state, Vec3 pos, CloudStatus status, int color, float height, int range, org.joml.Matrix4fc view) {
+    @Override public boolean renderClouds(LevelRenderState state, CloudStatus status, org.joml.Matrix4fc view, com.mojang.renderpearl.api.commands.RenderPass pass) {
         var client = Minecraft.getInstance();
         var stack = new PoseStack();
         stack.mulPose(new Matrix4f(view));
-        clouds.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack,
-                client.gameRenderer.mainCamera(), state.cameraRenderState.projectionMatrix);
+        ScopedValue.where(EdenMesh.ACTIVE_PASS, pass).run(() -> clouds.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack,
+                client.gameRenderer.mainCamera(), state.cameraRenderState.projectionMatrix));
         return true;
     }
 
-    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, Vec3 pos) {
+    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, Vec3 pos, com.mojang.renderpearl.api.commands.RenderPass pass) {
         var client = Minecraft.getInstance();
         var stack = new PoseStack();
-        stack.mulPose(new org.joml.Quaternionf(client.gameRenderer.mainCamera().rotation()).conjugate());
-        weather.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack, client.gameRenderer.mainCamera());
+        stack.rotate(new org.joml.Quaternionf(client.gameRenderer.mainCamera().rotation()).conjugate());
+        ScopedValue.where(EdenMesh.ACTIVE_PASS, pass).run(() -> weather.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack, client.gameRenderer.mainCamera()));
         return true;
     }
 }

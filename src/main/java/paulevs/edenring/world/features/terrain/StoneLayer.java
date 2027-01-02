@@ -8,12 +8,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.betterx.bclib.api.v2.levelgen.features.features.DefaultFeature;
 import org.betterx.bclib.noise.OpenSimplexNoise;
 
 public class StoneLayer extends DefaultFeature {
+    private final com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec = com.mojang.serialization.MapCodec.unit(this);
+    @Override public com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.feature.Feature> codec() { return codec; }
+
 	private static final OpenSimplexNoise OFFSET_NOISE = new OpenSimplexNoise("stone".hashCode());
 	private OpenSimplexNoise noise;
 	private Block block;
@@ -24,9 +25,9 @@ public class StoneLayer extends DefaultFeature {
 	}
 	
 	@Override
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> featurePlaceContext) {
-		WorldGenLevel level = featurePlaceContext.level();
-		BlockPos center = featurePlaceContext.origin();
+	public boolean place(WorldGenLevel featureLevel, net.minecraft.world.level.chunk.ChunkGenerator generator, net.minecraft.util.RandomSource featureRandom, net.minecraft.core.BlockPos featurePos) {
+		WorldGenLevel level = featureLevel;
+		BlockPos center = featurePos;
 		
 		int posX = center.getX() & 0xFFFFFFF0;
 		int posZ = center.getZ() & 0xFFFFFFF0;

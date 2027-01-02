@@ -14,14 +14,7 @@ import paulevs.edenring.registries.EdenParticles;
 
 public class AuritisLeavesBlock extends BaseLeavesBlock {
 	
-	private static final com.mojang.serialization.MapCodec<AuritisLeavesBlock> CODEC = simpleCodec(AuritisLeavesBlock::new);
-
-    @Override
-    public com.mojang.serialization.MapCodec<AuritisLeavesBlock> codec() {
-        return CODEC;
-    }
-
-    public AuritisLeavesBlock() {
+	public AuritisLeavesBlock() {
         this(BlockBehaviour.Properties.ofFullCopy(Blocks.AZALEA_LEAVES).mapColor(MapColor.GOLD));
     }
 
@@ -36,8 +29,7 @@ public class AuritisLeavesBlock extends BaseLeavesBlock {
 		}
 	}
 
-	@Override
-	protected void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
+	private void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
 			float dx = random.nextFloat();
 			float dz = random.nextFloat();
 			level.addParticle(EdenParticles.AURITIS_LEAF_PARTICLE, pos.getX() + dx, pos.getY() - 0.01F, pos.getZ() + dz, 0, 0, 0);

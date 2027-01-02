@@ -3,28 +3,24 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": "minecraft:shears"
-          }
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": 2.0,
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "edenring:tall_mycotic_grass"
+          "name": "edenring:tall_mycotic_grass",
+          "modifier": {
+            "add": false,
+            "count": 2.0,
+            "type": "minecraft:set_count"
+          }
         }
       ],
-      "rolls": 1.0
+      "rolls": 1.0,
+      "condition": {
+        "predicate": {
+          "items": "minecraft:shears"
+        },
+        "type": "minecraft:match_tool"
+      }
     }
   ]
 }

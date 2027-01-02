@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:brain_tree_composter"
+        "recipes": ["edenring:brain_tree_composter"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

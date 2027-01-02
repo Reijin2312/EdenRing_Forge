@@ -72,9 +72,9 @@ public class TexturedTerrainBlock extends GrassBlock implements RuntimeBlockMode
 	}
 
 	@Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
-        super.performBonemeal(serverLevel, randomSource, blockPos, blockState);
-		if (isValidBonemealTarget(serverLevel, blockPos, blockState)) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
+        super.performBonemeal(serverLevel, randomSource, blockPos, blockState, source);
+		if (isValidBonemealTarget(serverLevel, blockPos, blockState, source)) {
 			for (Direction direction : Direction.values()) {
 				Boolean spread = false;
 				BlockPos nearby = blockPos.relative(direction);

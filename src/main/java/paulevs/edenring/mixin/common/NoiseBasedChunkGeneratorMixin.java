@@ -26,10 +26,10 @@ public class NoiseBasedChunkGeneratorMixin implements EdenTargetChecker {
 	private boolean eden_isTarget;
 	
 	@Inject(
-		method = "fillFromNoise(Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/CompletableFuture;",
+		method = "buildTerrain",
 		at = @At("HEAD"), cancellable = true
 	)
-	private void eden_fillFromNoise(Blender blender, RandomState randomState, StructureManager structureFeatureManager, ChunkAccess chunkAccess, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> info) {
+	private void eden_buildTerrain(ChunkAccess chunkAccess, Blender blender, RandomState randomState, StructureManager structureFeatureManager, net.minecraft.world.level.biome.BiomeManager manager, net.minecraft.server.level.WorldGenRegion region, java.util.Set<Holder<net.minecraft.world.level.biome.Biome>> possible, CallbackInfoReturnable<CompletableFuture<ChunkAccess>> info) {
 		if (eden_isTarget()) {
 			info.setReturnValue(CompletableFuture.supplyAsync(() -> {
 				synchronized (chunkAccess) {

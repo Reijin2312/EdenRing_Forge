@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:gravilite_block"
+        "recipes": ["edenring:gravilite_block"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

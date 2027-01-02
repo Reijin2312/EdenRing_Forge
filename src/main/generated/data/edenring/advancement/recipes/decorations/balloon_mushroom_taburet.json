@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_taburet"
+        "recipes": ["edenring:balloon_mushroom_taburet"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

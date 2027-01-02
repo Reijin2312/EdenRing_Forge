@@ -31,7 +31,7 @@ public class DiskwingEntityRenderer extends MobRenderer<DiskwingEntity, Diskwing
             @Override
             public void submit(PoseStack pose, SubmitNodeCollector nodes, int light, State state, float yaw, float pitch) {
                 nodes.order(1).submitModel(getParentModel(), state, pose, RenderTypes.eyes(state.variant.getGlow()),
-                        15728880, OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor, null);
+                        15728880, OverlayTexture.NO_OVERLAY, -1, null, state.outlineColor);
             }
         });
     }

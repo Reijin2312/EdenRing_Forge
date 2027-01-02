@@ -6,16 +6,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "edenring:balloon_mushroom_door",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "half": "lower"
-              }
+          "name": "edenring:balloon_mushroom_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "edenring:balloon_mushroom_door",
+            "state": {
+              "half": "lower"
             }
-          ],
-          "name": "edenring:balloon_mushroom_door"
+          }
         }
       ],
       "rolls": 1.0

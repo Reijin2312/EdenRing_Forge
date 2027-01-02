@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_stem_block"
+        "recipes": ["edenring:balloon_mushroom_stem_block"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

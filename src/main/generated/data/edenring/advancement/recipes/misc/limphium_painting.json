@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:limphium_painting"
+        "recipes": ["edenring:limphium_painting"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

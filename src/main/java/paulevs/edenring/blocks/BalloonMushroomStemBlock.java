@@ -39,7 +39,7 @@ public class BalloonMushroomStemBlock extends BaseBlockNotFull implements Render
 	private static final Map<BalloonMushroomStemState, VoxelShape> SHAPES = Maps.newEnumMap(BalloonMushroomStemState.class);
 	
 	public BalloonMushroomStemBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).noOcclusion().isSuffocating(EdenBlocks::never).isViewBlocking(EdenBlocks::never));
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).noOcclusion().isSuffocating(EdenBlocks::never).isViewBlocking((state, level, pos, box) -> false));
 		registerDefaultState(stateDefinition.any().setValue(BALLOON_MUSHROOM_STEM, BalloonMushroomStemState.UP));
 	}
 	

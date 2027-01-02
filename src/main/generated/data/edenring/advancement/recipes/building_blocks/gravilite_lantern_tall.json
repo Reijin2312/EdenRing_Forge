@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:gravilite_lantern_tall"
+        "recipes": ["edenring:gravilite_lantern_tall"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

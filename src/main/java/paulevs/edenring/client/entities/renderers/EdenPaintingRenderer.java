@@ -55,7 +55,7 @@ public class EdenPaintingRenderer extends EntityRenderer<EdenPainting, EdenPaint
     @Override public void submit(State state, PoseStack stack, SubmitNodeCollector nodes, CameraRenderState camera) {
         super.submit(state, stack, nodes, camera);
         stack.pushPose();
-        stack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        stack.rotate(Axis.YP.rotationDegrees(state.rotation));
         stack.scale(0.0625F, 0.0625F, 0.0625F);
         nodes.submitCustomGeometry(stack, RenderTypes.entityCutout(state.info.getTexture()), (pose, vertexConsumer) -> {
             Matrix4f pos = pose.pose();

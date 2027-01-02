@@ -47,7 +47,7 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 	private static final Map<PulseTreeState, VoxelShape> SHAPES = Maps.newEnumMap(PulseTreeState.class);
 	
 	public PulseTreeBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_CYAN).noOcclusion().isSuffocating(EdenBlocks::never).isViewBlocking(EdenBlocks::never));
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.MUSHROOM_STEM).mapColor(MapColor.COLOR_CYAN).noOcclusion().isSuffocating(EdenBlocks::never).isViewBlocking((state, level, pos, box) -> false));
 		registerDefaultState(stateDefinition.any().setValue(PULSE_TREE, PulseTreeState.UP));
 	}
 	

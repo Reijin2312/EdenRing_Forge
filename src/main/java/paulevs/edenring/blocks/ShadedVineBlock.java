@@ -153,7 +153,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	}
 	
 	@Override
-	public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		while (world.getBlockState(pos).getBlock() == this) {
 			pos = pos.below();
 		}
@@ -161,7 +161,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	}
 	
 	@Override
-	public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		while (world.getBlockState(pos).getBlock() == this) {
 			pos = pos.below();
 		}
@@ -169,7 +169,7 @@ public class ShadedVineBlock extends BaseBlockNotFull implements RenderLayerProv
 	}
 	
 	@Override
-	public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		while (world.getBlockState(pos).getBlock() == this) {
 			pos = pos.below();
 		}

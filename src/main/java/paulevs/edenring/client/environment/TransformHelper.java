@@ -19,8 +19,8 @@ public class TransformHelper {
         float h = avatar.getBackwardsInterpolatedWalkDistance(tickDelta);
         float i = avatar.getInterpolatedBob(tickDelta);
         poseStack.translate(Mth.sin(h * (float)Math.PI) * i * 0.5f, -Math.abs(Mth.cos(h * (float)Math.PI) * i), 0.0);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(h * (float)Math.PI) * i * 3.0f));
-		poseStack.mulPose(Axis.XP.rotationDegrees(Math.abs(Mth.cos(h * (float)Math.PI - 0.2f) * i) * 5.0f));
+		poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(h * (float)Math.PI) * i * 3.0f));
+		poseStack.rotate(Axis.XP.rotationDegrees(Math.abs(Mth.cos(h * (float)Math.PI - 0.2f) * i) * 5.0f));
 	}
 	
 	public static void translateAndRotate(double posX, double posY, double posZ, PoseStack poseStack, Camera camera) {
@@ -40,8 +40,8 @@ public class TransformHelper {
 		float xRot = (float) Math.acos(p1.dot(p2)) * Mth.sign(dy);
 		float yRot = (float) Math.atan2(p1.x(), p1.z());
 		
-		poseStack.mulPose(fromXYZ(0, yRot, 0));
-		poseStack.mulPose(fromXYZ(xRot, 0, 0));
+		poseStack.rotate(fromXYZ(0, yRot, 0));
+		poseStack.rotate(fromXYZ(xRot, 0, 0));
 	}
 
 	private static Quaternionf fromXYZ(float x, float y, float z) {

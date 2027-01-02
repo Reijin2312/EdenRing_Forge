@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_crafting_table"
+        "recipes": ["edenring:auritis_crafting_table"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

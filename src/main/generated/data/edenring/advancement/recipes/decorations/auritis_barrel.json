@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_barrel"
+        "recipes": ["edenring:auritis_barrel"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

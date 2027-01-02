@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:pulse_tree_bookshelf"
+        "recipes": ["edenring:pulse_tree_bookshelf"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

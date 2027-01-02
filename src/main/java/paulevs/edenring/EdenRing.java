@@ -12,7 +12,6 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import paulevs.edenring.config.Configs;
 import paulevs.edenring.registries.EdenBiomes;
@@ -63,7 +62,6 @@ public static void onLootTableLoad(LootTableLoadEvent event) {
     }
 
     LootPool.Builder builder = LootPool.lootPool();
-    builder.setRolls(ConstantValue.exactly(1));
     builder.when(LootItemRandomChanceCondition.randomChance(0.4f));
     builder.add(LootItem.lootTableItem(EdenItems.GUIDE_BOOK));
     event.getTable().addPool(builder.build());

@@ -36,11 +36,6 @@ public class EdenPortalCenterBlock extends BaseBlockWithEntity implements Runtim
 	}
 
 	@Override
-	protected MapCodec<? extends BaseEntityBlock> codec() {
-		return Block.simpleCodec(settings -> new EdenPortalCenterBlock());
-	}
-
-	@Override
 	public VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
 		return Shapes.empty();
 	}

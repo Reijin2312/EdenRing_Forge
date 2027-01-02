@@ -40,14 +40,6 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvider, CustomColorProvider, RenderLayerProvider {
-	@Override
-    public BlockState getToolModifiedState(BlockState state, net.minecraft.world.item.context.UseOnContext ctx, net.neoforged.neoforge.common.ItemAbility ability, boolean simulate) {
-        if (ability == net.neoforged.neoforge.common.ItemAbilities.HOE_TILL && ctx.getItemInHand().canPerformAction(ability) &&
-                ctx.getClickedFace() != net.minecraft.core.Direction.DOWN && ctx.getLevel().isEmptyBlock(ctx.getClickedPos().above())) {
-            return Blocks.FARMLAND.defaultBlockState();
-        }
-        return super.getToolModifiedState(state, ctx, ability, simulate);
-    }
 
     public EdenGrassBlock() {
 		super(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
@@ -103,9 +95,9 @@ public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvi
 	}
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
-        super.performBonemeal(serverLevel, randomSource, blockPos, blockState);
-		if (isValidBonemealTarget(serverLevel, blockPos, blockState)) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState, net.minecraft.world.level.block.BonemealSource source) {
+        super.performBonemeal(serverLevel, randomSource, blockPos, blockState, source);
+		if (isValidBonemealTarget(serverLevel, blockPos, blockState, source)) {
 			for (Direction direction : Direction.values()) {
 				Boolean spread = false;
 				BlockPos nearby = blockPos.relative(direction);

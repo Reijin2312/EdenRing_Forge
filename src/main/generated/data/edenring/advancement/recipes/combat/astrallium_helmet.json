@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:astrallium_helmet"
+        "recipes": ["edenring:astrallium_helmet"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

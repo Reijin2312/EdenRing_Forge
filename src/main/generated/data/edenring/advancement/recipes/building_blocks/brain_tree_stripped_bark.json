@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:brain_tree_stripped_bark"
+        "recipes": ["edenring:brain_tree_stripped_bark"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_chair"
+        "recipes": ["edenring:auritis_chair"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

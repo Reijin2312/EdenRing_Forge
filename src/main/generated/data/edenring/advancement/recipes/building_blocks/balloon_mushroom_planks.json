@@ -30,7 +30,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_planks"
+        "recipes": ["edenring:balloon_mushroom_planks"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:astrallium_sword"
+        "recipes": ["edenring:astrallium_sword"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

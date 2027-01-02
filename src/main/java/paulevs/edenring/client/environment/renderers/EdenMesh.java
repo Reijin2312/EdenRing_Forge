@@ -1,15 +1,16 @@
 package paulevs.edenring.client.environment.renderers;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -23,11 +24,13 @@ import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
 public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
+    static final ScopedValue<com.mojang.renderpearl.api.commands.RenderPass> ACTIVE_PASS = ScopedValue.newInstance();
     private static final RenderPipeline SKY = pipeline("sky", false, BlendFunction.TRANSLUCENT);
     private static final RenderPipeline SUN = pipeline("sun", false, BlendFunction.ADDITIVE);
     private static final RenderPipeline SPRITE = pipeline("sprite", true, BlendFunction.TRANSLUCENT);
     private static final RenderPipeline SOLID = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
-                .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
             .withLocation(EdenRing.makeID("pipeline/background"))
             .withVertexShader("core/stars").withFragmentShader("core/stars")
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withCull(false)
@@ -37,7 +40,8 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     private static RenderPipeline pipeline(String name, boolean colored, BlendFunction blend) {
         String shader = colored ? "core/position_tex_color" : "core/position_tex";
         return RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
-                .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                 .withLocation(EdenRing.makeID("pipeline/" + name))
                 .withVertexShader(shader).withFragmentShader(shader).withBindGroupLayout(BindGroupLayouts.SAMPLER0)
                 .withColorTargetState(new ColorTargetState(blend)).withCull(false)
@@ -93,21 +97,29 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     private void draw(Matrix4f view, Identifier id, Vector4f tint, RenderPipeline pipeline) {
         var client = Minecraft.getInstance();
         var target = client.gameRenderer.mainRenderTarget();
-        var texture = id == null ? null : client.getTextureManager().getTexture(id);
-        var transform = RenderSystem.getDynamicUniforms().writeTransform(view, tint, new Vector3f(), new Matrix4f());
-        var quads = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-        var indexBuffer = quads.getBuffer(indices);
+        if (ACTIVE_PASS.isBound()) {
+            drawInPass(ACTIVE_PASS.get(), view, id, tint, pipeline);
+            return;
+        }
         try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
                 () -> "Eden Ring environment", target.getColorTextureView(), java.util.Optional.empty(),
                 target.getDepthTextureView(), OptionalDouble.empty())) {
-            pass.setPipeline(pipeline);
+            drawInPass(pass, view, id, tint, pipeline);
+        }
+    }
+
+    private void drawInPass(com.mojang.renderpearl.api.commands.RenderPass pass, Matrix4f view, Identifier id, Vector4f tint, RenderPipeline pipeline) {
+        var texture = id == null ? null : Minecraft.getInstance().getTextureManager().getTexture(id);
+        var transform = RenderSystem.getDynamicUniforms().writeTransform(view, tint, new Vector3f(), new Matrix4f());
+        var quads = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+        var indexBuffer = quads.getBuffer(indices);
+            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DynamicTransforms", transform);
             pass.setVertexBuffer(0, buffer.slice());
-            if (texture != null) pass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
+            if (texture != null) pass.setUniform("Sampler0", texture.getTextureView(), texture.getSampler());
             pass.setIndexBuffer(indexBuffer, quads.type());
             pass.drawIndexed(indices, 1, 0, 0, 0);
-        }
     }
 
     @Override public void close() { buffer.close(); }

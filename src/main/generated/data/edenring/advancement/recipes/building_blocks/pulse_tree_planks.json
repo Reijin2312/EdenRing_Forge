@@ -30,7 +30,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:pulse_tree_planks"
+        "recipes": ["edenring:pulse_tree_planks"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

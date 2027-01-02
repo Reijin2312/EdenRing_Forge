@@ -106,7 +106,11 @@ public class EdenBiomeSource extends BiomeSource {
 	}
 
 	@Override
-	public Holder<Biome> getNoiseBiome(int x, int y, int z, Sampler sampler) {
+	public net.minecraft.world.level.biome.BiomeResolver createResolver(Sampler sampler) {
+        return this::resolveBiome;
+    }
+
+    private Holder<Biome> resolveBiome(int x, int y, int z) {
 		initMaps();
 		if (mapLand == null) {
 			return biomes.isEmpty() ? null : biomes.get(0);

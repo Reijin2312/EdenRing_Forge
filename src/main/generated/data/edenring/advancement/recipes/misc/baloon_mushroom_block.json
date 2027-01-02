@@ -20,7 +20,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:baloon_mushroom_block"
+        "recipes": ["edenring:baloon_mushroom_block"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

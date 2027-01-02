@@ -10,7 +10,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import paulevs.edenring.client.environment.renderers.EdenMesh;
 
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 
@@ -126,8 +126,8 @@ public class EdenSkyRenderer {
 		
 		
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.XP.rotation(-0.4F));
-		poseStack.mulPose(Axis.YP.rotation((float) Math.PI * 0.5F - dayTime * (float) Math.PI * 2.0F));
+		poseStack.rotate(Axis.XP.rotation(-0.4F));
+		poseStack.rotate(Axis.YP.rotation((float) Math.PI * 0.5F - dayTime * (float) Math.PI * 2.0F));
 		
 		stars.sky(poseStack.last().pose(), STARS, 1.0F, 1.0F, 1.0F, skyBlend * 0.25F + 0.75F);
 		
@@ -142,7 +142,7 @@ public class EdenSkyRenderer {
 		// Render Sun //
 		
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.ZP.rotation((float) Math.PI * 0.5F));
+		poseStack.rotate(Axis.ZP.rotation((float) Math.PI * 0.5F));
 		Matrix4f matrix = poseStack.last().pose();
 		
 		BufferBuilder sunFadeBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
@@ -172,7 +172,7 @@ public class EdenSkyRenderer {
 		
 		poseStack.pushPose();
 		poseStack.translate(0, 0, -100);
-		poseStack.mulPose(Axis.XP.rotation(angle));
+		poseStack.rotate(Axis.XP.rotation(angle));
 		
 		
 		matrix = poseStack.last().pose();
@@ -225,7 +225,7 @@ public class EdenSkyRenderer {
 		if (py > 0) {
 			poseStack.pushPose();
 			poseStack.translate(0, 0, -100);
-			poseStack.mulPose(Axis.XP.rotation(angle));
+			poseStack.rotate(Axis.XP.rotation(angle));
 			matrix = poseStack.last().pose();
 			BufferBuilder ringsFrontBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 			ringsFrontBuilder.addVertex(matrix, -130.0F, 0.001F,   0.0F).setUv(0.0F, 0.5F);
@@ -243,7 +243,7 @@ public class EdenSkyRenderer {
 			if (BackgroundInfo.fogDensity > 1.5F) {
 				float density = Mth.clamp(BackgroundInfo.fogDensity - 1.5F, 0, 1);
 				poseStack.pushPose();
-				poseStack.mulPose(Axis.YP.rotation((float) (-time * 0.00003)));
+				poseStack.rotate(Axis.YP.rotation((float) (-time * 0.00003)));
 				horizon[1].sky(poseStack.last().pose(), HORIZON_BW,
 					BackgroundInfo.fogColorRed * 0.7F,
 					BackgroundInfo.fogColorGreen * 0.7F,
@@ -254,7 +254,7 @@ public class EdenSkyRenderer {
 			}
 			
 			poseStack.pushPose();
-			poseStack.mulPose(Axis.YP.rotation((float) (time * 0.0002)));
+			poseStack.rotate(Axis.YP.rotation((float) (time * 0.0002)));
 			float density = Mth.clamp(BackgroundInfo.fogDensity, 1, 2);
 			poseStack.popPose();
 		}
@@ -368,8 +368,8 @@ public class EdenSkyRenderer {
 	}
 	
 	private Vec3 getSkyColor(Vec3 pos, float tickDelta, ClientLevel level) {
-		int rgb = level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SKY_COLOR, pos);
-        Vec3 color = new Vec3((rgb >> 16 & 255) / 255.0, (rgb >> 8 & 255) / 255.0, (rgb & 255) / 255.0);
+		var rgb = level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SKY_COLOR, pos);
+        Vec3 color = new Vec3(rgb.x(), rgb.y(), rgb.z());
         float light = Mth.cos((level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, pos) / 360.0F) * MHelper.PI2) * 2.0F + 0.5F;
 		light = Mth.clamp(light, 0.0f, 1.0f);
 		return color.multiply(light, light, light);

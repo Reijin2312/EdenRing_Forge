@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:volvox_block"
+        "recipes": ["edenring:volvox_block"]
       },
       "trigger": "minecraft:recipe_unlocked"
     },

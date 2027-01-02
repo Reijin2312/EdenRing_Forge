@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:pulse_tree_plate"
+        "recipes": ["edenring:pulse_tree_plate"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

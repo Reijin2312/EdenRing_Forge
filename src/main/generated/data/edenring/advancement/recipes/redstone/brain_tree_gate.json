@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:brain_tree_gate"
+        "recipes": ["edenring:brain_tree_gate"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

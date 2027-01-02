@@ -143,7 +143,7 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
 			for (int i = 2; i < count; i++) {
 				mpos.set(pos.getX() + dx * i, pos.getY() + dy * i, pos.getZ() + dz * i);
 				BlockState blockState = world.getBlockState(mpos);
-				if (blockState.blocksMotion() && !(blockState.getBlock() instanceof BrainTreeBlock)) {
+				if (blockState.isSolid() && !(blockState.getBlock() instanceof BrainTreeBlock)) {
 					hit = false;
 					break;
 				}

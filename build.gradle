@@ -76,9 +76,9 @@ repositories {
 }
 
 dependencies {
-    implementation files("../BCLib-26.2/build/libs/bclib-${bclib_version}.jar",
-        "../WunderLib-26.2/build/libs/wunderlib-${wunderlib_version}.jar",
-        "../WorldWeaver-26.2/build/libs/worldweaver-${wover_version}.jar")
+    implementation files("../BCLib-26.3/build/libs/bclib-${bclib_version}.jar",
+        "../WunderLib-26.3/build/libs/wunderlib-${wunderlib_version}.jar",
+        "../WorldWeaver-26.3/build/libs/worldweaver-${wover_version}.jar")
     compileOnly "com.google.code.findbugs:jsr305:3.0.2"
     compileOnly "mezz.jei:jei-26.1-neoforge-api:${project.jei_version}"
     compileOnly "maven.modrinth:jade:${project.jade_version}"

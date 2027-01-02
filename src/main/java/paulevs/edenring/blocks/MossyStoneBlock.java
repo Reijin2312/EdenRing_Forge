@@ -58,18 +58,18 @@ public class MossyStoneBlock extends BaseBlock implements BonemealableBlock, Run
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		BlockState up = level.getBlockState(pos.above());
 		return up.isAir() || up.is(Blocks.STONE);
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level var1, RandomSource var2, BlockPos var3, BlockState var4) {
+	public boolean isBonemealSuccess(Level var1, RandomSource var2, BlockPos var3, BlockState var4, net.minecraft.world.level.block.BonemealSource source) {
 		return true;
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, net.minecraft.world.level.block.BonemealSource source) {
 		for (int i = 1; i < 4; i++) {
 			for (int j = 1; j < 2; j++) {
 				for (Direction.Axis axis : Direction.Axis.values()) {

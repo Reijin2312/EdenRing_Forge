@@ -5,19 +5,18 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import org.betterx.bclib.behaviours.interfaces.BehaviourSapling;
 import org.betterx.bclib.blocks.FeatureSaplingBlock;
 import org.betterx.bclib.interfaces.SurvivesOn;
 import paulevs.edenring.interfaces.PottedPlant;
 
-public abstract class PottableSaplings<F extends Feature<FC>, FC extends FeatureConfiguration> extends FeatureSaplingBlock<F, FC> implements PottedPlant, BehaviourSapling, SurvivesOn {
+public abstract class PottableSaplings extends FeatureSaplingBlock implements PottedPlant, BehaviourSapling, SurvivesOn {
 
-    public PottableSaplings(FeatureSupplier<F, FC> featureSupplier) {
+    public PottableSaplings(FeatureSupplier featureSupplier) {
         super(featureSupplier);
     }
 
-    public PottableSaplings(int light, FeatureSupplier<F, FC> featureSupplier) {
+    public PottableSaplings(int light, FeatureSupplier featureSupplier) {
         super(light, featureSupplier);
     }
 

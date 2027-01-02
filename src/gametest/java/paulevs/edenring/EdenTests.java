@@ -189,7 +189,7 @@ public class EdenTests {
             h.assertTrue(origin.contains(".jar"), "Not testing the jar " + origin);
         }
         var access = h.getLevel().registryAccess();
-        for (var registry : List.of(Registries.BIOME, Registries.CONFIGURED_FEATURE, Registries.PLACED_FEATURE)) {
+        for (var registry : List.of(Registries.BIOME, Registries.FEATURE, Registries.PLACED_FEATURE)) {
             var entries = access.lookupOrThrow(registry).keySet().stream().filter(key -> key.getNamespace().equals("edenring")).toList();
             h.assertTrue(entries.size() >= 13, "Missing " + registry + " " + entries);
         }
@@ -218,6 +218,9 @@ public class EdenTests {
     }
 
     public static void harvest(GameTestHelper h) {
+        var shelf = BuiltInRegistries.BLOCK.getValue(EdenRing.makeID("auritis_bookshelf"));
+        var books = Block.getDrops(shelf.defaultBlockState(), h.getLevel(), h.absolutePos(new BlockPos(2, 2, 2)), null, null, ItemStack.EMPTY);
+        h.assertTrue(books.size() == 1 && books.getFirst().is(Items.BOOK) && books.getFirst().getCount() == 3, "Bookshelf drops " + books);
         var tall = EdenBlocks.TALL_MYCOTIC_GRASS;
         var testPos = h.absolutePos(new BlockPos(2, 2, 2));
         var empty = Block.getDrops(tall.defaultBlockState(), h.getLevel(), testPos, null, null, ItemStack.EMPTY);
@@ -259,10 +262,10 @@ public class EdenTests {
         h.setBlock(pos, EdenBlocks.LIMPHIUM_SAPLING);
         var sapling = (paulevs.edenring.blocks.LimphiumSapling) EdenBlocks.LIMPHIUM_SAPLING;
         h.setBlock(pos.above(), Blocks.STONE);
-        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos));
+        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos),net.minecraft.world.level.block.BonemealSource.INTERACTION);
         h.assertBlockPresent(sapling, pos);
         h.setBlock(pos.above(), Blocks.AIR);
-        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos));
+        sapling.performBonemeal(h.getLevel(),h.getLevel().getRandom(),h.absolutePos(pos),h.getBlockState(pos),net.minecraft.world.level.block.BonemealSource.INTERACTION);
         h.assertBlockPresent(EdenBlocks.LIMPHIUM,pos);
         h.assertBlockPresent(EdenBlocks.LIMPHIUM,pos.above());
         h.succeed();
@@ -350,7 +353,7 @@ public class EdenTests {
         h.setBlock(pos,sapling);
         var random = net.minecraft.util.RandomSource.create(123);
         for (int i=0;i<12 && h.getBlockState(pos).is(sapling);i++)
-            ((net.minecraft.world.level.block.BonemealableBlock)sapling).performBonemeal(h.getLevel(),random,h.absolutePos(pos),h.getBlockState(pos));
+            ((net.minecraft.world.level.block.BonemealableBlock)sapling).performBonemeal(h.getLevel(),random,h.absolutePos(pos),h.getBlockState(pos),net.minecraft.world.level.block.BonemealSource.INTERACTION);
         h.assertTrue(!h.getBlockState(pos).is(sapling) && !h.getBlockState(pos.above()).isAir(), "No growth " + sapling);
         h.succeed();
     }
@@ -491,7 +494,7 @@ public class EdenTests {
         int invoked=0;
         var declined = new ArrayList<String>();
         for (var field : EdenFeatures.class.getFields()) {
-            if (field.getType()!=org.betterx.wover.feature.api.placed.PlacedConfiguredFeatureKey.class) continue;
+            if (field.getType()!=org.betterx.wover.feature.api.placed.BoundPlacedFeatureKey.class) continue;
             var name = field.getName();
             var center = new BlockPos((origin.getX() & ~15) + 72 + (invoked%8)*32, 96, (origin.getZ() & ~15) + 72 + (invoked/8)*32);
             boolean floating = name.equals("SMALL_ISLAND") || name.startsWith("GRAVILITE_");
@@ -527,7 +530,7 @@ public class EdenTests {
                     net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG));
             var before = blockCounts(chunk);
             try {
-                var key = (org.betterx.wover.feature.api.placed.PlacedConfiguredFeatureKey) field.get(null);
+                var key = (org.betterx.wover.feature.api.placed.BoundPlacedFeatureKey) field.get(null);
                 boolean changed = false;
                 for (int attempt=0;attempt<6 && !changed;attempt++) {
                     boolean placed = EdenFeatures.placeInWorld(key,world,center,random);

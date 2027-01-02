@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_stripped_log"
+        "recipes": ["edenring:auritis_stripped_log"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

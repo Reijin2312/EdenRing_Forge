@@ -16,7 +16,7 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:sandstone"
+            "id": "minecraft:sandstone"
           }
         }
       },
@@ -32,14 +32,14 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:sand"
+            "id": "minecraft:sand"
           }
         }
       },
       {
         "type": "minecraft:block",
         "result_state": {
-          "Name": "minecraft:sandstone"
+          "id": "minecraft:sandstone"
         }
       }
     ]

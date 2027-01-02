@@ -6,13 +6,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
+import org.betterx.bclib.api.v2.ComposterAPI;
 import org.betterx.bclib.api.v2.ShovelAPI;
 import org.betterx.bclib.blocks.BaseBlock;
 import org.betterx.bclib.blocks.BaseLeavesBlock;
@@ -85,7 +85,7 @@ public class EdenBlocks {
 		}
 	}
 	// Pulse Tree //
-	public static final Block PULSE_TREE_SAPLING = register(BLOCKS_REGISTRY.prepareConstructionPath("pulse_tree_sapling"), new FeatureSaplingBlock<>((level, pos, state, rnd) -> EdenFeatures.placeInWorld(EdenFeatures.PULSE_TREE, level, pos, rnd)));
+	public static final Block PULSE_TREE_SAPLING = register(BLOCKS_REGISTRY.prepareConstructionPath("pulse_tree_sapling"), new FeatureSaplingBlock((level, pos, state, rnd) -> EdenFeatures.placeInWorld(EdenFeatures.PULSE_TREE, level, pos, rnd)));
 	public static final Block PULSE_TREE = register(BLOCKS_REGISTRY.prepareConstructionPath("pulse_tree"), new PulseTreeBlock());
 	public static final ComplexMaterial PULSE_TREE_MATERIAL = new EdenWoodenComplexMaterial(EdenRing.C,"pulse_tree", "eden", MapColor.COLOR_CYAN, MapColor.COLOR_CYAN).init(BLOCKS_REGISTRY, EdenItems.REGISTRY);
 	// Brain Tree //
@@ -179,8 +179,17 @@ public class EdenBlocks {
 		});
 
 		EdenBlocks.getModBlocks().forEach(block -> {
-			if (block instanceof GrassBlock) {
+			if (block instanceof BaseLeavesBlock) {
+				ComposterAPI.allowCompost(0.3F, block);
+			}
+			else if (block instanceof GrassBlock) {
 				ShovelAPI.addShovelBehaviour(block, Blocks.DIRT_PATH.defaultBlockState());
+				
+			}
+			else if (block instanceof BonemealableBlock) {
+				if (block.asItem() != Items.AIR) {
+					ComposterAPI.allowCompost(0.1F, block);
+				}
 			}
 		});
 	}

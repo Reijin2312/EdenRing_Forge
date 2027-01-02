@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_sporocarp_blue"
+        "recipes": ["edenring:balloon_mushroom_sporocarp_blue"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

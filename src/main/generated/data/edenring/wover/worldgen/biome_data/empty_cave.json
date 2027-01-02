@@ -6,14 +6,14 @@
   },
   "surface": {
     "alt": {
-      "Name": "minecraft:stone"
+      "id": "minecraft:stone"
     },
     "floor_rule": true,
     "top": {
-      "Name": "minecraft:stone"
+      "id": "minecraft:stone"
     },
     "under": {
-      "Name": "minecraft:stone"
+      "id": "minecraft:stone"
     }
   }
 }

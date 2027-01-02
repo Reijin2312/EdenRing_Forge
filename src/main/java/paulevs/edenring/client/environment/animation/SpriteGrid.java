@@ -6,7 +6,7 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import paulevs.edenring.client.environment.renderers.EdenMesh;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -153,8 +153,8 @@ public class SpriteGrid {
 		Vec3 camPos = camera.position();
 		
 		if (animation.useFogColor()) {
-			int rgb = level.environmentAttributes().getValue(EnvironmentAttributes.FOG_COLOR, camPos);
-            fogColor = new float[]{((rgb >> 16) & 255) / 255F, ((rgb >> 8) & 255) / 255F, (rgb & 255) / 255F};
+			var rgb = level.environmentAttributes().getValue(EnvironmentAttributes.FOG_COLOR, camPos);
+            fogColor = new float[]{rgb.x(), rgb.y(), rgb.z()};
 			fogStart = Math.min(max * 0.75F, level.environmentAttributes().getValue(EnvironmentAttributes.FOG_START_DISTANCE, camPos)) * animation.fogStartMultiplier();
 			fogEnd = Math.min(max, level.environmentAttributes().getValue(EnvironmentAttributes.FOG_END_DISTANCE, camPos)) * animation.fogEndMultiplier();
 			fogDelta = Math.max(1.0F, fogEnd - fogStart);

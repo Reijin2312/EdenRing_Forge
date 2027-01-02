@@ -6,14 +6,14 @@
   },
   "surface": {
     "alt": {
-      "Name": "minecraft:dripstone_block"
+      "id": "minecraft:dripstone_block"
     },
     "floor_rule": true,
     "top": {
-      "Name": "minecraft:dripstone_block"
+      "id": "minecraft:dripstone_block"
     },
     "under": {
-      "Name": "minecraft:dirt"
+      "id": "minecraft:dirt"
     }
   }
 }

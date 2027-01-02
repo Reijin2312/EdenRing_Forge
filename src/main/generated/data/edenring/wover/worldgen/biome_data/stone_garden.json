@@ -6,20 +6,20 @@
   },
   "surface": {
     "alt": {
-      "Name": "edenring:eden_grass",
-      "Properties": {
+      "id": "edenring:eden_grass",
+      "properties": {
         "snowy": "false"
       }
     },
     "floor_rule": true,
     "top": {
-      "Name": "edenring:eden_grass",
-      "Properties": {
+      "id": "edenring:eden_grass",
+      "properties": {
         "snowy": "false"
       }
     },
     "under": {
-      "Name": "minecraft:dirt"
+      "id": "minecraft:dirt"
     }
   }
 }

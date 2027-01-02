@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_stripped_log"
+        "recipes": ["edenring:balloon_mushroom_stripped_log"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

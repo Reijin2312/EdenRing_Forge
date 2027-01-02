@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_bar_stool"
+        "recipes": ["edenring:auritis_bar_stool"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

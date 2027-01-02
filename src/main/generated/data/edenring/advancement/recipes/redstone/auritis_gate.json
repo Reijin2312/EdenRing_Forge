@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:auritis_gate"
+        "recipes": ["edenring:auritis_gate"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

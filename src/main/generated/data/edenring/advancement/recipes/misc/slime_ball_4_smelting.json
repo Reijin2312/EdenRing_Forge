@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:slime_ball_4_smelting"
+        "recipes": ["edenring:slime_ball_4_smelting"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

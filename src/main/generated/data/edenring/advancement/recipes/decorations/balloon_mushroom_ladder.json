@@ -27,7 +27,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:balloon_mushroom_ladder"
+        "recipes": ["edenring:balloon_mushroom_ladder"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

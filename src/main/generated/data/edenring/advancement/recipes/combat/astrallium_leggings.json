@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:astrallium_leggings"
+        "recipes": ["edenring:astrallium_leggings"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

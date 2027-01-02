@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "edenring:brain_tree_chest"
+        "recipes": ["edenring:brain_tree_chest"]
       },
       "trigger": "minecraft:recipe_unlocked"
     }

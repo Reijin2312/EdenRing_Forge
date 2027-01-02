@@ -28,7 +28,7 @@ import java.util.Map;
 
 public class AstralliumOreBlock extends Block {
     public static BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().sound(SoundType.STONE).strength(30f, 10f).lightLevel(s -> 2).requiresCorrectToolForDrops()
-            .pushReaction(PushReaction.BLOCK);
+            .pushReaction(PushReaction.IMMOVEABLE);
 
     public AstralliumOreBlock() {
         super(PROPERTIES);

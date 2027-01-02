@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent
 NETWORK = ROOT / "build/network"
 SERVER = NETWORK / "server"
 CLIENT = NETWORK / "client"
-REQUIRED = ['Jade-mc26.2-NeoForge-26.2.10.jar', 'jei-26.2-neoforge-30.7.0.40.jar']
-NEOFORGE = '26.2.0.30-beta'
+REQUIRED = ['Jade-mc26.3-NeoForge-26.3.5.jar', 'jei-26.3-neoforge-31.24.0.132.jar', 'mezz_config-26.3-neoforge-0.7.6-standalone.jar']
+NEOFORGE = '26.3.0.46-beta'
 
 
 def launch(task, port):
@@ -31,7 +31,7 @@ def main():
     eula = SERVER / "eula.txt"
     if not eula.exists() or "eula=true" not in eula.read_text().splitlines():
         raise SystemExit(f"Review the Minecraft EULA and record acceptance in {eula} first")
-    jar = ROOT / "build/libs/eden-ring-26.2.0.jar"
+    jar = ROOT / "build/libs/eden-ring-26.3.0.jar"
     digest = hashlib.sha256(jar.read_bytes()).digest()
     mods = CLIENT / "mods"
     mods.mkdir(parents=True, exist_ok=True)
