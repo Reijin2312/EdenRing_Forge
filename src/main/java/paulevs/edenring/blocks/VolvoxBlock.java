@@ -1,9 +1,9 @@
 package paulevs.edenring.blocks;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import org.betterx.bclib.interfaces.BlockColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -45,14 +45,14 @@ public class VolvoxBlock extends SlimeBlock implements RenderLayerProvider, Runt
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		Optional<String> pattern = PatternsHelper.createBlockColored(stateId.id());
 		return ModelsHelper.fromPattern(pattern);
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		Optional<String> pattern = PatternsHelper.createBlockColored(itemID);
 		return ModelsHelper.fromPattern(pattern);
@@ -64,7 +64,7 @@ public class VolvoxBlock extends SlimeBlock implements RenderLayerProvider, Runt
 	}
 	
 	@Override
-	public BlockColor getProvider() {
+	public BlockColorProvider getProvider() {
 		return (state, world, pos, tintIndex) -> {
 			if (pos == null) {
 				return COLORS[0];
@@ -76,7 +76,7 @@ public class VolvoxBlock extends SlimeBlock implements RenderLayerProvider, Runt
 	}
 	
 	@Override
-	public ItemColor getItemProvider() {
+	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> COLORS[0];
 	}
 	

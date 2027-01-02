@@ -1,9 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -34,14 +33,14 @@ public class GraviliteTallLanternBlock extends BaseRotatedPillarBlock implements
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		Axis axis = blockState.getValue(AXIS);
 		return ModelsHelper.createRotatedModel(EdenRing.makeID("block/gravilite_lantern_tall"), axis);
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/gravilite_lantern_tall.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);

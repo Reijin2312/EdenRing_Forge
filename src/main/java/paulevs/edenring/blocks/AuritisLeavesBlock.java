@@ -1,6 +1,5 @@
 package paulevs.edenring.blocks;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.betterx.bclib.blocks.BaseLeavesBlock;
 

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "shape=top": {
+      "model": "edenring:block/eden_vine"
+    },
+    "shape=bottom": {
+      "model": "edenring:block/eden_vine_bottom"
+    },
+    "shape=middle": {
+      "model": "edenring:block/eden_vine"
+    }
+  }
+}

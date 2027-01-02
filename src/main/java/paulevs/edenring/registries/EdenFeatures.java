@@ -85,7 +85,12 @@ public class EdenFeatures {
 		"ore_copper",
 		new DepthScatterFeature(Blocks.COPPER_ORE, 16, 4, Blocks.STONE, Blocks.DEEPSLATE, Blocks.CALCITE, Blocks.TUFF)
 	);
-	public static final PlacedConfiguredFeatureKey ORE_GOLD = registerChunk(
+	public static final PlacedConfiguredFeatureKey ORE_ASTRALLIUM = registerChunk("ore_astrallium",
+            new DepthScatterFeature(EdenBlocks.ASTRALLIUM_ORE, 10, 3, Blocks.STONE, Blocks.DEEPSLATE, Blocks.CALCITE, Blocks.TUFF));
+    public static final PlacedConfiguredFeatureKey ALAESPES_SMALL = registerVegetation("alaespes_small", new ScatterFeature(EdenBlocks.ALAESPES_SMALL, 3), 1);
+    public static final PlacedConfiguredFeatureKey AZALEA_RARE = registerChanced("azalea_rare", Decoration.VEGETAL_DECORATION, new ScatterFeature(Blocks.AZALEA, 2), 14);
+    public static final PlacedConfiguredFeatureKey FLOWERING_AZALEA_RARE = registerChanced("flowering_azalea_rare", Decoration.VEGETAL_DECORATION, new ScatterFeature(Blocks.FLOWERING_AZALEA, 2), 18);
+    public static final PlacedConfiguredFeatureKey ORE_GOLD = registerChunk(
 		"ore_gold",
 		new DepthScatterFeature(Blocks.GOLD_ORE, 8, 2, Blocks.STONE, Blocks.DEEPSLATE, Blocks.CALCITE, Blocks.TUFF)
 	);

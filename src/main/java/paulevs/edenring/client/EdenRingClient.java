@@ -1,34 +1,35 @@
 package paulevs.edenring.client;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.neoforged.fml.ModList;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.client.environment.renderers.EdenCloudRenderer;
+import paulevs.edenring.client.environment.renderers.EdenDimensionEffects;
 import paulevs.edenring.client.environment.renderers.EdenSkyRenderer;
 import paulevs.edenring.client.environment.renderers.EdenWeatherRenderer;
 import paulevs.edenring.config.Configs;
-import paulevs.edenring.registries.EdenBlockEntitiesRenderers;
-import paulevs.edenring.registries.EdenEntitiesRenderers;
-import paulevs.edenring.registries.EdenParticleFactories;
 
-public class EdenRingClient implements ClientModInitializer {
-	public static final EdenClientConfig CLIENT_CONFIG = new EdenClientConfig();
+public final class EdenRingClient {
+	public static final EdenClientConfig CLIENT_CONFIG = Configs.CLIENT_CONFIG;
+	private static final EdenSkyRenderer SKY_RENDERER = new EdenSkyRenderer();
+	private static final EdenCloudRenderer CLOUD_RENDERER = new EdenCloudRenderer();
+	private static final EdenWeatherRenderer WEATHER_RENDERER = new EdenWeatherRenderer();
 	private static boolean hasIris;
-	
-	@Override
-	public void onInitializeClient() {
-		EdenBlockEntitiesRenderers.init();
-		EdenEntitiesRenderers.init();
-		EdenParticleFactories.register();
-		DimensionRenderingRegistry.registerSkyRenderer(EdenRing.EDEN_RING_KEY, new EdenSkyRenderer());
-		DimensionRenderingRegistry.registerCloudRenderer(EdenRing.EDEN_RING_KEY, new EdenCloudRenderer());
-		DimensionRenderingRegistry.registerWeatherRenderer(EdenRing.EDEN_RING_KEY, new EdenWeatherRenderer());
-		Configs.CLIENT_CONFIG.saveChanges();
-		hasIris = FabricLoader.getInstance().isModLoaded("iris");
+
+	private EdenRingClient() {
+	}
+
+	public static void onInitializeClient() {
+		Configs.saveConfigs();
+		hasIris = ModList.get().isLoaded("iris") || ModList.get().isLoaded("oculus");
+	}
+
+	public static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+		event.register(EdenRing.EDEN_RING_TYPE_KEY.location(), new EdenDimensionEffects(SKY_RENDERER, CLOUD_RENDERER, WEATHER_RENDERER));
 	}
 	
 	public static boolean hasIris() {
 		return hasIris;
 	}
 }
+

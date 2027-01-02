@@ -1,10 +1,10 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import org.betterx.bclib.interfaces.BlockColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -40,7 +40,16 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvider, CustomColorProvider, RenderLayerProvider {
-	public EdenGrassBlock() {
+	@Override
+    public BlockState getToolModifiedState(BlockState state, net.minecraft.world.item.context.UseOnContext ctx, net.neoforged.neoforge.common.ItemAbility ability, boolean simulate) {
+        if (ability == net.neoforged.neoforge.common.ItemAbilities.HOE_TILL && ctx.getItemInHand().canPerformAction(ability) &&
+                ctx.getClickedFace() != net.minecraft.core.Direction.DOWN && ctx.getLevel().isEmptyBlock(ctx.getClickedPos().above())) {
+            return Blocks.FARMLAND.defaultBlockState();
+        }
+        return super.getToolModifiedState(state, ctx, ability, simulate);
+    }
+
+    public EdenGrassBlock() {
 		super(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
 	}
 	
@@ -54,13 +63,13 @@ public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvi
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation blockId) {
 		return this.getBlockModel(blockId, this.defaultBlockState());
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		Map<String, String> textures = Maps.newHashMap();
@@ -72,7 +81,7 @@ public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvi
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		ModelResourceLocation modelId = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath()), "");
 		this.registerBlockModel(stateId, modelId, blockState, modelCache);
@@ -80,21 +89,21 @@ public class EdenGrassBlock extends GrassBlock implements RuntimeBlockModelProvi
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public BlockColor getProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			return blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
 		};
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public ItemColor getItemProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> GrassColor.get(0.5D, 1.0D);
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BCLRenderLayer getRenderLayer() {
 		return BCLRenderLayer.CUTOUT;
 	}

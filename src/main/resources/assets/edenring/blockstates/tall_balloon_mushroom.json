@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "texture=0": {
+      "model": "edenring:block/tall_balloon_mushroom_0"
+    },
+    "texture=1": {
+      "model": "edenring:block/tall_balloon_mushroom_1"
+    },
+    "texture=2": {
+      "model": "edenring:block/tall_balloon_mushroom_2"
+    },
+    "texture=3": {
+      "model": "edenring:block/tall_balloon_mushroom_3"
+    }
+  }
+}

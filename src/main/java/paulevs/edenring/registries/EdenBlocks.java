@@ -1,8 +1,6 @@
 package paulevs.edenring.registries;
 
 import com.google.common.collect.Maps;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.fabricmc.fabric.api.registry.TillableBlockRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -15,7 +13,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
-import org.betterx.bclib.api.v2.ComposterAPI;
 import org.betterx.bclib.api.v2.ShovelAPI;
 import org.betterx.bclib.blocks.BaseBlock;
 import org.betterx.bclib.blocks.BaseLeavesBlock;
@@ -126,6 +123,7 @@ public class EdenBlocks {
 	public static final Block TALL_MYCOTIC_GRASS = register("tall_mycotic_grass", new EdenDoublePlantBlock());
 	public static final Block LIMPHIUM_SAPLING = register("limphium_sapling", new LimphiumSapling());
 	public static final Block LIMPHIUM = registerBlockOnly("limphium", new LimphiumBlock());
+	public static final Block ALAESPES_SMALL = registerBlockOnly("alaespes_small", new AlaespesSmallBlock());
 	public static final Block ALAESPES = register("alaespes", new AlaespesBlock());
 	
 	public static final Block EDEN_VINE = register("eden_vine", new OverlayVineBlock());
@@ -181,17 +179,8 @@ public class EdenBlocks {
 		});
 
 		EdenBlocks.getModBlocks().forEach(block -> {
-			if (block instanceof BaseLeavesBlock) {
-				ComposterAPI.allowCompost(0.3F, block);
-			}
-			else if (block instanceof GrassBlock) {
+			if (block instanceof GrassBlock) {
 				ShovelAPI.addShovelBehaviour(block, Blocks.DIRT_PATH.defaultBlockState());
-				TillableBlockRegistry.register(block, HoeItem::onlyIfAirAbove, Blocks.FARMLAND.defaultBlockState());
-			}
-			else if (block instanceof BonemealableBlock) {
-				if (block.asItem() != Items.AIR) {
-					ComposterAPI.allowCompost(0.1F, block);
-				}
 			}
 		});
 	}

@@ -171,7 +171,7 @@ public class GuideBookScreen extends Screen {
 			
 			posY = posY + 180 - 18;
 			String number = book.numberPrefix + pageIndex;
-			guiGraphics.drawString(this.font, number, posX + 24, posY, 0);
+			guiGraphics.drawString(this.font, number, posX + 24, posY, 0xFF000000, false);
 		}
 		else {
 			int posX1 = (this.width - 146 * 2 - 8) / 2;
@@ -196,8 +196,8 @@ public class GuideBookScreen extends Screen {
 			posY = posY + 180 - 18;
 			String number1 = book.numberPrefix + pageIndex;
 			String number2 = book.numberPrefix + (pageIndex + 1);
-			guiGraphics.drawString(this.font, number1, posX1 + 24, posY, 0);
-			guiGraphics.drawString(this.font, number2, posX2 + 146 - 24 - this.font.width(number2), posY, 0);
+			guiGraphics.drawString(this.font, number1, posX1 + 24, posY, 0xFF000000, false);
+			guiGraphics.drawString(this.font, number2, posX2 + 146 - 24 - this.font.width(number2), posY, 0xFF000000, false);
 		}
 	}
 	
@@ -260,7 +260,7 @@ public class GuideBookScreen extends Screen {
 		int renderAndOffset(GuiGraphics guiGraphics, int posX, int posY, int pageWidth, int pageHeight) {
 			int width = GuideBookScreen.this.font.width(title);
 			int posSide = posX + (pageWidth - width) / 2;
-			guiGraphics.drawString(GuideBookScreen.this.font, title, posSide, posY, 0);
+			guiGraphics.drawString(GuideBookScreen.this.font, title, posSide, posY, 0xFF000000, false);
 			return posY + GuideBookScreen.this.font.lineHeight;
 		}
 	}
@@ -341,7 +341,7 @@ public class GuideBookScreen extends Screen {
 				lines = newLines.toArray(new String[newLines.size()]);
 			}
 			for (String line: lines) {
-				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0);
+				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
 				posY += GuideBookScreen.this.font.lineHeight;
 			}
 			return posY;
@@ -392,7 +392,7 @@ public class GuideBookScreen extends Screen {
 					}
 				}
 				start[i].setLocation(posX, posY);
-				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0);
+				guiGraphics.drawString(GuideBookScreen.this.font, line, posX, posY, 0xFF000000, false);
 				posY += GuideBookScreen.this.font.lineHeight;
 			}
 			return posY;
@@ -419,8 +419,7 @@ public class GuideBookScreen extends Screen {
 			int posSide = posX + (pageWidth - width) / 2;
 			int posHeight = centered ? posY - 16 + (pageHeight - height) / 2 : posY;
 			RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-			RenderSystem.setShaderTexture(0, texture);
-			renderImage(guiGraphics, posSide, posHeight, 0, 0, width, height, width, height);
+			guiGraphics.blit(texture, posSide, posHeight, 0, 0, width, height, width, height);
 			return posY + height;
 		}
 	}

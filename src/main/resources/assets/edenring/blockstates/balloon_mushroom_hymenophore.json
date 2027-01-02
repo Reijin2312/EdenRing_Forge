@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "shape=bottom": {
+      "model": "edenring:block/balloon_mushroom_hymenophore_bottom"
+    },
+    "shape=top": {
+      "model": "edenring:block/balloon_mushroom_hymenophore_top"
+    },
+    "shape=small": {
+      "model": "edenring:block/balloon_mushroom_hymenophore_small"
+    },
+    "shape=middle": {
+      "model": "edenring:block/balloon_mushroom_hymenophore"
+    }
+  }
+}

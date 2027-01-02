@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -75,13 +75,11 @@ public class AquatusRootsBlock extends BaseBlockNotFull implements RenderLayerPr
 		}
 		return state;
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation resourceLocation) {
 		return ModelsHelper.createBlockItem(resourceLocation);
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		ResourceLocation texture = blockState.getValue(UP) ? EdenRing.makeID("aquatus_outer_leaves") : blockId;
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, texture);
@@ -89,7 +87,7 @@ public class AquatusRootsBlock extends BaseBlockNotFull implements RenderLayerPr
 	}
 
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (boolean up : new boolean[]{false, true}) {

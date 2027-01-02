@@ -37,7 +37,7 @@ public class EdenBiomeSource extends BiomeSource {
 		).apply(instance, instance.stable(EdenBiomeSource::new))
 	);
 
-	private Map<ChunkPos, InterpolationCell> terrainCache = new ConcurrentHashMap<>();
+	private final Map<ChunkPos, InterpolationCell> terrainCache = new ConcurrentHashMap<>();
 	private volatile WoverBiomePicker pickerLand;
 	private volatile WoverBiomePicker pickerVoid;
 	private volatile WoverBiomePicker pickerCave;
@@ -86,15 +86,17 @@ public class EdenBiomeSource extends BiomeSource {
 		pickerCave.rebuild();
 	}
 
+	private long seed;
+
 	private void initMaps() {
 		if (mapLand != null) return;
 		synchronized (this) {
 			if (mapLand != null) return;
 			initPickers();
 			if (pickerLand == null) return;
-			mapLand = new HexBiomeMap(0, GeneratorOptions.biomeSizeLand, pickerLand);
-			mapVoid = new HexBiomeMap(0, GeneratorOptions.biomeSizeVoid, pickerVoid);
-			mapCave = new HexBiomeMap(0, GeneratorOptions.biomeSizeCave, pickerCave);
+            mapVoid = new HexBiomeMap(seed, GeneratorOptions.biomeSizeVoid, pickerVoid);
+            mapCave = new HexBiomeMap(seed, GeneratorOptions.biomeSizeCave, pickerCave);
+            mapLand = new HexBiomeMap(seed, GeneratorOptions.biomeSizeLand, pickerLand);
 		}
 	}
 
@@ -133,13 +135,12 @@ public class EdenBiomeSource extends BiomeSource {
 		return mapVoid.getBiome(px, 0, pz).biome;
 	}
 
-	public void setSeed(long seed) {
-		initMaps();
-		if (pickerLand == null) return;
-		mapLand = new HexBiomeMap(seed, GeneratorOptions.biomeSizeLand, pickerLand);
-		mapVoid = new HexBiomeMap(seed, GeneratorOptions.biomeSizeVoid, pickerVoid);
-		mapCave = new HexBiomeMap(seed, GeneratorOptions.biomeSizeCave, pickerCave);
-	}
+	public synchronized void setSeed(long seed) {
+        this.seed = seed;
+        terrainCache.clear();
+        mapLand = null;
+        initMaps();
+    }
 
 	private void cleanCache(int x, int z) {
 		if ((x & 63) == 0 && (z & 63) == 0) {

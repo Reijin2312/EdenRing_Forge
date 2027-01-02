@@ -1,0 +1,284 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "natural": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_natural"
+      }
+    },
+    {
+      "when": {
+        "natural": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_0",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_1",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_2",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_block_edge_3",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

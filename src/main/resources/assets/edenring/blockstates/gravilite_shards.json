@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 0,
+      "y": 0
+    },
+    "facing=down": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 180,
+      "y": 0
+    },
+    "facing=north": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 90,
+      "y": 0
+    },
+    "facing=east": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "edenring:block/gravilite_shards",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

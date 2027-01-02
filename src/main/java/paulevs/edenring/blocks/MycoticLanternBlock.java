@@ -1,8 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -36,7 +36,7 @@ public class MycoticLanternBlock extends BaseBlockNotFull implements RuntimeBloc
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		Map<String, String> textures = Maps.newHashMap();
 		String texture = stateId.id().getNamespace() + ":block/" + stateId.id().getPath();
@@ -47,7 +47,7 @@ public class MycoticLanternBlock extends BaseBlockNotFull implements RuntimeBloc
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		String texture = itemID.getNamespace() + ":block/" + itemID.getPath();

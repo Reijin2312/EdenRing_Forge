@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=true": {
+      "model": "edenring:block/brain_tree_block_iron_active"
+    },
+    "active=false": {
+      "model": "edenring:block/brain_tree_block_iron"
+    }
+  }
+}

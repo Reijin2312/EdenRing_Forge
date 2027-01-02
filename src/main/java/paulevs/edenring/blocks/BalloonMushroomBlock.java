@@ -1,8 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
@@ -47,7 +47,7 @@ public class BalloonMushroomBlock extends BaseCTBlock implements CustomBlockItem
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	protected void appendCentralModel(ResourceLocation stateId, MultiPartBuilder builder, ResourceLocation keyCube, Map<ResourceLocation, UnbakedModel> modelCache) {
 		builder.part(keyCube).setCondition(state -> !state.getValue(NATURAL)).add();
 

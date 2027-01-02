@@ -1,8 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -81,7 +81,7 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (PulseTreeState pulseState : PulseTreeState.values()) {
@@ -101,7 +101,7 @@ public class PulseTreeBlock extends BaseBlockNotFull implements RenderLayerProvi
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation resourceLocation) {
 		Optional<String> pattern = PatternsHelper.createJson(EdenRing.makeID("models/block/pulse_tree_up.json"), Maps.newHashMap());
 		return ModelsHelper.fromPattern(pattern);

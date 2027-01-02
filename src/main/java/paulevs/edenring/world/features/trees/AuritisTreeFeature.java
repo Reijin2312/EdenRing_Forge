@@ -27,7 +27,7 @@ public class AuritisTreeFeature extends DefaultFeature {
 		BlockPos center = featurePlaceContext.origin();
 		RandomSource random = featurePlaceContext.random();
 		
-		if (!EdenBlocks.AURITIS_SAPLING.canSurvive(EdenBlocks.AURITIS_SAPLING.defaultBlockState(), level, center)) {
+		if (!EdenBlocks.AURITIS_SAPLING.defaultBlockState().canSurvive(level, center)) {
 			return false;
 		}
 		

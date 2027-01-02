@@ -1,13 +1,14 @@
 package paulevs.edenring.registries;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import paulevs.edenring.blocks.entities.renderers.EdenPortalBlockEntityRenderer;
 
-@Environment(EnvType.CLIENT)
+@OnlyIn(Dist.CLIENT)
 public class EdenBlockEntitiesRenderers {
-	public static void init() {
-		BlockEntityRenderers.register(EdenBlockEntities.EDEN_PORTAL, EdenPortalBlockEntityRenderer::new);
+	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+		event.registerBlockEntityRenderer(EdenBlockEntities.EDEN_PORTAL, EdenPortalBlockEntityRenderer::new);
 	}
 }
+

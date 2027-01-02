@@ -1,9 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
@@ -25,7 +24,7 @@ public class SymbioticMoldBlock extends CeilPlantBlock implements RuntimeBlockMo
 	
 	@Override
 	@Nullable
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();

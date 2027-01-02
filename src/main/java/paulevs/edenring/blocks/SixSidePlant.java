@@ -1,12 +1,11 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import org.betterx.bclib.interfaces.BlockColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -180,14 +179,14 @@ public class SixSidePlant extends BaseBlockNotFull implements CustomColorProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public BlockColor getProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public ItemColor getItemProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> i == 0 ? GrassColor.get(0.5D, 1.0D) : ColorUtil.color(255, 255, 255);
 	}
 	

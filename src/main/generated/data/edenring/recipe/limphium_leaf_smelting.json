@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "edenring:limphium_leaf"
+  },
+  "result": {
+    "id": "edenring:limphium_leaf_dryed"
+  }
+}

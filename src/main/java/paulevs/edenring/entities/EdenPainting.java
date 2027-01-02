@@ -36,6 +36,7 @@ public class EdenPainting extends HangingEntity {
 	
 	public EdenPainting(EntityType<EdenPainting> entityType, Level level) {
 		super(entityType, level);
+		this.info = EdenPaintings.getPainting(0);
 	}
 	
 	public EdenPainting(Level level, BlockPos blockPos, Direction direction) {
@@ -66,9 +67,9 @@ public class EdenPainting extends HangingEntity {
 	
 	public EdenPainting(Level level, BlockPos pos, Direction direction, PaintingInfo info) {
 		this(EdenEntities.LIMPHIUM_PAINTING, level);
-		this.setDirection(direction);
 		this.info = info;
 		this.pos = pos;
+		this.setDirection(direction);
 		this.updateData();
 	}
 	
@@ -126,7 +127,8 @@ public class EdenPainting extends HangingEntity {
 	@Override
 	public void readAdditionalSaveData(CompoundTag compoundTag) {
 		super.readAdditionalSaveData(compoundTag);
-		this.info = EdenPaintings.getPainting(ResourceLocation.tryParse(compoundTag.getString("PaintingInfo")));
+		var saved = EdenPaintings.getPainting(ResourceLocation.tryParse(compoundTag.getString("PaintingInfo")));
+        if (saved != null) this.info = saved;
 		this.setDirection(Direction.from2DDataValue(compoundTag.getInt("Facing")));
 		this.updateData();
 	}
@@ -157,11 +159,11 @@ public class EdenPainting extends HangingEntity {
 	}
 	
 	public int getWidth() {
-		return info == null ? 16 : info.getWidth();
+		return info == null ? 1 : info.getWidth() / 16;
 	}
 
 	public int getHeight() {
-		return info == null ? 16 : info.getHeight();
+		return info == null ? 1 : info.getHeight() / 16;
 	}
 
 	@Override

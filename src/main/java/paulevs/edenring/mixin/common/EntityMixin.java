@@ -15,6 +15,14 @@ import paulevs.edenring.interfaces.EdenPortable;
 @Mixin(Entity.class)
 public abstract class EntityMixin implements EdenPortable {
 	private int eden_PortalTimeout = 0;
+    @org.spongepowered.asm.mixin.Unique
+    private net.minecraft.world.phys.AABB edenExit;
+
+    @Override
+    public void edenArrive(net.minecraft.world.phys.AABB exit, int timeout) {
+        edenExit = exit;
+        setPortalTimeout(timeout);
+    }
 
 	@Shadow
 	public abstract Level level();
@@ -43,7 +51,12 @@ public abstract class EntityMixin implements EdenPortable {
 
 	@Inject(method = "tick", at = @At("HEAD"))
 	public void eden_entityTick(CallbackInfo info) {
-		int time = getPortalTimeout();
+		// Entity ticks can resume before the destination portal's block entity ticks.
+        if (edenExit != null) {
+            if (edenExit.intersects(((Entity) (Object) this).getBoundingBox())) return;
+            edenExit = null;
+        }
+        int time = getPortalTimeout();
 		if (time > 0) {
 			setPortalTimeout(time - 1);
 		}

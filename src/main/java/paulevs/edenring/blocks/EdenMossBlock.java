@@ -1,10 +1,10 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import org.betterx.bclib.interfaces.BlockColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -51,7 +51,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath();
@@ -63,7 +63,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
@@ -75,7 +75,7 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		ModelResourceLocation modelId = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(stateId.id().getNamespace(), "block/" + stateId.id().getPath()), "");
 		this.registerBlockModel(stateId, modelId, blockState, modelCache);
@@ -88,8 +88,8 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public BlockColor getProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			if (blockAndTintGetter == null || blockPos == null) {
 				return GrassColor.get(0.5D, 1.0D);
@@ -103,8 +103,8 @@ public class EdenMossBlock extends MossBlock implements RuntimeBlockModelProvide
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public ItemColor getItemProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> GrassColor.get(0.5D, 1.0D);
 	}
 	

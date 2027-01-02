@@ -1,9 +1,9 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
 import com.mojang.math.Transformation;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -113,7 +113,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modID = stateId.id().getNamespace();
 		String name = stateId.id().getPath();
@@ -147,7 +147,7 @@ public class BranchBlock extends BaseBlockNotFull implements RuntimeBlockModelPr
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		Map<String, String> textures = Maps.newHashMap();
 		textures.put("%texture%", itemID.getNamespace() + ":block/" + itemID.getPath());

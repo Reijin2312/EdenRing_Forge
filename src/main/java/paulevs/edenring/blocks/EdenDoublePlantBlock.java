@@ -1,9 +1,9 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.model.UnbakedModel;
@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements RuntimeBlockModelProvider {
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public @Nullable BlockModel getBlockModel(ResourceLocation blockId, BlockState blockState) {
 		String modId = blockId.getNamespace();
 		String name = blockId.getPath() + (blockState.getValue(TOP) ? "_top" : "_bottom");
@@ -48,7 +48,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 	}
 
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modId = stateId.id().getNamespace();
 		String name = stateId.id().getPath();
@@ -63,8 +63,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 		}
 		return model.build();
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		return  ModelsHelper.createBlockItem(EdenRing.makeID(itemID.getPath() + "_top"));
 	}
@@ -79,7 +78,7 @@ public class EdenDoublePlantBlock extends BaseDoublePlantBlock implements Runtim
 	@SuppressWarnings("unchecked")
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
 		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
-		if (tool != null && BaseShearsItem.isShear(tool) || EnchantmentHelper.getItemEnchantmentLevel((Holder<Enchantment>) Enchantments.SILK_TOUCH, tool) > 0) {
+		if (tool != null && (BaseShearsItem.isShear(tool) || EnchantmentHelper.getEnchantmentsForCrafting(tool).keySet().stream().anyMatch(key -> key.is(Enchantments.SILK_TOUCH)))) {
 			return Lists.newArrayList(new ItemStack(this));
 		}
 		else {

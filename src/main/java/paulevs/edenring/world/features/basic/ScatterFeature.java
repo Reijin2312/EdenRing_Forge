@@ -16,9 +16,15 @@ import org.betterx.bclib.util.MHelper;
 
 public class ScatterFeature extends DefaultFeature {
 	private Block block;
+	private int count;
 	
 	public ScatterFeature(Block block) {
+		this(block, -1);
+	}
+
+	public ScatterFeature(Block block, int count) {
 		this.block = block;
+		this.count = count;
 	}
 	
 	@Override
@@ -40,7 +46,7 @@ public class ScatterFeature extends DefaultFeature {
 				pos.setY(center.getY() + y);
 				if (level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP)) {
 					pos.setY(pos.getY() + 1);
-					if (level.getBlockState(pos).isAir() && block.canSurvive(state, level, pos)) {
+					if (level.getBlockState(pos).isAir() && state.canSurvive(level, pos)) {
 						placeBlock(level, pos, state);
 						break;
 					}
@@ -52,6 +58,9 @@ public class ScatterFeature extends DefaultFeature {
 	}
 	
 	protected int getCount(RandomSource random) {
+		if (count > 0) {
+			return MHelper.randRange(Math.max(1, count >> 1), count, random);
+		}
 		return MHelper.randRange(10, 20, random);
 	}
 	protected void placeBlock(WorldGenLevel level, BlockPos pos, BlockState state) {

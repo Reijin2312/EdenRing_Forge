@@ -1,8 +1,8 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
@@ -26,8 +26,7 @@ public class SimpleVineBlock extends BaseVineBlock {
 	public SimpleVineBlock(boolean tripple) {
 		this.tripple = tripple;
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modId = stateId.getNamespace();
 		String name = stateId.getPath();
@@ -43,8 +42,7 @@ public class SimpleVineBlock extends BaseVineBlock {
 		Optional<String> pattern = PatternsHelper.createJson(BasePatterns.BLOCK_CROSS, textures);
 		return ModelsHelper.fromPattern(pattern);
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();

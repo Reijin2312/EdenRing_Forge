@@ -1,14 +1,13 @@
 package paulevs.edenring.world;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.betterx.bclib.util.MHelper;
 import org.joml.Vector3f;
-
-@Environment(EnvType.CLIENT)
-public final class MoonInfo {
+@OnlyIn(Dist.CLIENT)
+	public final class MoonInfo {
 	public final float orbitRadius;
 	public final float orbitState;
 	public final float orbitAngle;

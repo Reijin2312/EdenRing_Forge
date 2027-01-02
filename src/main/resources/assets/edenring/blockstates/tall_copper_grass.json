@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "rotation=0,top=true": {
+      "model": "edenring:block/tall_copper_grass_top",
+      "y": 0
+    },
+    "rotation=0,top=false": {
+      "model": "edenring:block/tall_copper_grass_bottom",
+      "y": 0
+    },
+    "rotation=1,top=true": {
+      "model": "edenring:block/tall_copper_grass_top",
+      "y": 90
+    },
+    "rotation=1,top=false": {
+      "model": "edenring:block/tall_copper_grass_bottom",
+      "y": 90
+    },
+    "rotation=2,top=true": {
+      "model": "edenring:block/tall_copper_grass_top",
+      "y": 180
+    },
+    "rotation=2,top=false": {
+      "model": "edenring:block/tall_copper_grass_bottom",
+      "y": 180
+    },
+    "rotation=3,top=true": {
+      "model": "edenring:block/tall_copper_grass_top",
+      "y": 270
+    },
+    "rotation=3,top=false": {
+      "model": "edenring:block/tall_copper_grass_bottom",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 180,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 90,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "edenring:block/balloon_mushroom_branch_side",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

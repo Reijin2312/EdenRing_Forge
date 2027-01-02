@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "edenring:block/gravilite_block"
+    },
+    "axis=x": {
+      "model": "edenring:block/gravilite_block",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "edenring:block/gravilite_block",
+      "x": 90
+    }
+  }
+}

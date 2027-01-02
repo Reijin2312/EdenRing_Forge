@@ -11,10 +11,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry.SkyRenderer;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
@@ -34,9 +30,7 @@ import org.lwjgl.opengl.GL11;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.client.EdenRingClient;
 import paulevs.edenring.world.MoonInfo;
-
-@Environment(value= EnvType.CLIENT)
-public class EdenSkyRenderer implements SkyRenderer {
+public class EdenSkyRenderer {
 	private static final ResourceLocation PLANET_TEXTURE = EdenRing.makeID("textures/environment/planet.png");
 	private static final ResourceLocation MOON_TEXTURE = EdenRing.makeID("textures/environment/moon.png");
 	private static final ResourceLocation RINGS_SOFT_TEXTURE = EdenRing.makeID("textures/environment/rings_soft.png");
@@ -83,15 +77,11 @@ public class EdenSkyRenderer implements SkyRenderer {
 			MOONS[i] = new MoonInfo(random);
 		}
 	}
-	
-	@Override
-	public void render(WorldRenderContext context) {
+	public void render(ClientLevel level, float partialTick, Matrix4f positionMatrix, Matrix4f projectionMatrix) {
 		if (!EdenRingClient.CLIENT_CONFIG.renderSky()) {
 			return;
 		}
 		
-		ClientLevel level = context.world();
-		Matrix4f projectionMatrix = context.projectionMatrix();
 		
 		if (level == null || projectionMatrix == null) {
 			return;
@@ -99,11 +89,10 @@ public class EdenSkyRenderer implements SkyRenderer {
 		
 		Minecraft minecraft = Minecraft.getInstance();
 		PoseStack poseStack = new PoseStack();
-		Matrix4f positionMatrix = context.positionMatrix();
 		if (positionMatrix != null) {
 			poseStack.mulPose(positionMatrix);
 		}
-		float tickDelta = context.tickCounter().getGameTimeDeltaPartialTick(false);
+		float tickDelta = partialTick;
 		
 		if (shouldInit) {
 			init();

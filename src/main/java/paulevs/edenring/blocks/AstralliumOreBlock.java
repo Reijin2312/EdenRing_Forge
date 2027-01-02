@@ -16,9 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.RenderType;
 
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.api.Environment;
-import net.fabricmc.api.EnvType;
 import org.betterx.bclib.client.models.ModelsHelper;
 import paulevs.edenring.EdenRing;
 import paulevs.edenring.registries.EdenBlocks;
@@ -52,17 +49,4 @@ public class AstralliumOreBlock extends Block {
         return 3;
     }
 
-    @Override
-    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        List<ItemStack> dropsOriginal = super.getDrops(state, builder);
-        if (!dropsOriginal.isEmpty())
-            return dropsOriginal;
-        return Collections.singletonList(new ItemStack(EdenItems.ASTRALLIUM));
-    }
-
-
-    @Environment(EnvType.CLIENT)
-    public static void clientInit() {
-        BlockRenderLayerMap.INSTANCE.putBlock(EdenBlocks.ASTRALLIUM_ORE, RenderType.solid());
-    }
 }

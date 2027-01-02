@@ -1,9 +1,9 @@
 package paulevs.edenring.paintings;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
@@ -59,8 +59,11 @@ public class EdenPaintings {
 		return BCLib.isClient() ? getGrassColorClient() : null;
 	}
 	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	private static PaintingColorProvider<ClientLevel, BlockPos> getGrassColorClient() {
 		return (level, pos) -> level.calculateBlockTint(pos, BiomeColors.GRASS_COLOR_RESOLVER);
 	}
 }
+
+
+

@@ -48,7 +48,8 @@
       "edenring:ore_cobble",
       "edenring:ore_coal",
       "edenring:ore_iron",
-      "edenring:ore_copper"
+      "edenring:ore_copper",
+      "edenring:ore_astrallium"
     ],
     [],
     [
@@ -65,7 +66,9 @@
       "edenring:eden_vine",
       "edenring:roots",
       "edenring:parignum",
-      "edenring:alaespes_patch"
+      "edenring:alaespes_patch",
+      "edenring:azalea_rare",
+      "edenring:flowering_azalea_rare"
     ]
   ],
   "has_precipitation": false,

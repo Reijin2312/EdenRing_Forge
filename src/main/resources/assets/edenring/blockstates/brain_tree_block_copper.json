@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=true": {
+      "model": "edenring:block/brain_tree_block_copper_active"
+    },
+    "active=false": {
+      "model": "edenring:block/brain_tree_block_copper"
+    }
+  }
+}

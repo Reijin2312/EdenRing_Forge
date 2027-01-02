@@ -1,0 +1,37 @@
+{
+  "variants": {
+    "shape=pillar_top": {
+      "model": "edenring:block/portal_pillar_top"
+    },
+    "shape=center_w": {
+      "model": "edenring:block/portal_center_w"
+    },
+    "shape=center_nw": {
+      "model": "edenring:block/portal_center_nw"
+    },
+    "shape=center_middle": {
+      "model": "edenring:block/portal_center_middle"
+    },
+    "shape=pillar_bottom": {
+      "model": "edenring:block/portal_pillar_bottom"
+    },
+    "shape=center_e": {
+      "model": "edenring:block/portal_center_e"
+    },
+    "shape=center_ne": {
+      "model": "edenring:block/portal_center_ne"
+    },
+    "shape=center_s": {
+      "model": "edenring:block/portal_center_s"
+    },
+    "shape=center_sw": {
+      "model": "edenring:block/portal_center_sw"
+    },
+    "shape=center_n": {
+      "model": "edenring:block/portal_center_n"
+    },
+    "shape=center_se": {
+      "model": "edenring:block/portal_center_se"
+    }
+  }
+}

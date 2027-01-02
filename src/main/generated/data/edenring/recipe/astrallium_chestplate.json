@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "edenring:astrallium_ingot"
+    }
+  },
+  "result": {
+    "id": "edenring:astrallium_chestplate"
+  }
+}

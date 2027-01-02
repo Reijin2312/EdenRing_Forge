@@ -1,11 +1,10 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.mojang.math.Transformation;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.MultiVariant;
 import net.minecraft.client.renderer.block.model.Variant;
@@ -31,7 +30,7 @@ public class Parignum extends SixSidePlant {
 	}
 
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		MultiPartBuilder model = MultiPartBuilder.create(stateDefinition);
 		for (Direction dir: BlocksHelper.DIRECTIONS) {
@@ -66,7 +65,7 @@ public class Parignum extends SixSidePlant {
 	}
 
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
@@ -76,8 +75,7 @@ public class Parignum extends SixSidePlant {
 		Optional<String> pattern = PatternsHelper.createJson(EdenPatterns.ITEM_TINTED_OVERLAY, textures);
 		return ModelsHelper.fromPattern(pattern);
 	}
-
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	private BlockModel makeModel(ResourceLocation stateId, String overlay) {
 		String path = stateId.getPath();
 		if (path.startsWith("block/")) {

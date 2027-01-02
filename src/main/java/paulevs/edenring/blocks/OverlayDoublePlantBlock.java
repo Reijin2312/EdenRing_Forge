@@ -1,11 +1,11 @@
 package paulevs.edenring.blocks;
 
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import org.betterx.bclib.interfaces.BlockColorProvider;
+import org.betterx.bclib.interfaces.ItemColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -38,7 +38,7 @@ import java.util.Optional;
 
 public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements CustomColorProvider, RuntimeBlockModelProvider {
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public UnbakedModel getModelVariant(ModelResourceLocation stateId, BlockState blockState, Map<ResourceLocation, UnbakedModel> modelCache) {
 		String modId = stateId.id().getNamespace();
 		String name = stateId.id().getPath();
@@ -56,7 +56,7 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public BlockModel getItemModel(ResourceLocation itemID) {
 		String modId = itemID.getNamespace();
 		String name = itemID.getPath();
@@ -68,16 +68,16 @@ public class OverlayDoublePlantBlock extends BaseDoublePlantBlock implements Cus
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public BlockColor getProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public BlockColorProvider getProvider() {
 		return (blockState, blockAndTintGetter, blockPos, i) -> {
 			return blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : GrassColor.get(0.5D, 1.0D);
 		};
 	}
 	
 	@Override
-	@Environment(EnvType.CLIENT)
-	public ItemColor getItemProvider() {
+	@OnlyIn(Dist.CLIENT)
+	public ItemColorProvider getItemProvider() {
 		return (itemStack, i) -> i == 1 ? GrassColor.get(0.5D, 1.0D) : ColorUtil.color(255, 255, 255);
 	}
 	

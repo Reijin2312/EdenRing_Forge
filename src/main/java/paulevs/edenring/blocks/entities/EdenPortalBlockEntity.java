@@ -1,7 +1,7 @@
 package paulevs.edenring.blocks.entities;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -36,20 +36,22 @@ public class EdenPortalBlockEntity extends BlockEntity {
 	private int checkTicks;
 	private long ticks;
 	private AABB box;
+
+	private static AABB triggerBox(BlockPos center) {
+		return new AABB(center).inflate(0.5, 0, 0.5).setMaxY(center.getY() + 3);
+	}
 	
 	public EdenPortalBlockEntity(BlockPos blockPos, BlockState blockState) {
 		super(EdenBlockEntities.EDEN_PORTAL, blockPos, blockState);
 	}
-	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public static <T extends BlockEntity> void clientTick(Level level, BlockPos blockPos, BlockState state, T entity) {
 		if (entity == null || !(entity instanceof EdenPortalBlockEntity)) {
 			return;
 		}
 		((EdenPortalBlockEntity) entity).ticks++;
 	}
-	
-	@Environment(EnvType.CLIENT)
+	@OnlyIn(Dist.CLIENT)
 	public long getTicks() {
 		return ticks;
 	}
@@ -73,8 +75,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		portal.checkTicks++;
 		
 		if (portal.box == null) {
-			portal.box = new AABB(blockPos);
-			portal.box = portal.box.inflate(0.5, 0, 0.5).setMaxY(blockPos.getY() + 3);
+			portal.box = triggerBox(blockPos);
 		}
 		
 		List<Entity> entities = level.getEntities(null, portal.box);
@@ -122,7 +123,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 								player.getXRot(),
 								DimensionTransition.DO_NOTHING
 						));
-						((EdenPortable) player).setPortalTimeout(20);
+						((EdenPortable) player).edenArrive(triggerBox(exit), 20);
 					}
 					else {
 						e.ejectPassengers();
@@ -130,7 +131,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 						newEntity.restoreFrom(e);
 						e.remove(RemovalReason.CHANGED_DIMENSION);
 						destination.addDuringTeleport(newEntity);
-						((EdenPortable) newEntity).setPortalTimeout(100);
+						((EdenPortable) newEntity).edenArrive(triggerBox(exit), 100);
 						newEntity.teleportTo(exit.getX() + 0.5, exit.getY(), exit.getZ() + 0.5);
 					}
 				}
@@ -170,7 +171,7 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		}
 		
 		pos.setY(maxY);
-		BlockState state = level.getBlockState(pos);
+		BlockState state = chunk.getBlockState(pos);
 		while (pos.getY() > 0 && (state.isAir() || BlocksHelper.replaceableOrPlant(state))) {
 			pos.setY(pos.getY() - 1);
 			state = chunk.getBlockState(pos);

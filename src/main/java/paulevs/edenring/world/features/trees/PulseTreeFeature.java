@@ -23,7 +23,7 @@ public class PulseTreeFeature extends DefaultFeature {
 		BlockPos center = featurePlaceContext.origin();
 		RandomSource random = featurePlaceContext.random();
 		
-		if (!EdenBlocks.PULSE_TREE_SAPLING.canSurvive(EdenBlocks.PULSE_TREE_SAPLING.defaultBlockState(), level, center)) {
+		if (!EdenBlocks.PULSE_TREE_SAPLING.defaultBlockState().canSurvive(level, center)) {
 			return false;
 		}
 		

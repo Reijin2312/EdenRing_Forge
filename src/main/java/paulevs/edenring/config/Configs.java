@@ -8,6 +8,7 @@ import paulevs.edenring.EdenRing;
 import paulevs.edenring.client.EdenClientConfig;
 
 public class Configs {
+    public static final EdenPathConfig ENTITY_CONFIG = new EdenPathConfig(EdenRing.MOD_ID, "entities");
     public static final IdConfig BIOMES = new EntryConfig(EdenRing.MOD_ID, "biomes");
     public static final EdenPathConfig GENERATOR = new EdenPathConfig(EdenRing.MOD_ID, "generator");
     public static final EdenPathConfig ITEMS = new EdenPathConfig(EdenRing.MOD_ID, "items");
@@ -16,6 +17,7 @@ public class Configs {
     public static final EdenClientConfig CLIENT_CONFIG = new EdenClientConfig();
 
     public static void saveConfigs() {
+        ENTITY_CONFIG.saveChanges();
         BIOMES.saveChanges();
         GENERATOR.saveChanges();
         ITEMS.saveChanges();

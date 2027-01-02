@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "up=false": {
+      "model": "edenring:block/aquatus_roots"
+    },
+    "up=true": {
+      "model": "edenring:block/aquatus_roots_up"
+    }
+  }
+}

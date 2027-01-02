@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "shape=head_big": {
+      "model": "edenring:block/pulse_tree_head_big"
+    },
+    "shape=up": {
+      "model": "edenring:block/pulse_tree_up"
+    },
+    "shape=north_south": {
+      "model": "edenring:block/pulse_tree_up",
+      "x": 90,
+      "y": 0
+    },
+    "shape=east_west": {
+      "model": "edenring:block/pulse_tree_up",
+      "x": 90,
+      "y": 90
+    },
+    "shape=head_small": {
+      "model": "edenring:block/pulse_tree_head_small"
+    },
+    "shape=head_medium": {
+      "model": "edenring:block/pulse_tree_head_medium"
+    }
+  }
+}
