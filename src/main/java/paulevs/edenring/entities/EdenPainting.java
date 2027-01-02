@@ -170,12 +170,12 @@ public class EdenPainting extends HangingEntity {
 
 	@Override
 	public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity entity) {
-		return new ClientboundAddEntityPacket(this, entity, this.getDirection().get2DDataValue());
+		return new ClientboundAddEntityPacket(this, this.getDirection().get3DDataValue(), this.getPos());
 	}
 	
 	@Override
 	public void recreateFromPacket(ClientboundAddEntityPacket packet) {
 		super.recreateFromPacket(packet);
-		this.setDirection(Direction.from2DDataValue(packet.getData()));
+		this.setDirection(Direction.from3DDataValue(packet.getData()));
 	}
 }

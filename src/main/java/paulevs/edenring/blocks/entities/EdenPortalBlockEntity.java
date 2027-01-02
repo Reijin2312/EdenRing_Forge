@@ -36,10 +36,6 @@ public class EdenPortalBlockEntity extends BlockEntity {
 	private int checkTicks;
 	private long ticks;
 	private AABB box;
-
-	private static AABB triggerBox(BlockPos center) {
-		return new AABB(center).inflate(0.5, 0, 0.5).setMaxY(center.getY() + 3);
-	}
 	
 	public EdenPortalBlockEntity(BlockPos blockPos, BlockState blockState) {
 		super(EdenBlockEntities.EDEN_PORTAL, blockPos, blockState);
@@ -54,7 +50,11 @@ public class EdenPortalBlockEntity extends BlockEntity {
 		return ticks;
 	}
 	
-	public static <T extends BlockEntity> void serverTick(Level level, BlockPos blockPos, BlockState state, T entity) {
+	private static AABB triggerBox(BlockPos center) {
+        return new AABB(center).inflate(0.5, 0, 0.5).setMaxY(center.getY() + 3);
+    }
+
+    public static <T extends BlockEntity> void serverTick(Level level, BlockPos blockPos, BlockState state, T entity) {
 		if (entity == null || !(entity instanceof EdenPortalBlockEntity)) {
 			return;
 		}

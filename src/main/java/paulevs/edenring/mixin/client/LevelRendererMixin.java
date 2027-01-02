@@ -2,7 +2,7 @@ package paulevs.edenring.mixin.client;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import paulevs.edenring.items.BalloonMushroomBlockItem;
 import paulevs.edenring.registries.EdenBlocks;
 
-@Mixin(LevelRenderer.class)
+@Mixin(LevelExtractor.class)
 public abstract class LevelRendererMixin {
     @Inject(method = "extractBlockOutline", at = @At("TAIL"))
     private void edenOutline(Camera camera, LevelRenderState state, CallbackInfo ci) {

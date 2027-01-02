@@ -8,7 +8,7 @@ import com.mojang.math.Axis;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
+import paulevs.edenring.client.environment.renderers.EdenMesh;
 
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
@@ -114,7 +114,7 @@ public class EdenSkyRenderer {
 		
 		// Get Sky Color //
 		
-		Vec3 skyColor = getSkyColor(minecraft.gameRenderer.getMainCamera().position(), tickDelta, level);
+		Vec3 skyColor = getSkyColor(minecraft.gameRenderer.mainCamera().position(), tickDelta, level);
 		float skyR = Mth.lerp(skyBlend, (float) skyColor.x * 0.5F, 0);
 		float skyG = Mth.lerp(skyBlend, (float) skyColor.y * 0.5F, 0);
 		float skyB = Mth.lerp(skyBlend, (float) skyColor.z * 0.5F, 0);
@@ -122,7 +122,7 @@ public class EdenSkyRenderer {
 		// Init Setup //
 		
 		EdenMesh.background(skyR, skyG, skyB, 1.0F);
-        float dayTime = (level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, minecraft.gameRenderer.getMainCamera().position()) / 360.0F);
+        float dayTime = (level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, minecraft.gameRenderer.mainCamera().position()) / 360.0F);
 		
 		
 		poseStack.pushPose();
@@ -145,7 +145,7 @@ public class EdenSkyRenderer {
 		poseStack.mulPose(Axis.ZP.rotation((float) Math.PI * 0.5F));
 		Matrix4f matrix = poseStack.last().pose();
 		
-		BufferBuilder sunFadeBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder sunFadeBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		sunFadeBuilder.addVertex(matrix, -80.0F, 100.0F, -80.0F).setUv(0.0F, 0.0F);
 		sunFadeBuilder.addVertex(matrix,  80.0F, 100.0F, -80.0F).setUv(1.0F, 0.0F);
 		sunFadeBuilder.addVertex(matrix,  80.0F, 100.0F,  80.0F).setUv(1.0F, 1.0F);
@@ -154,7 +154,7 @@ public class EdenSkyRenderer {
 		
 		float color = (float) Math.cos(dayTime * Math.PI * 2) * 1.1F;
 		color = Mth.clamp(color, 0.3F, 1.0F);
-		BufferBuilder sunBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder sunBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		sunBuilder.addVertex(matrix, -30.0F, 100.0F, -30.0F).setUv(0.0F, 0.0F);
 		sunBuilder.addVertex(matrix,  30.0F, 100.0F, -30.0F).setUv(1.0F, 0.0F);
 		sunBuilder.addVertex(matrix,  30.0F, 100.0F,  30.0F).setUv(1.0F, 1.0F);
@@ -176,7 +176,7 @@ public class EdenSkyRenderer {
 		
 		
 		matrix = poseStack.last().pose();
-		BufferBuilder ringsBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder ringsBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		ringsBuilder.addVertex(matrix, -130.0F, 0.0F, -130.0F).setUv(0.0F, 0.0F);
 		ringsBuilder.addVertex(matrix,  130.0F, 0.0F, -130.0F).setUv(1.0F, 0.0F);
 		ringsBuilder.addVertex(matrix,  130.0F, 0.0F,  130.0F).setUv(1.0F, 1.0F);
@@ -203,7 +203,7 @@ public class EdenSkyRenderer {
 		poseStack.translate(0, 0, -100);
 		
 		matrix = poseStack.last().pose();
-		BufferBuilder planetBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder planetBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		planetBuilder.addVertex(matrix, -140,  140, 0.0F).setUv(0.0F, 0.0F);
 		planetBuilder.addVertex(matrix,  140,  140, 0.0F).setUv(1.0F, 0.0F);
 		planetBuilder.addVertex(matrix,  140, -140, 0.0F).setUv(1.0F, 1.0F);
@@ -227,7 +227,7 @@ public class EdenSkyRenderer {
 			poseStack.translate(0, 0, -100);
 			poseStack.mulPose(Axis.XP.rotation(angle));
 			matrix = poseStack.last().pose();
-			BufferBuilder ringsFrontBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+			BufferBuilder ringsFrontBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 			ringsFrontBuilder.addVertex(matrix, -130.0F, 0.001F,   0.0F).setUv(0.0F, 0.5F);
 			ringsFrontBuilder.addVertex(matrix,  130.0F, 0.001F,   0.0F).setUv(1.0F, 0.5F);
 			ringsFrontBuilder.addVertex(matrix,  130.0F, 0.001F, 130.0F).setUv(1.0F, 1.0F);
@@ -266,7 +266,7 @@ public class EdenSkyRenderer {
 			buffer.close();
 		}
 
-		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder bufferBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		makeCylinder(bufferBuilder, 16, height, 100);
 		return EdenMesh.upload(bufferBuilder.buildOrThrow());
 	}
@@ -295,7 +295,7 @@ public class EdenSkyRenderer {
 			buffer.close();
 		}
 
-		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder bufferBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		makeStars(bufferBuilder, minSize, maxSize, count, verticalCount, seed);
 		return EdenMesh.upload(bufferBuilder.buildOrThrow());
 	}
@@ -357,7 +357,7 @@ public class EdenSkyRenderer {
 		matrices.translate(offset1 * (70 + orbitRadius), offset1 * orbitAngle, offset2 * orbitRadius - 100);
 		
 		Matrix4f matrix = matrices.last().pose();
-		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+		BufferBuilder bufferBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX);
 		bufferBuilder.addVertex(matrix, -size,  size, 0.0F).setUv(0.0F, v0);
 		bufferBuilder.addVertex(matrix,  size,  size, 0.0F).setUv(1.0F, v0);
 		bufferBuilder.addVertex(matrix,  size, -size, 0.0F).setUv(1.0F, v1);

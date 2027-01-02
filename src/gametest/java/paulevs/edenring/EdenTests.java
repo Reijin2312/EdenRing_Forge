@@ -433,7 +433,7 @@ public class EdenTests {
 
     public static void weapon(GameTestHelper h) {
         var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        var target = h.spawn(net.minecraft.world.entity.EntityType.COW,new BlockPos(4,2,4));
+        var target = h.spawn(net.minecraft.world.entity.EntityTypes.COW,new BlockPos(4,2,4));
         var sword = EdenItems.ASTRALLIUM_SWORD.getDefaultInstance();
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,sword);
         player.tick();
@@ -584,7 +584,7 @@ public class EdenTests {
     public static void grazing(GameTestHelper h) {
         var pos = new BlockPos(4,2,4);
         h.setBlock(pos.below(),EdenBlocks.EDEN_GRASS_BLOCK);
-        var sheep = h.spawn(net.minecraft.world.entity.EntityType.SHEEP,pos);
+        var sheep = h.spawn(net.minecraft.world.entity.EntityTypes.SHEEP,pos);
         sheep.setNoAi(true);
         var goal = new net.minecraft.world.entity.ai.goal.EatBlockGoal(sheep);
         goal.start();

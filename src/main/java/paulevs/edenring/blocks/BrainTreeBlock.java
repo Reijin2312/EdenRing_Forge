@@ -61,7 +61,7 @@ public class BrainTreeBlock extends BaseBlock implements RenderLayerProvider, Ru
             net.minecraft.world.item.equipment.EquipmentAssets.NETHERITE);
 
     public BrainTreeBlock(MapColor color) {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).mapColor(color).lightLevel(state -> state.getValue(ACTIVE) ? 15 : 0).randomTicks());
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).mapColor(color).lightLevel(state -> state.getValue(ACTIVE) ? 15 : 0).randomTicks());
 		this.registerDefaultState(this.getStateDefinition().any().setValue(ACTIVE, false).setValue(POWERED, false));
 	}
 	

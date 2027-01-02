@@ -31,7 +31,7 @@ import java.util.function.Function;
 public class GuideBookScreen extends Screen {
 	public static void open() {
 		Minecraft minecraft = Minecraft.getInstance();
-		minecraft.setScreen(new GuideBookScreen());
+		minecraft.gui.setScreen(new GuideBookScreen());
 	}
 
 	private static final Map<String, Function<JsonObject, PageEntry>> ENTRY_REGISTRY = Maps.newHashMap();

@@ -49,7 +49,7 @@ public class EdenPaintingRenderer extends EntityRenderer<EdenPainting, EdenPaint
         var cross = painting.getDirection().getCounterClockWise();
         for (int x = 0; x < state.info.getWidth() / 16; x++)
             for (int y = 0; y < state.info.getHeight() / 16; y++)
-                state.lightCoords = Math.max(state.lightCoords, LevelRenderer.getLightCoords(painting.level(), painting.blockPosition().relative(cross, x).above(y)));
+                state.lightCoords = Math.max(state.lightCoords, net.minecraft.util.LightCoordsUtil.getLightCoords(painting.level(), painting.blockPosition().relative(cross, x).above(y)));
     }
 
     @Override public void submit(State state, PoseStack stack, SubmitNodeCollector nodes, CameraRenderState camera) {

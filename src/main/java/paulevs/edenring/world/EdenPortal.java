@@ -96,7 +96,7 @@ public class EdenPortal {
 		PORTAL.put(below.north().west(), portal.setValue(portalProperty, EdenPortalState.CENTER_NW));
 		
 		var facing = HorizontalDirectionalBlock.FACING;
-		BlockState stairs = Blocks.WAXED_CUT_COPPER_STAIRS.defaultBlockState();
+		BlockState stairs = Blocks.CUT_COPPER_STAIRS.waxed().unaffected().defaultBlockState();
 		for (int i = -1; i < 2; i++) {
 			PORTAL.put(below.north(2).east(i), stairs.setValue(facing, Direction.SOUTH));
 			PORTAL.put(below.south(2).east(i), stairs.setValue(facing, Direction.NORTH));
@@ -112,7 +112,7 @@ public class EdenPortal {
 		PORTAL.put(above.south(2).west(2), amethystCluster);
 		PORTAL.put(above.south(2).east(2), amethystCluster);
 		
-		BlockState copperBlock = Blocks.WAXED_COPPER_BLOCK.defaultBlockState();
+		BlockState copperBlock = Blocks.COPPER_BLOCK.waxed().unaffected().defaultBlockState();
 		BlockState amethystBlock = Blocks.AMETHYST_BLOCK.defaultBlockState();
 		PORTAL.forEach((pos, state) -> {
 			if (pos.getY() < 0) {

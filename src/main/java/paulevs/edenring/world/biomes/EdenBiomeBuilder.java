@@ -50,7 +50,7 @@ public class EdenBiomeBuilder extends WoverBiomeBuilder.AbstractWoverBiomeBuilde
         this.biomeFactory = biomeConfig.getSupplier();
         biomeConfig.addCustomBuildData(this);
         this.startSurface()
-                .rule(biomeConfig.surfaceMaterial().surface().build())
+                .rule(biomeConfig.surfaceMaterial().surface().build(bootstrapContext.lookup(net.minecraft.core.registries.Registries.BIOME)))
                 .finishSurface();
 
         this.surface = biomeConfig.surfaceMaterial();

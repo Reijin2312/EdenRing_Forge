@@ -1,6 +1,8 @@
 package paulevs.edenring.client.environment.renderers;
 
 import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.PrimitiveTopology;
+import net.minecraft.client.renderer.BindGroupLayouts;
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
@@ -24,22 +26,30 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     private static final RenderPipeline SKY = pipeline("sky", false, BlendFunction.TRANSLUCENT);
     private static final RenderPipeline SUN = pipeline("sun", false, BlendFunction.ADDITIVE);
     private static final RenderPipeline SPRITE = pipeline("sprite", true, BlendFunction.TRANSLUCENT);
-    private static final RenderPipeline SOLID = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+    private static final RenderPipeline SOLID = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
             .withLocation(EdenRing.makeID("pipeline/background"))
             .withVertexShader("core/stars").withFragmentShader("core/stars")
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withCull(false)
             .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
-            .withVertexFormat(DefaultVertexFormat.POSITION, VertexFormat.Mode.QUADS).build();
+            .withVertexBinding(0, DefaultVertexFormat.POSITION).withPrimitiveTopology(PrimitiveTopology.QUADS).build();
 
     private static RenderPipeline pipeline(String name, boolean colored, BlendFunction blend) {
         String shader = colored ? "core/position_tex_color" : "core/position_tex";
-        return RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+        return RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
                 .withLocation(EdenRing.makeID("pipeline/" + name))
-                .withVertexShader(shader).withFragmentShader(shader).withSampler("Sampler0")
+                .withVertexShader(shader).withFragmentShader(shader).withBindGroupLayout(BindGroupLayouts.SAMPLER0)
                 .withColorTargetState(new ColorTargetState(blend)).withCull(false)
-                .withDepthStencilState(new DepthStencilState(colored ? CompareOp.LESS_THAN_OR_EQUAL : CompareOp.ALWAYS_PASS, colored))
-                .withVertexFormat(colored ? DefaultVertexFormat.POSITION_TEX_COLOR : DefaultVertexFormat.POSITION_TEX,
-                        VertexFormat.Mode.QUADS).build();
+                .withDepthStencilState(new DepthStencilState(colored ? CompareOp.GREATER_THAN_OR_EQUAL : CompareOp.ALWAYS_PASS, colored))
+                .withVertexBinding(0, colored ? DefaultVertexFormat.POSITION_TEX_COLOR : DefaultVertexFormat.POSITION_TEX).withPrimitiveTopology(PrimitiveTopology.QUADS).build();
+    }
+
+    // Each batch is uploaded and closed before the render thread starts the next one.
+    private static final ByteBufferBuilder SCRATCH = new ByteBufferBuilder(65536);
+
+    public static BufferBuilder quads(VertexFormat format) {
+        return new BufferBuilder(SCRATCH, PrimitiveTopology.QUADS, format);
     }
 
     public static void register(RegisterRenderPipelinesEvent event) {
@@ -66,7 +76,7 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
     }
 
     static void background(float r, float g, float b, float a) {
-        var builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+        var builder = EdenMesh.quads(DefaultVertexFormat.POSITION);
         builder.addVertex(-100, -100, -1);
         builder.addVertex(100, -100, -1);
         builder.addVertex(100, 100, -1);
@@ -82,21 +92,21 @@ public record EdenMesh(GpuBuffer buffer, int indices) implements AutoCloseable {
 
     private void draw(Matrix4f view, Identifier id, Vector4f tint, RenderPipeline pipeline) {
         var client = Minecraft.getInstance();
-        var target = client.getMainRenderTarget();
+        var target = client.gameRenderer.mainRenderTarget();
         var texture = id == null ? null : client.getTextureManager().getTexture(id);
         var transform = RenderSystem.getDynamicUniforms().writeTransform(view, tint, new Vector3f(), new Matrix4f());
-        var quads = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
+        var quads = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         var indexBuffer = quads.getBuffer(indices);
         try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
-                () -> "Eden Ring environment", target.getColorTextureView(), OptionalInt.empty(),
+                () -> "Eden Ring environment", target.getColorTextureView(), java.util.Optional.empty(),
                 target.getDepthTextureView(), OptionalDouble.empty())) {
             pass.setPipeline(pipeline);
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DynamicTransforms", transform);
-            pass.setVertexBuffer(0, buffer);
+            pass.setVertexBuffer(0, buffer.slice());
             if (texture != null) pass.bindTexture("Sampler0", texture.getTextureView(), texture.getSampler());
             pass.setIndexBuffer(indexBuffer, quads.type());
-            pass.drawIndexed(0, 0, indices, 1);
+            pass.drawIndexed(indices, 1, 0, 0, 0);
         }
     }
 

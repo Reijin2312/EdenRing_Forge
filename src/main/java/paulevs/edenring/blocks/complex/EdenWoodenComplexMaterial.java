@@ -16,7 +16,7 @@ public class EdenWoodenComplexMaterial extends WoodenComplexMaterial {
 
     public EdenWoodenComplexMaterial(ModCore modCore, String baseName, String receipGroupPrefix, MapColor woodColor, MapColor planksColor) {
         super(modCore, baseName, receipGroupPrefix, woodColor, planksColor);
-        setFurnitureCloth(Blocks.RED_WOOL);
+        setFurnitureCloth(Blocks.WOOL.red());
     }
 
     public EdenWoodenComplexMaterial init() {

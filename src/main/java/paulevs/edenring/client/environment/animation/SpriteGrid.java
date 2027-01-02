@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
+import paulevs.edenring.client.environment.renderers.EdenMesh;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -164,7 +164,7 @@ public class SpriteGrid {
 		
 		final double time = (double) level.getGameTime() + tickDelta;
 		
-		BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+		BufferBuilder bufferBuilder = EdenMesh.quads(DefaultVertexFormat.POSITION_TEX_COLOR);
 		final boolean[] hasContent = {false};
 		animations.forEach(sprite -> {
 			sprite.update(time);

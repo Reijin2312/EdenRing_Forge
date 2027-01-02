@@ -37,7 +37,7 @@ public class EdenPortalBlock extends BaseBlockNotFull implements RuntimeBlockMod
 	private static final Map<EdenPortalState, VoxelShape> BOUNDS = Maps.newEnumMap(EdenPortalState.class);
 
 	public EdenPortalBlock() {
-		super(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+		super(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()));
 	}
 
 	@Override
@@ -70,7 +70,7 @@ public class EdenPortalBlock extends BaseBlockNotFull implements RuntimeBlockMod
 
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		Block drop = Blocks.WAXED_COPPER_BLOCK;
+		Block drop = Blocks.COPPER_BLOCK.waxed().unaffected();
 		if (state.getValue(EDEN_PORTAL) == EdenPortalState.PILLAR_TOP) drop = Blocks.AMETHYST_BLOCK;
 		else if (state.getValue(EDEN_PORTAL) == EdenPortalState.CENTER_MIDDLE) drop = Blocks.GOLD_BLOCK;
 		return Collections.singletonList(new ItemStack(drop));

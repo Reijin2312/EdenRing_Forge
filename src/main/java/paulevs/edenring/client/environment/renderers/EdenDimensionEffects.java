@@ -3,7 +3,6 @@ package paulevs.edenring.client.environment.renderers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.state.level.*;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.*;
@@ -23,15 +22,15 @@ public record EdenDimensionEffects(EdenSkyRenderer sky, EdenCloudRenderer clouds
         var stack = new PoseStack();
         stack.mulPose(new Matrix4f(view));
         clouds.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack,
-                client.gameRenderer.getMainCamera(), state.cameraRenderState.projectionMatrix);
+                client.gameRenderer.mainCamera(), state.cameraRenderState.projectionMatrix);
         return true;
     }
 
-    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, MultiBufferSource buffers, Vec3 pos) {
+    @Override public boolean renderSnowAndRain(LevelRenderState state, WeatherRenderState weatherState, Vec3 pos) {
         var client = Minecraft.getInstance();
         var stack = new PoseStack();
-        stack.mulPose(new org.joml.Quaternionf(client.gameRenderer.getMainCamera().rotation()).conjugate());
-        weather.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack, client.gameRenderer.getMainCamera());
+        stack.mulPose(new org.joml.Quaternionf(client.gameRenderer.mainCamera().rotation()).conjugate());
+        weather.render(client.level, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), stack, client.gameRenderer.mainCamera());
         return true;
     }
 }

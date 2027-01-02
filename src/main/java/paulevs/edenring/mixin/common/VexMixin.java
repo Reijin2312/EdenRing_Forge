@@ -33,7 +33,7 @@ public abstract class VexMixin extends MobMixin{
             float timeOfDay = this.level().environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, ((net.minecraft.world.entity.Mob)(Object)this).position()) / 360.0F;
             if ((timeOfDay < 0.25) || (timeOfDay > 0.75)){
                 if (!this.level().isClientSide()) {
-                    edenConvert(EntityType.ALLAY);
+                    edenConvert(net.minecraft.world.entity.EntityTypes.ALLAY);
                     ci.cancel();
                 }
 

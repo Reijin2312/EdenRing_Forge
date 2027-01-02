@@ -74,7 +74,7 @@ public class EdenClientTest {
             if (!pagingBack) {
                 var game = net.minecraft.client.Minecraft.getInstance();
                 int width = screen.width, height = screen.height;
-                net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-book-" + current + ".png", game.getMainRenderTarget(), 1,
+                net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-book-" + current + ".png", game.gameRenderer.mainRenderTarget(), 1,
                         message -> game.execute(() -> {
                             verifySpread(game.gameDirectory, current, width, height);
                         }));
@@ -121,7 +121,7 @@ public class EdenClientTest {
     public static void tick(ClientTickEvent.Post event) {
         if (!Boolean.getBoolean("edenring.clientTest")) return;
         var game = Minecraft.getInstance();
-        if (stage == 0 && game.screen instanceof net.neoforged.neoforge.client.gui.LoadingErrorScreen screen) {
+        if (stage == 0 && game.gui.screen() instanceof net.neoforged.neoforge.client.gui.LoadingErrorScreen screen) {
             var proceed = net.neoforged.fml.i18n.FMLTranslations.parseMessage("fml.button.continue.launch");
             screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
                     .map(net.minecraft.client.gui.components.Button.class::cast)
@@ -130,8 +130,8 @@ public class EdenClientTest {
                     .onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
             return;
         }
-        if (stage == 0 && game.screen instanceof org.betterx.wover.ui.impl.client.WelcomeScreen) game.screen.onClose();
-        if (stage == 13 && game.screen instanceof org.betterx.bclib.client.gui.screens.ConfirmFixScreen screen && confirmed != screen) {
+        if (stage == 0 && game.gui.screen() instanceof org.betterx.wover.ui.impl.client.WelcomeScreen) game.gui.screen().onClose();
+        if (stage == 13 && game.gui.screen() instanceof org.betterx.bclib.client.gui.screens.ConfirmFixScreen screen && confirmed != screen) {
             confirmed = screen;
             // Accept both default options on BCLib's migration prompt for the test save.
             try {
@@ -143,7 +143,7 @@ public class EdenClientTest {
             }
             return;
         }
-        if (stage == 13 && game.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen screen && confirmed != screen) {
+        if (stage == 13 && game.gui.screen() instanceof net.minecraft.client.gui.screens.BackupConfirmScreen screen && confirmed != screen) {
             confirmed = screen;
             var skip = net.minecraft.network.chat.Component.translatable("selectWorld.backupJoinSkipButton").getString();
             screen.children().stream().filter(net.minecraft.client.gui.components.Button.class::isInstance)
@@ -151,12 +151,12 @@ public class EdenClientTest {
                     .filter(button -> button.getMessage().getString().equals(skip)).findFirst().orElseThrow().onPress(new net.minecraft.client.input.KeyEvent(257,0,0));
             return;
         }
-        if (++ticks > 3600) throw new AssertionError("Timed out in " + game.screen);
-        if (stage == 0 && game.isGameLoadFinished() && game.screen instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen) {
-            game.setScreen(new TitleScreen());
+        if (++ticks > 3600) throw new AssertionError("Timed out in stage " + stage + " screen " + game.gui.screen());
+        if (stage == 0 && game.isGameLoadFinished() && game.gui.screen() instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen) {
+            game.gui.setScreen(new TitleScreen());
         }
         if (System.getProperty("edenring.network") != null) {
-            if (game.level != null && game.player != null && game.getSingleplayerServer()==null && game.screen == null) {
+            if (game.level != null && game.player != null && game.getSingleplayerServer()==null && game.gui.screen() == null) {
                 if (stage == 0 && game.level.dimension().equals(EdenRing.EDEN_RING_KEY)) {
                     check(net.neoforged.fml.ModList.get().isLoaded("jade") && net.neoforged.fml.ModList.get().isLoaded("jei"), "Missing integrations");
                     try {
@@ -177,7 +177,7 @@ public class EdenClientTest {
             }
             return;
         }
-        if (stage == 0 && game.isGameLoadFinished() && game.screen instanceof TitleScreen && game.getOverlay() == null) {
+        if (stage == 0 && game.isGameLoadFinished() && game.gui.screen() instanceof TitleScreen && game.gui.overlay() == null) {
             stage++;
             if (Boolean.getBoolean("edenring.verifyJar")) {
                 var origin = EdenRing.class.getProtectionDomain().getCodeSource().getLocation().toString();
@@ -198,7 +198,7 @@ public class EdenClientTest {
             game.createWorldOpenFlows().createFreshLevel(id, settings, new WorldOptions(1, false, false),
                 registries -> registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.NORMAL).value().createWorldDimensions(),
                 new TitleScreen());
-        } else if (stage == 1 && game.player != null && game.screen == null) {
+        } else if (stage == 1 && game.player != null && game.gui.screen() == null) {
             var models = game.getModelManager();
             for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
                 var key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
@@ -254,7 +254,7 @@ public class EdenClientTest {
                 player.teleportTo(server.overworld(), 0.5, 200, 0.5, java.util.Set.of(), 0, 0, false);
             });
         } else if (stage == 2 && game.level != null && game.level.dimension().equals(EdenRing.EDEN_RING_KEY)
-                && game.screen == null && game.level.getChunkSource().getLoadedChunksCount() > 25) {
+                && game.gui.screen() == null && game.level.getChunkSource().getLoadedChunksCount() > 25) {
             stage++;
             var server = game.getSingleplayerServer();
             server.execute(() -> {
@@ -265,8 +265,8 @@ public class EdenClientTest {
                 var world = player.level();
                 float sun = world.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, player.position()) / 360.0F;
                 boolean night = sun > 0.25F && sun < 0.75F;
-                var allay = net.minecraft.world.entity.EntityType.ALLAY;
-                var vex = net.minecraft.world.entity.EntityType.VEX;
+                var allay = net.minecraft.world.entity.EntityTypes.ALLAY;
+                var vex = net.minecraft.world.entity.EntityTypes.VEX;
                 var source = (night ? allay : vex).create(world, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 var target = night ? vex : allay;
                 source.setPos(player.getX(), player.getY()+3, player.getZ());
@@ -311,7 +311,7 @@ public class EdenClientTest {
             });
             game.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
             game.player.setXRot(0);
-            game.options.hideGui = true;
+            if (game.gui.hud.isHidden() != true) game.gui.hud.toggle();
             ticks = 0;
         } else if (stage == 3 && ticks > 120 && surface != null && !game.level.isEmptyBlock(surface)) {
             for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) {
@@ -322,7 +322,7 @@ public class EdenClientTest {
                 }
             }
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-armor.png", game.getMainRenderTarget(), 1,
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-armor.png", game.gameRenderer.mainRenderTarget(), 1,
                 message -> game.execute(() -> {
                     game.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
                     game.player.setYRot(0);
@@ -332,7 +332,7 @@ public class EdenClientTest {
                 }));
         } else if (stage == 5 && ticks > 40) {
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-world.png", game.getMainRenderTarget(), 1,
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-world.png", game.gameRenderer.mainRenderTarget(), 1,
                 message -> game.execute(() -> {
                     var server = game.getSingleplayerServer();
                     server.execute(() -> server.getPlayerList().getPlayers().getFirst().teleportTo(
@@ -343,13 +343,13 @@ public class EdenClientTest {
                 }));
         } else if (stage == 20 && ticks > 60) {
             stage = 21;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-portal.png", game.getMainRenderTarget(), 1,
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-portal.png", game.gameRenderer.mainRenderTarget(), 1,
                 message -> game.execute(() -> { var server = game.getSingleplayerServer();
                     server.execute(() -> server.getPlayerList().getPlayers().getFirst().teleportTo(
                             returnPos.getX()+0.5, returnPos.getY(), returnPos.getZ()+0.5));
                     stage = 7; }));
         } else if (stage == 7 && game.level != null && game.level.dimension().equals(Level.OVERWORLD)
-                && game.screen == null && game.player.blockPosition().equals(new BlockPos(0, 200, 0))) {
+                && game.gui.screen() == null && game.player.blockPosition().equals(new BlockPos(0, 200, 0))) {
             stage++;
             System.out.println("Eden round trip passed");
             game.player.setXRot(0);
@@ -361,19 +361,19 @@ public class EdenClientTest {
             if (art.isEmpty() && ticks < 400) return;
             check(art.size() == 1 && art.getFirst().getPainting().getRawID() == 5, "Painting sync " + art.stream().map(a -> a.getPainting().getRawID()).toList());
             stage++;
-            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-painting.png", game.getMainRenderTarget(), 1,
+            net.minecraft.client.Screenshot.grab(game.gameDirectory, "eden-painting.png", game.gameRenderer.mainRenderTarget(), 1,
                     message -> game.execute(() -> stage++));
         } else if (stage == 10) {
             stage++;
-            game.options.hideGui = false;
+            if (game.gui.hud.isHidden() != false) game.gui.hud.toggle();
             game.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
                     paulevs.edenring.registries.EdenItems.GUIDE_BOOK.getDefaultInstance());
             game.player.getMainHandItem().use(game.level, game.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             ticks = 0;
         } else if (stage == 11 && ticks > 10) {
-            check(game.screen instanceof paulevs.edenring.gui.GuideBookScreen, "Guide did not open");
-            if (ticks % 5 != 0 || !turnGuide((paulevs.edenring.gui.GuideBookScreen)game.screen)) return;
-            game.screen.onClose();
+            check(game.gui.screen() instanceof paulevs.edenring.gui.GuideBookScreen, "Guide did not open");
+            if (ticks % 5 != 0 || !turnGuide((paulevs.edenring.gui.GuideBookScreen)game.gui.screen())) return;
+            game.gui.screen().onClose();
             stage++;
             var server = game.getSingleplayerServer();
             server.execute(() -> {
@@ -388,11 +388,11 @@ public class EdenClientTest {
             game.disconnect(new TitleScreen(), false);
             ticks = 0;
             stage = 22;
-        } else if (stage == 22 && game.screen instanceof TitleScreen && ticks > 20) {
+        } else if (stage == 22 && game.gui.screen() instanceof TitleScreen && ticks > 20) {
             stage = 13;
             game.createWorldOpenFlows().openWorld(id, () -> { throw new AssertionError("Cannot reopen " + id); });
             ticks = 0;
-        } else if (stage == 13 && game.player != null && game.screen == null && ticks > 80) {
+        } else if (stage == 13 && game.player != null && game.gui.screen() == null && ticks > 80) {
             var art = game.level.getEntitiesOfClass(paulevs.edenring.entities.EdenPainting.class, new net.minecraft.world.phys.AABB(new BlockPos(0,201,5)).inflate(2));
             if (art.isEmpty() && ticks < 400) return;
             check(art.size() == 1 && art.getFirst().getPainting().getRawID() == 5, "Painting after reload " + art);
